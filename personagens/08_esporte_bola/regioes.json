@@ -1,0 +1,51 @@
+{
+  "id": "08_esporte_bola",
+  "nome": "Esporte · bola",
+  "frames": "res://personagens/08_esporte_bola/animacoes.tres",
+  "cena": "res://personagens/08_esporte_bola/personagem.tscn",
+  "escala": 0.18666666666666668,
+  "altura_frame": 450,
+  "largura_frame": 248,
+  "regioes": {
+    "frente_parado": [
+      152,
+      37,
+      241,
+      446
+    ],
+    "frente_passo_1": [
+      643,
+      37,
+      244,
+      450
+    ],
+    "frente_passo_2": [
+      1133,
+      37,
+      248,
+      450
+    ],
+    "costas_parado": [
+      159,
+      548,
+      233,
+      446
+    ],
+    "costas_passo_1": [
+      648,
+      551,
+      239,
+      443
+    ],
+    "costas_passo_2": [
+      1134,
+      551,
+      247,
+      443
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

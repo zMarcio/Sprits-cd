@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://personagens/09_esporte_garrafa/spritesheet.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(1172, 527, 222, 466)
+margin = Rect2(8.5, 1, 17, 1)
+filter_clip = true

@@ -1,0 +1,51 @@
+{
+  "id": "06_direito",
+  "nome": "Direito",
+  "frames": "res://personagens/06_direito/animacoes.tres",
+  "cena": "res://personagens/06_direito/personagem.tscn",
+  "escala": 0.18834080717488788,
+  "altura_frame": 446,
+  "largura_frame": 231,
+  "regioes": {
+    "frente_parado": [
+      172,
+      25,
+      220,
+      445
+    ],
+    "frente_passo_1": [
+      662,
+      26,
+      217,
+      445
+    ],
+    "frente_passo_2": [
+      1134,
+      26,
+      227,
+      446
+    ],
+    "costas_parado": [
+      175,
+      536,
+      213,
+      445
+    ],
+    "costas_passo_1": [
+      656,
+      536,
+      219,
+      445
+    ],
+    "costas_passo_2": [
+      1139,
+      536,
+      231,
+      445
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

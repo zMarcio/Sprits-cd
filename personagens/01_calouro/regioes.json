@@ -1,0 +1,51 @@
+{
+  "id": "01_calouro",
+  "nome": "Calouro",
+  "frames": "res://personagens/01_calouro/animacoes.tres",
+  "cena": "res://personagens/01_calouro/personagem.tscn",
+  "escala": 0.1822125813449024,
+  "altura_frame": 461,
+  "largura_frame": 217,
+  "regioes": {
+    "frente_parado": [
+      173,
+      23,
+      202,
+      458
+    ],
+    "frente_passo_1": [
+      654,
+      23,
+      217,
+      461
+    ],
+    "frente_passo_2": [
+      1124,
+      23,
+      214,
+      461
+    ],
+    "costas_parado": [
+      174,
+      536,
+      202,
+      459
+    ],
+    "costas_passo_1": [
+      646,
+      537,
+      207,
+      459
+    ],
+    "costas_passo_2": [
+      1122,
+      537,
+      212,
+      459
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

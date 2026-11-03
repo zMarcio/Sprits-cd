@@ -1,0 +1,51 @@
+{
+  "id": "05_medicina_livro",
+  "nome": "Medicina · livro",
+  "frames": "res://personagens/05_medicina_livro/animacoes.tres",
+  "cena": "res://personagens/05_medicina_livro/personagem.tscn",
+  "escala": 0.18543046357615894,
+  "altura_frame": 453,
+  "largura_frame": 265,
+  "regioes": {
+    "frente_parado": [
+      123,
+      18,
+      265,
+      449
+    ],
+    "frente_passo_1": [
+      636,
+      22,
+      264,
+      451
+    ],
+    "frente_passo_2": [
+      1148,
+      23,
+      263,
+      449
+    ],
+    "costas_parado": [
+      126,
+      535,
+      265,
+      450
+    ],
+    "costas_passo_1": [
+      639,
+      535,
+      265,
+      453
+    ],
+    "costas_passo_2": [
+      1152,
+      540,
+      264,
+      448
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

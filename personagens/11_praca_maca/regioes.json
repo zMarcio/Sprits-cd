@@ -1,0 +1,51 @@
+{
+  "id": "11_praca_maca",
+  "nome": "Praça · maçã",
+  "frames": "res://personagens/11_praca_maca/animacoes.tres",
+  "cena": "res://personagens/11_praca_maca/personagem.tscn",
+  "escala": 0.1791044776119403,
+  "altura_frame": 469,
+  "largura_frame": 238,
+  "regioes": {
+    "frente_parado": [
+      170,
+      10,
+      233,
+      466
+    ],
+    "frente_passo_1": [
+      654,
+      10,
+      234,
+      469
+    ],
+    "frente_passo_2": [
+      1140,
+      13,
+      238,
+      466
+    ],
+    "costas_parado": [
+      162,
+      525,
+      223,
+      469
+    ],
+    "costas_passo_1": [
+      647,
+      525,
+      222,
+      469
+    ],
+    "costas_passo_2": [
+      1131,
+      525,
+      230,
+      469
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://personagens/15_design_cordel/spritesheet.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(646, 8, 232, 476)
+margin = Rect2(1.5, 2, 3, 2)
+filter_clip = true

@@ -1,0 +1,51 @@
+{
+  "id": "09_esporte_garrafa",
+  "nome": "Esporte · garrafa",
+  "frames": "res://personagens/09_esporte_garrafa/animacoes.tres",
+  "cena": "res://personagens/09_esporte_garrafa/personagem.tscn",
+  "escala": 0.17987152034261242,
+  "altura_frame": 467,
+  "largura_frame": 239,
+  "regioes": {
+    "frente_parado": [
+      138,
+      14,
+      238,
+      460
+    ],
+    "frente_passo_1": [
+      640,
+      14,
+      239,
+      464
+    ],
+    "frente_passo_2": [
+      1148,
+      14,
+      238,
+      467
+    ],
+    "costas_parado": [
+      162,
+      527,
+      221,
+      462
+    ],
+    "costas_passo_1": [
+      662,
+      527,
+      222,
+      465
+    ],
+    "costas_passo_2": [
+      1172,
+      527,
+      222,
+      466
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

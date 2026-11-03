@@ -1,0 +1,51 @@
+{
+  "id": "13_praca_cartilha",
+  "nome": "Praça · cartilha",
+  "frames": "res://personagens/13_praca_cartilha/animacoes.tres",
+  "cena": "res://personagens/13_praca_cartilha/personagem.tscn",
+  "escala": 0.18064516129032257,
+  "altura_frame": 465,
+  "largura_frame": 216,
+  "regioes": {
+    "frente_parado": [
+      175,
+      15,
+      211,
+      460
+    ],
+    "frente_passo_1": [
+      654,
+      16,
+      216,
+      462
+    ],
+    "frente_passo_2": [
+      1149,
+      16,
+      212,
+      460
+    ],
+    "costas_parado": [
+      181,
+      532,
+      200,
+      464
+    ],
+    "costas_passo_1": [
+      669,
+      533,
+      200,
+      465
+    ],
+    "costas_passo_2": [
+      1155,
+      533,
+      200,
+      465
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "07_medicina_oculos",
+  "nome": "Medicina · óculos",
+  "frames": "res://personagens/07_medicina_oculos/animacoes.tres",
+  "cena": "res://personagens/07_medicina_oculos/personagem.tscn",
+  "escala": 0.17427385892116182,
+  "altura_frame": 482,
+  "largura_frame": 264,
+  "regioes": {
+    "frente_parado": [
+      156,
+      10,
+      264,
+      481
+    ],
+    "frente_passo_1": [
+      637,
+      14,
+      262,
+      481
+    ],
+    "frente_passo_2": [
+      1131,
+      14,
+      264,
+      481
+    ],
+    "costas_parado": [
+      160,
+      522,
+      252,
+      482
+    ],
+    "costas_passo_1": [
+      637,
+      529,
+      258,
+      475
+    ],
+    "costas_passo_2": [
+      1132,
+      530,
+      263,
+      474
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

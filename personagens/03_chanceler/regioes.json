@@ -1,0 +1,51 @@
+{
+  "id": "03_chanceler",
+  "nome": "Chanceler",
+  "frames": "res://personagens/03_chanceler/animacoes.tres",
+  "cena": "res://personagens/03_chanceler/personagem.tscn",
+  "escala": 0.17684210526315788,
+  "altura_frame": 475,
+  "largura_frame": 261,
+  "regioes": {
+    "frente_parado": [
+      165,
+      11,
+      247,
+      469
+    ],
+    "frente_passo_1": [
+      638,
+      12,
+      260,
+      475
+    ],
+    "frente_passo_2": [
+      1119,
+      12,
+      261,
+      475
+    ],
+    "costas_parado": [
+      166,
+      523,
+      240,
+      468
+    ],
+    "costas_passo_1": [
+      637,
+      525,
+      249,
+      475
+    ],
+    "costas_passo_2": [
+      1130,
+      526,
+      254,
+      474
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

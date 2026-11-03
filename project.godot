@@ -1,0 +1,17 @@
+; Abra este arquivo no Godot 4.3 ou superior.
+config_version=5
+
+[application]
+config/name="Caminhos da Unifor — Galeria de personagens"
+run/main_scene="res://demo/galeria.tscn"
+
+[display]
+window/size/viewport_width=1152
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.035, 0.07, 0.12, 1)

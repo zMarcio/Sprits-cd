@@ -1,0 +1,51 @@
+{
+  "id": "12_praca_cha",
+  "nome": "Praça · chá",
+  "frames": "res://personagens/12_praca_cha/animacoes.tres",
+  "cena": "res://personagens/12_praca_cha/personagem.tscn",
+  "escala": 0.1810344827586207,
+  "altura_frame": 464,
+  "largura_frame": 282,
+  "regioes": {
+    "frente_parado": [
+      144,
+      19,
+      282,
+      461
+    ],
+    "frente_passo_1": [
+      626,
+      20,
+      280,
+      463
+    ],
+    "frente_passo_2": [
+      1106,
+      19,
+      281,
+      464
+    ],
+    "costas_parado": [
+      149,
+      534,
+      281,
+      460
+    ],
+    "costas_passo_1": [
+      629,
+      534,
+      281,
+      460
+    ],
+    "costas_passo_2": [
+      1109,
+      534,
+      281,
+      460
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

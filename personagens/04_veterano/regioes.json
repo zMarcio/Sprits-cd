@@ -1,0 +1,51 @@
+{
+  "id": "04_veterano",
+  "nome": "Veterano",
+  "frames": "res://personagens/04_veterano/animacoes.tres",
+  "cena": "res://personagens/04_veterano/personagem.tscn",
+  "escala": 0.1830065359477124,
+  "altura_frame": 459,
+  "largura_frame": 237,
+  "regioes": {
+    "frente_parado": [
+      148,
+      25,
+      234,
+      452
+    ],
+    "frente_passo_1": [
+      662,
+      25,
+      237,
+      457
+    ],
+    "frente_passo_2": [
+      1178,
+      25,
+      225,
+      457
+    ],
+    "costas_parado": [
+      152,
+      537,
+      221,
+      454
+    ],
+    "costas_passo_1": [
+      663,
+      537,
+      237,
+      459
+    ],
+    "costas_passo_2": [
+      1181,
+      537,
+      218,
+      459
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}

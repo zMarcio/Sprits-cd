@@ -1,0 +1,51 @@
+{
+  "id": "10_esporte_toalha",
+  "nome": "Esporte · toalha",
+  "frames": "res://personagens/10_esporte_toalha/animacoes.tres",
+  "cena": "res://personagens/10_esporte_toalha/personagem.tscn",
+  "escala": 0.17987152034261242,
+  "altura_frame": 467,
+  "largura_frame": 225,
+  "regioes": {
+    "frente_parado": [
+      179,
+      20,
+      225,
+      459
+    ],
+    "frente_passo_1": [
+      653,
+      22,
+      222,
+      459
+    ],
+    "frente_passo_2": [
+      1132,
+      21,
+      221,
+      460
+    ],
+    "costas_parado": [
+      179,
+      531,
+      221,
+      467
+    ],
+    "costas_passo_1": [
+      653,
+      534,
+      219,
+      465
+    ],
+    "costas_passo_2": [
+      1135,
+      535,
+      216,
+      464
+    ]
+  },
+  "imagem": [
+    1536,
+    1024
+  ]
+}
