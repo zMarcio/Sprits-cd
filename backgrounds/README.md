@@ -1,11 +1,14 @@
 # Backgrounds — Caminhos da Unifor
 
-[Baixar o pacote de backgrounds para Godot 4](cenarios_unifor_godot4.zip)
+Quatro imagens PNG independentes em **1920 × 1080 pixels (Full HD)**:
 
-O ZIP contém os quatro cenários: Biblioteca Central, Parque Esportivo, Praça de Convivência e Espaço Cultural. Cada ambiente possui sua própria pasta, textura `.tres` e cena `.tscn`.
+- [Biblioteca Central](biblioteca_central_1920x1080.png)
+- [Parque Esportivo](parque_esportivo_1920x1080.png)
+- [Praça de Convivência](praca_convivencia_1920x1080.png)
+- [Espaço Cultural](espaco_cultural_1920x1080.png)
 
-Para usar, baixe e extraia o ZIP. Copie a pasta `cenarios` inteira para a raiz do seu projeto Godot e arraste o `cenario.tscn` desejado para sua fase. Para visualizar o pacote separadamente, importe o `project.godot` incluído e pressione F5.
+Para baixar, abra a imagem no GitHub e use **Download raw file**. No Godot 4, copie os PNGs para seu projeto e atribua o cenário desejado ao campo **Texture** de um Sprite2D ou TextureRect. Cada PNG contém somente um ambiente, sem necessidade de recorte ou atlas.
 
-Os recursos usam recortes da imagem PNG original compartilhada; não são quatro PNGs independentes. Preserve a subpasta `_original`. Os cenários são estáticos, sem colisões dos objetos nem móveis em camadas separadas.
+As imagens foram ampliadas a partir dos recortes originais, sem novos detalhes desenhados. São fundos estáticos: colisões, móveis interativos e camadas de oclusão precisam ser configurados no seu jogo.
 
-Validado no Godot 4.6.3: quatro recortes idênticos às regiões originais, quatro cenas e seleção dos ambientes funcionando.
+Os quatro arquivos foram conferidos como PNG, com dimensões exatas de 1920 × 1080 pixels. O pacote ZIP anterior foi substituído por estas imagens.
