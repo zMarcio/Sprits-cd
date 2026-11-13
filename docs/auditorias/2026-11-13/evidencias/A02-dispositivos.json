@@ -1,0 +1,40 @@
+[
+  {
+    "name": "save_missing_fields_accepted",
+    "valid": true
+  },
+  {
+    "name": "complete_missing_fields",
+    "notice": "",
+    "pending": false,
+    "progress": {
+      "normal": {
+        "0": {}
+      },
+      "tranquilo": {}
+    },
+    "return": 0
+  },
+  {
+    "binding": {
+      "1:interagir": {
+        "key": 4194309,
+        "location": 0
+      }
+    },
+    "capture": "",
+    "name": "remap_enter_with_p2_gamepad"
+  },
+  {
+    "name": "switch_to_two_keyboards",
+    "p1_enter": true,
+    "p2_enter": true
+  },
+  {
+    "name": "both_players_request",
+    "players": [
+      2,
+      1
+    ]
+  }
+]

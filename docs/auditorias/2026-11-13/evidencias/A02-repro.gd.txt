@@ -1,0 +1,62 @@
+extends SceneTree
+const Save=preload("res://scripts/jogo/progresso.gd")
+const Controls=preload("res://scripts/jogador/controles.gd")
+var game: Node2D
+var reports: Array=[]
+func _initialize()->void:call_deferred("run_audit")
+func event_key(code:int,pressed:bool=true)->InputEventKey:
+ var event:=InputEventKey.new()
+ event.physical_keycode=code;event.keycode=code;event.pressed=pressed
+ return event
+func add(name:String,data:Dictionary)->void:
+ data["name"]=name;reports.append(data);print(JSON.stringify(data))
+func run_audit()->void:
+ var save=Save.new()
+ save.path="user://empty-entry.cfg";save.backup="user://empty-entry.backup.cfg"
+ var cfg:=ConfigFile.new()
+ cfg.set_value("meta","version",1)
+ cfg.set_value("progress","normal",{"0":{}})
+ cfg.set_value("progress","tranquilo",{})
+ cfg.save(save.path)
+ add("save_missing_fields_accepted",{"valid":save.valid(cfg)})
+ save.load_save()
+ # This call must log a runtime error; execution resumes at caller.
+ var result=save.complete("normal",0,500,true)
+ add("complete_missing_fields",{"return":result,"progress":save.progress,"notice":save.notice,"pending":save.pending})
+ game=load("res://scenes/jogo/campanha.tscn").instantiate();root.add_child(game)
+ await process_frame
+ game.store.path="user://audit_app.cfg";game.store.backup="user://audit_app.backup.cfg"
+ root.get_node("SessaoJogador").devices.assign([-1,3])
+ Controls.configure(1,-1);Controls.configure(2,3)
+ game.show_options();game.capture_binding="1:interagir"
+ Input.parse_input_event(event_key(KEY_ENTER))
+ await process_frame
+ Input.parse_input_event(event_key(KEY_ENTER,false))
+ add("remap_enter_with_p2_gamepad",{"binding":game.store.options.bindings.duplicate(true),"capture":game.capture_binding})
+ root.get_node("SessaoJogador").devices.assign([-1,-1])
+ root.get_node("SessaoJogador").cooperative=true
+ game.start_phase(0)
+ await process_frame
+ game.begin_round()
+ var enter:=event_key(KEY_ENTER)
+ add("switch_to_two_keyboards",{"p1_enter":enter.is_action_pressed(Controls.action(1,"interagir")),"p2_enter":enter.is_action_pressed(Controls.action(2,"interagir"))})
+ var calls: Array=[]
+ game.players[0].action_requested.connect(func(_p,_v,_t):calls.append(1))
+ game.players[1].action_requested.connect(func(_p,_v,_t):calls.append(2))
+ Input.parse_input_event(enter)
+ await process_frame
+ Input.parse_input_event(event_key(KEY_ENTER,false))
+ add("both_players_request",{"players":calls.duplicate()})
+ # Reproduce unused gamepad causing pause in solo.
+ game.round_state.active=false
+ game.show_menu()
+ root.get_node("SessaoJogador").devices.assign([-1,3])
+ root.get_node("SessaoJogador").cooperative=false
+ game.start_phase(0)
+ await process_frame
+ game.begin_round()
+ game._connection_changed(3,false)
+ add("inactive_p2_disconnect_pauses_solo",{"players":game.players.size(),"screen":game.screen,"paused":paused})
+ var file:=FileAccess.open("<pasta-de-auditoria>/report.json",FileAccess.WRITE)
+ file.store_string(JSON.stringify(reports,"\t"));file.close()
+ quit()

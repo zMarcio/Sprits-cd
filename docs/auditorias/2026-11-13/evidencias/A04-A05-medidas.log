@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"anxiety_x":[150,184.0],"font_size":9,"health_exceeds_card":0.0,"health_x":[48,165.0],"overlap_px":15.0,"scale":1.0}
+{"anxiety_x":[150,192.0],"font_size":11,"health_exceeds_card":0.0,"health_x":[48,191.0],"overlap_px":41.0,"scale":1.25}
+{"anxiety_x":[150,203.0],"font_size":14,"health_exceeds_card":17.0,"health_x":[48,229.0],"overlap_px":53.0,"scale":1.5}
+{"fifth_sprite_y":[104.5,160.3],"npc_frame_size":"(216.0, 465.0)","opaque_card_y":[100,187],"sprite_fully_hidden":true}

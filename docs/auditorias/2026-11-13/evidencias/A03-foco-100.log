@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FOLLOW_FOCUS=false SCROLL=0 SCROLL_RECT=[P: (200.0, 94.0), S: (752.0, 558.0)]
+{"focus":"Paleta alternativa para daltonismo","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 215.0), S: (744.0, 31.0)]","scroll":0,"tabs":1,"viewport_bottom":652.0}
+{"focus":"Reduzir efeitos e animações decorativas","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 256.0), S: (744.0, 31.0)]","scroll":0,"tabs":2,"viewport_bottom":652.0}
+{"focus":"HSlider","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 330.0), S: (744.0, 24.0)]","scroll":0,"tabs":3,"viewport_bottom":652.0}
+{"focus":"HSlider","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 397.0), S: (744.0, 24.0)]","scroll":0,"tabs":4,"viewport_bottom":652.0}
+{"focus":"HSlider","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 464.0), S: (744.0, 24.0)]","scroll":0,"tabs":5,"viewport_bottom":652.0}
+{"focus":"P1 / esquerda: A ","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 531.0), S: (744.0, 40.0)]","scroll":0,"tabs":6,"viewport_bottom":652.0}
+{"focus":"P1 / direita: D ","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 581.0), S: (744.0, 40.0)]","scroll":0,"tabs":7,"viewport_bottom":652.0}
+{"focus":"P1 / cima: W ","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 631.0), S: (744.0, 40.0)]","scroll":0,"tabs":8,"viewport_bottom":652.0}
+{"focus":"P1 / baixo: S ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 681.0), S: (744.0, 40.0)]","scroll":0,"tabs":9,"viewport_bottom":652.0}
+{"focus":"P1 / interagir: E ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 731.0), S: (744.0, 40.0)]","scroll":0,"tabs":10,"viewport_bottom":652.0}
+{"focus":"P1 / descartar: Q ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 781.0), S: (744.0, 40.0)]","scroll":0,"tabs":11,"viewport_bottom":652.0}
+{"focus":"P1 / encaminhar: Espaço ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 831.0), S: (744.0, 40.0)]","scroll":0,"tabs":12,"viewport_bottom":652.0}
+{"focus":"P2 / esquerda: Left ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 881.0), S: (744.0, 40.0)]","scroll":0,"tabs":13,"viewport_bottom":652.0}
+{"focus":"P2 / direita: Right ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 931.0), S: (744.0, 40.0)]","scroll":0,"tabs":14,"viewport_bottom":652.0}
+{"focus":"P2 / cima: Up ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 981.0), S: (744.0, 40.0)]","scroll":0,"tabs":15,"viewport_bottom":652.0}
+{"focus":"P2 / baixo: Down ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 1031.0), S: (744.0, 40.0)]","scroll":0,"tabs":16,"viewport_bottom":652.0}
+{"focus":"P2 / interagir: Enter ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 1081.0), S: (744.0, 40.0)]","scroll":0,"tabs":17,"viewport_bottom":652.0}
+{"focus":"P2 / descartar: Shift direito ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 1131.0), S: (744.0, 40.0)]","scroll":0,"tabs":18,"viewport_bottom":652.0}
+{"focus":"P2 / encaminhar: Ctrl direito ","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 1181.0), S: (744.0, 40.0)]","scroll":0,"tabs":19,"viewport_bottom":652.0}
+{"focus":"Restaurar teclas padrão","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 1231.0), S: (744.0, 40.0)]","scroll":0,"tabs":20,"viewport_bottom":652.0}
+{"focus":"Voltar","focus_outside_bottom":true,"focus_rect":"[P: (200.0, 1281.0), S: (744.0, 40.0)]","scroll":0,"tabs":21,"viewport_bottom":652.0}
+{"focus":"Texto/interface: 100%","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 174.0), S: (744.0, 31.0)]","scroll":0,"tabs":22,"viewport_bottom":652.0}
+{"focus":"Paleta alternativa para daltonismo","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 215.0), S: (744.0, 31.0)]","scroll":0,"tabs":23,"viewport_bottom":652.0}
+{"focus":"Reduzir efeitos e animações decorativas","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 256.0), S: (744.0, 31.0)]","scroll":0,"tabs":24,"viewport_bottom":652.0}
+{"focus":"HSlider","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 330.0), S: (744.0, 24.0)]","scroll":0,"tabs":25,"viewport_bottom":652.0}
+{"focus":"HSlider","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 397.0), S: (744.0, 24.0)]","scroll":0,"tabs":26,"viewport_bottom":652.0}
+{"focus":"HSlider","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 464.0), S: (744.0, 24.0)]","scroll":0,"tabs":27,"viewport_bottom":652.0}
+{"focus":"P1 / esquerda: A ","focus_outside_bottom":false,"focus_rect":"[P: (200.0, 531.0), S: (744.0, 40.0)]","scroll":0,"tabs":28,"viewport_bottom":652.0}

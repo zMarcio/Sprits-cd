@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"name":"save_missing_fields_accepted","valid":true}
+SCRIPT ERROR: Invalid access to property or key 'best' on a base object of type 'Dictionary'.
+          at: complete (res://scripts/jogo/progresso.gd:81)
+          GDScript backtrace (most recent call first):
+              [0] complete (res://scripts/jogo/progresso.gd:81)
+              [1] run_audit (<pasta-de-auditoria>/audit.gd:24)
+{"name":"complete_missing_fields","notice":"","pending":false,"progress":{"normal":{"0":{}},"tranquilo":{}},"return":0}
+{"binding":{"1:interagir":{"key":4194309,"location":0}},"capture":"","name":"remap_enter_with_p2_gamepad"}
+{"name":"switch_to_two_keyboards","p1_enter":true,"p2_enter":true}
+{"name":"both_players_request","players":[2,1]}
+{"name":"inactive_p2_disconnect_pauses_solo","paused":true,"players":1,"screen":"pause"}

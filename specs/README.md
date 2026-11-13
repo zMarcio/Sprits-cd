@@ -1,5 +1,7 @@
 # Especificações — implementação integrada
 
+[Lote A01–A08: specs de correção, relatos e estado das issues](correcoes/README.md). Implementação aguardando autorização.
+
 A pedido do usuário, as specs foram implementadas em conjunto para validação posterior, substituindo a espera por OK entre incrementos. Abra o projeto no Godot 4.6.3 e pressione F5.
 
 Consulte [a cobertura atual e as limitações](IMPLEMENTACAO_INTEGRADA.md). A implementação não equivale a aprovação humana ou certificação de todas as plataformas. As decisões revisadas em [decisions.md](decisions.md) prevalecem sobre os trechos históricos do GDD.

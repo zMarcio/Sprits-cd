@@ -290,3 +290,7 @@ O usuário autorizou começar a codificar pela Spec 1 e determinou validar o jog
 ## DEC-65 — Implementação integrada autorizada
 
 O usuário pediu “Implemente todas as specs, daí eu testo”. Substitui DEC-64 quanto a aguardar aprovação entre specs: implementar o conjunto para teste humano posterior. Não autoriza commit/push. Cobertura, escolhas técnicas provisórias e limites de verificação estão em `IMPLEMENTACAO_INTEGRADA.md`. Não confundir implementar um protótipo integrado com concluir aceite, arte final ou validação em Windows.
+
+## DEC-66 — Registro do lote A01 a A08
+
+Após revisar a auditoria, o usuário autorizou criar as specs de correção e issues dos achados A01 a A08. Não autoriza implementar correções nesta etapa. A09 fica fora deste lote. Consulte `correcoes/README.md` para requisitos, aceites futuros, evidências e estado real das issues. A API do GitHub está bloqueada por rede (CONNECT 403), por isso não há números de issues atribuídos até a abertura efetiva.

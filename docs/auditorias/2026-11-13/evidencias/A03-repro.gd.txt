@@ -1,0 +1,23 @@
+extends SceneTree
+func _initialize() -> void:call_deferred("run")
+func key() -> void:
+	var event:=InputEventKey.new();event.keycode=KEY_TAB;event.physical_keycode=KEY_TAB;event.pressed=true
+	Input.parse_input_event(event)
+	var release:=InputEventKey.new();release.keycode=KEY_TAB;release.physical_keycode=KEY_TAB;release.pressed=false
+	Input.parse_input_event(release)
+func run() -> void:
+	var game=load("res://scenes/jogo/campanha.tscn").instantiate()
+	root.add_child(game)
+	await process_frame
+	game.store.options.scale=1.5
+	game.show_options()
+	await process_frame;await process_frame
+	var panel=game.menus.get_child(0)
+	var scroll=panel.get_child(0)
+	print("FOLLOW_FOCUS=",scroll.follow_focus," SCROLL=",scroll.scroll_vertical," SCROLL_RECT=",scroll.get_global_rect())
+	for i in 28:
+		key();await process_frame;await process_frame
+		var focus=root.gui_get_focus_owner()
+		if focus != null:
+			print(JSON.stringify({"tabs":i+1,"focus":focus.text if focus is Button else focus.get_class(),"focus_rect":str(focus.get_global_rect()),"scroll":scroll.scroll_vertical,"viewport_bottom":scroll.get_global_rect().end.y,"focus_outside_bottom":focus.get_global_rect().position.y > scroll.get_global_rect().end.y}))
+	quit()
