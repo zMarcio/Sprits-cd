@@ -1,0 +1,81 @@
+# Implementação integrada para validação
+
+A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. Nenhum commit/push foi autorizado nesta etapa.
+
+## Abrir e jogar
+
+Godot **4.6.3**, renderer Compatibility. Importe `project.godot` e pressione F5. Cena inicial: `scenes/jogo/campanha.tscn`.
+
+Menu → Jogar → escolher modo, protagonistas e dispositivos → mapa → Biblioteca. Normal e Tranquilo têm pins, desbloqueios e recordes separados. A galeria e a sala da Spec 1 foram preservadas.
+
+- P1: WASD / E interagir / Q descartar / Espaço acolher.
+- P2: setas / Enter / Shift direito / Ctrl direito.
+- Gamepad associado: analógico ou direcional / A / X / Y. Start pausa.
+- Próximo à mesa e com mãos livres: toque troca seleção; segure 0,4 s para retirar o item selecionado. Não é um tempo de fabricação.
+- Mãos ocupadas: interação deposita um componente compatível na mesa ou entrega no ponto correspondente. Só o primeiro aluno da respectiva fila é atendido.
+- Esc pausa; receitas estão no menu de pausa. Ao fechar as opções, a partida continua pausada.
+
+## Cobertura por spec
+
+| Spec | Implementação disponível | Evidência / limite |
+| --- | --- | --- |
+| 1 | Individual/coop, aparências complementares, teclado/gamepads, colisões e intenções ordenadas | Regressão automatizada; gamepads físicos não testados |
+| 2 | Um item, fontes, duas mesas no coop, seleção/retirada com revalidação e entrega atômica | Ciclo completo executado na cena |
+| 3 | Sete receitas, chave canônica/hash, filtro por multiconjunto, autocraft direto | Testes de catálogo, ordem, incompatibilidade e concorrência |
+| 4 | Três FIFO, reservas, limite cinco/fila e 4/5/6/6 no mapa, spawns/perfis, paciência, heap e penalidades | Testes de relógio, ansiedade e escopo |
+| 5 | Grid próprio, A* de oito vizinhos sem cortar cantos, menor caminho e cache versionado | Comparação de custo com AStarGrid2D, sem usá-lo no jogo |
+| 6 | Vento com avisos, mudança direcional e partículas; rival externo afastável; ansiedade; acolhimento | Parâmetros de Saúde provisórios, descritos abaixo |
+| 7 | Quatro fases, metas/tempo, combo 1–15%, pins, BFS, recordes, backup e recuperação | Estados de conclusão/save testados; balanceamento humano pendente |
+| 8 | HUD, pausa, receitas, remapeamento com conflito recusado, escalas, paleta, efeitos reduzidos e buses de áudio | Telas renderizadas, inclusive texto em 150%; sem dublagem |
+| 9 | Prólogo, orientações do Chanceler, variantes de dupla, final condicionado, álbum e oito PNGs de pins | Textos culturais com referências; revisão editorial aprofundada pendente |
+| 10 | Suítes automatizadas, capturas, medição de quadros, pacote PCK e projeto reproduzível | Windows/hardware mínimo e aceite humano não validados |
+
+## Configuração e decisões técnicas de teste
+
+As regras aprovadas continuam em `decisions.md`. Foram necessários estes ajustes técnicos onde a revisão deixou lacunas; são configuráveis e não são apresentados como decisões previamente aprovadas:
+
+- `data/ajustes.json`: pressão longa de 0,4 s e empurrão do vento de 55 px/s, contra velocidade base 170 px/s.
+- Vento troca dois componentes uma vez no início de cada rajada; mudar a direção não troca novamente os componentes. Interações do passo são resolvidas antes das trocas, sem operações parciais.
+- Acolhimento: habilitado do Parque/Praça em diante, para o primeiro aluno da fila que já chegou e tem até 20% da paciência; concede 25 pontos, não conta abandono e não aumenta nem zera combo. Usa Espaço/Ctrl direito/Y. Critério e valor são **provisórios para sua avaliação**.
+- Descarte Q/Shift direito/X libera a mão, inclusive de kit pronto, sem desmontar um kit em ingredientes. Sem penalidade extra. Essa regra residual pode ser revista.
+- Configurações de teclado conflitantes são recusadas. Empate exato de interação usa ordem de recebimento de eventos, sem prioridade fixa de P1.
+- Arredondamento de pontos ao inteiro mais próximo; empates positivos para cima.
+- Se principal e backup estiverem inválidos, preservar arquivos e iniciar sessão temporária com aviso. Antes de gravar sobre um principal inválido, preservar uma cópia `.corrompido`.
+- Um novo save usa a preferência visual própria da Spec 1 para manter o protagonista. Não há retomada de rodada parcial.
+
+## Dados e arte
+
+`data/catalogo.json`: 22 itens e sete receitas. `data/fases.json`: quatro fases e seus parâmetros aprovados. `data/pins.json`: conteúdo cultural e referências. `assets/ui/pins/`: quatro pins, cada um vazio/preenchido.
+
+Objetos jogáveis, mesas, componentes, balcões e colisões existem separados dos fundos. O layout das estações é de protótipo; as quatro áreas compartilham o arranjo de trabalho, com fundos/receitas/dificuldade distintos. Sprites atuais oferecem frente/costas, usados também em deslocamentos laterais. A animação de interação é uma transformação curta do sprite, não novas poses desenhadas. Não foram produzidas vistas laterais.
+
+Música e efeitos são sintetizados originais (`audio/ORIGEM.md`). O canal de falas está pronto, mas os diálogos desta versão são em texto: **não há dublagem**. Nenhuma música comercial foi adicionada. As origens dos personagens e fundos permanecem nos READMEs do pacote original; revisão institucional e licenças finais continuam parte da entrega editorial.
+
+## Algoritmos e pendências acadêmicas
+
+- FIFO por ponto, min-heap de urgência, hash de receitas, A* e BFS têm uso real no código.
+- Kahn valida o grafo real de dependências componente → kit, sem produtos intermediários de gameplay.
+- A navegação de menus usa uma pilha LIFO para retornar à tela de origem.
+- **DEC-20 e DEC-28 não estão automaticamente resolvidas:** o professor/equipe ainda precisa aceitar se esses usos atendem à exigência acadêmica original de pilha/DAG. Não foi reintroduzido inventário de três itens ou montagem por etapas.
+
+## Como reproduzir a verificação
+
+```sh
+godot --headless --path . --fixed-fps 60 --script res://tests/spec_01_test.gd
+godot --headless --path . --script res://tests/integracao/modelos_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/integracao/cena_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/integracao/opcoes_test.gd
+```
+
+Render e capturas (exigem sessão gráfica):
+
+```sh
+godot --path . --audio-driver Dummy --fixed-fps 60 --script res://tests/integracao/visual_test.gd
+godot --path . --audio-driver Dummy --script res://tests/integracao/desempenho_test.gd
+```
+
+As capturas de inspeção usam fixtures e conclusões controladas para mostrar todas as telas; não são prova de balanceamento ou campanha vencida por uma pessoa. O teste de cena executa coleta → depósito → autocraft → retirada → entrega, e testa desbloqueio/encerramento das fases com pontuação controlada.
+
+Resultados JSON em `tests/integracao/`; imagens em `tests/evidencias/`. A medição usa Linux/Mesa llvmpipe em 1152×720, seis alunos e eventos. Não certifica Windows nem os requisitos mínimos de hardware.
+
+`export_presets.cfg` prepara Linux e Windows; o PCK pode ser exportado sem templates. Executável nativo de distribuição depende dos templates oficiais Godot 4.6.3; Windows não foi executado neste ambiente. O projeto ZIP pode ser aberto no Godot dessa versão em Windows ou Linux.

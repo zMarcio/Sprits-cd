@@ -1,0 +1,15 @@
+{
+  "engine": "Godot 4.6.3",
+  "checks": 102,
+  "failures": [],
+  "status": "passed",
+  "suites": {
+    "tests/spec_01_resultado.json": 21,
+    "tests/integracao/modelos_resultado.json": 47,
+    "tests/integracao/cena_resultado.json": 26,
+    "tests/integracao/opcoes_resultado.json": 8
+  },
+  "human_approval": "pending",
+  "physical_gamepads": "not tested",
+  "windows": "not tested"
+}

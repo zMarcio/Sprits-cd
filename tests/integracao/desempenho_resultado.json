@@ -1,0 +1,15 @@
+{
+	"astar_cache_hits": 1,
+	"astar_searches": 9,
+	"engine": "4.6.3-stable (official)",
+	"frames": 779,
+	"mean_ms": 9.11040712646363,
+	"godot_static_memory_mib": 33.2232837677002,
+	"p95_ms": 10.6060606060606,
+	"peak_actors": 6,
+	"peak_students": 6,
+	"renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"resolution": "1152x720",
+	"scope": "Linux software renderer; não valida hardware mínimo ou Windows",
+	"seconds_wall": 8.508
+}

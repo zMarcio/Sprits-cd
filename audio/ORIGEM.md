@@ -1,0 +1,1 @@
+Áudio de protótipo: composição procedural original de baixo, harmônicos e percussão e efeitos sintetizados. Sem samples ou músicas comerciais. Diálogos estão em texto/legendas; o canal de falas está preparado, mas não há dublagem produzida nesta versão.

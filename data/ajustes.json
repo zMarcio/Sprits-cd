@@ -1,0 +1,10 @@
+{
+  "health_enabled": true,
+  "health_critical_fraction": 0.2,
+  "health_points": 25,
+  "wind_force": 55.0,
+  "table_hold_seconds": 0.4,
+  "rounding": "nearest_half_up",
+  "wind_swaps_per_gust": 1,
+  "notes": "Parâmetros técnicos iniciais; Saúde e descarte/reversão ainda sujeitos à avaliação do usuário."
+}

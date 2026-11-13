@@ -1,0 +1,44 @@
+{
+  "biblioteca": {
+    "origem": "/workspace/generated_images/exec-b27d44ef-f9e5-49e6-8573-980470493801.png",
+    "arquivo": "biblioteca_original.png",
+    "gerador": "image_gen",
+    "tipo": "atlas gerado; recortes mecânicos separados",
+    "sha256": "e9b61b08930297c7cc7f8181d5abb86bc4570121453c0b41dcede51d796bdc34"
+  },
+  "saude": {
+    "origem": "/workspace/generated_images/exec-3ebd393d-2f7f-4d80-92a1-812116cae026.png",
+    "arquivo": "saude_original.png",
+    "gerador": "image_gen",
+    "tipo": "atlas gerado; recortes mecânicos separados",
+    "sha256": "1546d47de3de0083e055ce710d8e943ee2084f9c536f329ed704875ce4579da1"
+  },
+  "cultura": {
+    "origem": "/workspace/generated_images/exec-93422e61-bc6f-4937-a9c7-0c51fdd8984c.png",
+    "arquivo": "cultura_original.png",
+    "gerador": "image_gen",
+    "tipo": "atlas gerado; recortes mecânicos separados",
+    "sha256": "feeaf247e733edf17647b8f25498c3dec0019d43b291ca34ee148508c5582357"
+  },
+  "geral_enade": {
+    "origem": "/workspace/generated_images/exec-447b8e62-bf36-41bc-9133-96b339e7b4b1.png",
+    "arquivo": "geral_enade_original.png",
+    "gerador": "image_gen",
+    "tipo": "atlas gerado; recortes mecânicos separados",
+    "sha256": "227906f661336d1d191d054f446972f7f7d06ba2ac2f4b1ab172e295c9168686"
+  },
+  "kits_01": {
+    "origem": "/workspace/generated_images/exec-39d93fad-feb4-4429-86a1-dd557df794ca.png",
+    "arquivo": "kits_01_original.png",
+    "gerador": "image_gen",
+    "tipo": "atlas gerado; recortes mecânicos separados",
+    "sha256": "d55b7c7806ea7bdb238089dab39a2cbc55ca65ed5684844a2210537ffbdaa95f"
+  },
+  "kits_02": {
+    "origem": "/workspace/generated_images/exec-f7b5ca1d-f150-49d3-9190-a539b802c164.png",
+    "arquivo": "kits_02_original.png",
+    "gerador": "image_gen",
+    "tipo": "atlas gerado; recortes mecânicos separados",
+    "sha256": "e35e5274eba1e4b9bf2a158cb9d909736e924331c5e7eb02db22749f7624fc5c"
+  }
+}

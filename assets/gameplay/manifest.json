@@ -1,0 +1,797 @@
+[
+  {
+    "id": "livro_biologia",
+    "nome": "Livro de Biologia",
+    "categoria": "componentes",
+    "arquivo": "componentes/livro_biologia.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "biblioteca",
+    "fonte": "fontes/biblioteca_original.png",
+    "recorte": [
+      136,
+      99,
+      392,
+      478
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "9869e3fb80becf38d4b50a351c55b2fdb0fa2175a18e302361ca57530de4540b"
+  },
+  {
+    "id": "estetoscopio",
+    "nome": "Estetoscópio",
+    "categoria": "componentes",
+    "arquivo": "componentes/estetoscopio.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "biblioteca",
+    "fonte": "fontes/biblioteca_original.png",
+    "recorte": [
+      744,
+      73,
+      420,
+      513
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "a706e1b4db4677e475498c88b8fb3fbcb71bd56620b244ecd9b2cf2c303aed6a"
+  },
+  {
+    "id": "vade_mecum",
+    "nome": "Vade Mecum",
+    "categoria": "componentes",
+    "arquivo": "componentes/vade_mecum.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "biblioteca",
+    "fonte": "fontes/biblioteca_original.png",
+    "recorte": [
+      124,
+      702,
+      413,
+      496
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "1f45719b67abdb9bb2723f52374c11b21fe25b77f7736b5acbbecd8a61ac3c73"
+  },
+  {
+    "id": "caneta",
+    "nome": "Caneta",
+    "categoria": "componentes",
+    "arquivo": "componentes/caneta.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "biblioteca",
+    "fonte": "fontes/biblioteca_original.png",
+    "recorte": [
+      768,
+      694,
+      381,
+      495
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "ab7693de1043bcd00d4995018b82f32952323c81e10a20ff8aba7d0af7cac1cd"
+  },
+  {
+    "id": "maca",
+    "nome": "Maçã",
+    "categoria": "componentes",
+    "arquivo": "componentes/maca.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "saude",
+    "fonte": "fontes/saude_original.png",
+    "recorte": [
+      140,
+      90,
+      389,
+      466
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "4431878f297b64e0264d62b799d6a0dc86d7eb8c4250232e28cce7c88de4bd76"
+  },
+  {
+    "id": "agua",
+    "nome": "Água",
+    "categoria": "componentes",
+    "arquivo": "componentes/agua.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "saude",
+    "fonte": "fontes/saude_original.png",
+    "recorte": [
+      786,
+      79,
+      292,
+      493
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "c98b1878ce3ded230e4f7ffbc9fae3256690d7eb7c09a68afffb28641f25c2ab"
+  },
+  {
+    "id": "cha_camomila",
+    "nome": "Chá de Camomila",
+    "categoria": "componentes",
+    "arquivo": "componentes/cha_camomila.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "saude",
+    "fonte": "fontes/saude_original.png",
+    "recorte": [
+      104,
+      737,
+      474,
+      413
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "cc8636fe8a5fe6052c0cb842a07999a2dafb95e3c5976f524d2985bd471553c3"
+  },
+  {
+    "id": "cartilha_saude_mental",
+    "nome": "Cartilha de Saúde Mental",
+    "categoria": "componentes",
+    "arquivo": "componentes/cartilha_saude_mental.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "saude",
+    "fonte": "fontes/saude_original.png",
+    "recorte": [
+      752,
+      678,
+      362,
+      496
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "844696768cdbdd0fb13f09e513f0486afcd8e669ae424b51102ca19c9176ff81"
+  },
+  {
+    "id": "xilogravura",
+    "nome": "Xilogravura",
+    "categoria": "componentes",
+    "arquivo": "componentes/xilogravura.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "cultura",
+    "fonte": "fontes/cultura_original.png",
+    "recorte": [
+      112,
+      65,
+      430,
+      543
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "2e8d3d28e5fa09bf34f463ec11a38ec3d32b77dd89a98092fee9313f3f95fbaa"
+  },
+  {
+    "id": "cordel",
+    "nome": "Cordel",
+    "categoria": "componentes",
+    "arquivo": "componentes/cordel.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "cultura",
+    "fonte": "fontes/cultura_original.png",
+    "recorte": [
+      734,
+      84,
+      393,
+      533
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "7e79a2929c01c73614b231afb9e4f3ae68ee155440890b308557f01d32738bd5"
+  },
+  {
+    "id": "sanfona",
+    "nome": "Sanfona",
+    "categoria": "componentes",
+    "arquivo": "componentes/sanfona.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "cultura",
+    "fonte": "fontes/cultura_original.png",
+    "recorte": [
+      60,
+      726,
+      530,
+      459
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "000165227c8226d92f816630a281f49d0bfa9f8cc4f195e6076e2eee463aa479"
+  },
+  {
+    "id": "zabumba",
+    "nome": "Zabumba",
+    "categoria": "componentes",
+    "arquivo": "componentes/zabumba.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "cultura",
+    "fonte": "fontes/cultura_original.png",
+    "recorte": [
+      691,
+      691,
+      482,
+      518
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "e2903c08592aa77b8ce6c152e4c8d4c4c36024c80f7c2c899921908666d45f2e"
+  },
+  {
+    "id": "bolsa_reutilizavel",
+    "nome": "Bolsa reutilizável",
+    "categoria": "componentes",
+    "arquivo": "componentes/bolsa_reutilizavel.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "geral_enade",
+    "fonte": "fontes/geral_enade_original.png",
+    "recorte": [
+      83,
+      35,
+      542,
+      660
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "1ede1dd9a8da2cfb732f8b5da2c0e34082b909be00d0ad841bc0abb96cade728"
+  },
+  {
+    "id": "bloco_anotacoes",
+    "nome": "Bloco de anotações",
+    "categoria": "componentes",
+    "arquivo": "componentes/bloco_anotacoes.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "geral_enade",
+    "fonte": "fontes/geral_enade_original.png",
+    "recorte": [
+      783,
+      89,
+      522,
+      573
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "635bb6404f03746cf4ba53337dff1cc96d6e1c03e2455f9646cdc5e7c106572a"
+  },
+  {
+    "id": "guia_preparacao_enade",
+    "nome": "Guia de Preparação para o ENADE",
+    "categoria": "componentes",
+    "arquivo": "componentes/guia_preparacao_enade.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "enade",
+    "fonte": "montagem/fontes/guia_enade_original.png",
+    "recorte": [
+      265,
+      169,
+      702,
+      934
+    ],
+    "status": "arte_inicial",
+    "nota": "Componente da receita ENADE aprovada em DEC-24.",
+    "sha256": "5e138cde9823c2a5f38cbd19306986124db17015cb51d23afad6015cac343d39"
+  },
+  {
+    "id": "kit_medicina",
+    "nome": "Kit de Medicina",
+    "categoria": "kits",
+    "arquivo": "kits/kit_medicina.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_01",
+    "fonte": "fontes/kits_01_original.png",
+    "recorte": [
+      30,
+      50,
+      589,
+      538
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "34b8c350475cc88551a3d84d96315aeebeaae225933d2a954d9fff2fb4bf0168"
+  },
+  {
+    "id": "kit_direito",
+    "nome": "Kit de Direito",
+    "categoria": "kits",
+    "arquivo": "kits/kit_direito.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_01",
+    "fonte": "fontes/kits_01_original.png",
+    "recorte": [
+      686,
+      89,
+      513,
+      484
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "5554bce6216c3fb009179336c824094250514bb0f122a6f26e6960dba458c6e1"
+  },
+  {
+    "id": "combo_energia",
+    "nome": "Combo Energia",
+    "categoria": "kits",
+    "arquivo": "kits/combo_energia.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_01",
+    "fonte": "fontes/kits_01_original.png",
+    "recorte": [
+      74,
+      667,
+      480,
+      517
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "c54adfc7c4ce4b204a1c5da873bdb7296ccdad94c9d1989e2587e16a58306d4f"
+  },
+  {
+    "id": "kit_antiestresse",
+    "nome": "Kit Antiestresse",
+    "categoria": "kits",
+    "arquivo": "kits/kit_antiestresse.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_01",
+    "fonte": "fontes/kits_01_original.png",
+    "recorte": [
+      679,
+      667,
+      518,
+      506
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "39a980b47e27d8bd0fe37326c3db54a4bf77884bf161eb9bba4ea447ee72fdaa"
+  },
+  {
+    "id": "varal_cordel",
+    "nome": "Varal de Cordel",
+    "categoria": "kits",
+    "arquivo": "kits/varal_cordel.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_02",
+    "fonte": "fontes/kits_02_original.png",
+    "recorte": [
+      94,
+      61,
+      541,
+      627
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "afc63296ee91af975b7402a5992a10f1829a8c045dd3661d03190337a5125e28"
+  },
+  {
+    "id": "trio_forro",
+    "nome": "Trio de Forró",
+    "categoria": "kits",
+    "arquivo": "kits/trio_forro.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_02",
+    "fonte": "fontes/kits_02_original.png",
+    "recorte": [
+      752,
+      43,
+      649,
+      642
+    ],
+    "status": "arte_inicial",
+    "nota": "",
+    "sha256": "f366b68d9b9e60003c118e54e19b3842aa3dad3c8ca02ee57ffc529645ad91d6"
+  },
+  {
+    "id": "kit_preparacao_enade",
+    "nome": "Kit de Preparação para o ENADE",
+    "categoria": "kits",
+    "arquivo": "kits/kit_preparacao_enade.png",
+    "dimensoes": [
+      128,
+      128
+    ],
+    "grupo": "kits_02",
+    "fonte": "fontes/kits_02_original.png",
+    "recorte": [
+      1518,
+      90,
+      565,
+      591
+    ],
+    "status": "arte_receita_aprovada",
+    "nota": "Bolsa reutilizável + Bloco de anotações + Guia de Preparação para o ENADE. Receita aprovada em DEC-24.",
+    "sha256": "6bc6175ba0cf17377917afa18ebe9c774ce58f8598395caa4e5b2c883a8ed409"
+  },
+  {
+    "id": "fonte_materiais",
+    "nome": "Fonte de materiais",
+    "categoria": "mobiliario",
+    "arquivo": "mobiliario/fonte_materiais.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/mobiliario_atlas_original.png",
+    "recorte": [
+      56,
+      212,
+      618,
+      361
+    ],
+    "nota": "",
+    "sha256": "e3a870b5c47893dfa0bfe0ad64c8ed5971218ab3e090c710ea590b165c462b34"
+  },
+  {
+    "id": "mesa_montagem",
+    "nome": "Mesa de montagem",
+    "categoria": "mobiliario",
+    "arquivo": "mobiliario/mesa_montagem.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/mobiliario_atlas_original.png",
+    "recorte": [
+      755,
+      190,
+      662,
+      392
+    ],
+    "nota": "",
+    "sha256": "1648f699840ac1af01ad5866b54898c8f6e653d25e04a4e20cae1204525db590"
+  },
+  {
+    "id": "balcao_entrega",
+    "nome": "Balcão de entrega",
+    "categoria": "mobiliario",
+    "arquivo": "mobiliario/balcao_entrega.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/mobiliario_atlas_original.png",
+    "recorte": [
+      1477,
+      213,
+      663,
+      365
+    ],
+    "nota": "",
+    "sha256": "e4069e8f057c03020cebe9c40d9c74ad73a6ff2c721cd73bcb866fe38294a868"
+  },
+  {
+    "id": "slot_transporte",
+    "nome": "Espaço de transporte",
+    "categoria": "interface",
+    "arquivo": "interface/slot_transporte.png",
+    "dimensoes": [
+      96,
+      96
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      85,
+      83,
+      274,
+      275
+    ],
+    "nota": "",
+    "sha256": "79ef1e7aa169ebb3a6ce759702333683aee60680906b0aa1215160768671e4f0"
+  },
+  {
+    "id": "balao_pedido",
+    "nome": "Balão de pedido",
+    "categoria": "interface",
+    "arquivo": "interface/balao_pedido.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      446,
+      116,
+      370,
+      225
+    ],
+    "nota": "",
+    "sha256": "b9f023825abfc923016638e39bbc58eed3907b8047b8ec77d35291568098d3ea"
+  },
+  {
+    "id": "seta_urgencia",
+    "nome": "Seta de urgência",
+    "categoria": "interface",
+    "arquivo": "interface/seta_urgencia.png",
+    "dimensoes": [
+      64,
+      64
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      926,
+      89,
+      247,
+      275
+    ],
+    "nota": "",
+    "sha256": "5874541c7df0799ec90a68cb155821a18f3b9de5fa9070b476a9e2c18f67fa9d"
+  },
+  {
+    "id": "vento_aracati",
+    "nome": "Ventos do Aracati",
+    "categoria": "interface",
+    "arquivo": "interface/vento_aracati.png",
+    "dimensoes": [
+      64,
+      64
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      55,
+      483,
+      339,
+      296
+    ],
+    "nota": "",
+    "sha256": "d04b5f3024ba1ac2229aabcc9c6366226c4ddcd8b238a68eb51252eaa0d20bd8"
+  },
+  {
+    "id": "coracao_saude",
+    "nome": "Saúde",
+    "categoria": "interface",
+    "arquivo": "interface/coracao_saude.png",
+    "dimensoes": [
+      64,
+      64
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      475,
+      494,
+      311,
+      282
+    ],
+    "nota": "",
+    "sha256": "0c981d0a219ee2ff6b47321622a38c7bd9292944e838207198179c40cb00bde0"
+  },
+  {
+    "id": "livro_educacao",
+    "nome": "Educação",
+    "categoria": "interface",
+    "arquivo": "interface/livro_educacao.png",
+    "dimensoes": [
+      64,
+      64
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      871,
+      498,
+      351,
+      269
+    ],
+    "nota": "",
+    "sha256": "aa31b4f255d34df27d8fedd6bfa162af18669c793293563314f775e120927f92"
+  },
+  {
+    "id": "sanfona_cultura",
+    "nome": "Cultura",
+    "categoria": "interface",
+    "arquivo": "interface/sanfona_cultura.png",
+    "dimensoes": [
+      64,
+      64
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      42,
+      908,
+      349,
+      262
+    ],
+    "nota": "",
+    "sha256": "3fbc2e2897f280487dad559b2445c88648a0561e785224424097fee828bb2e2c"
+  },
+  {
+    "id": "paciencia_moldura",
+    "nome": "Moldura de paciência",
+    "categoria": "interface",
+    "arquivo": "interface/paciencia_moldura.png",
+    "dimensoes": [
+      192,
+      64
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      447,
+      965,
+      367,
+      146
+    ],
+    "nota": "",
+    "sha256": "a90d3700a0d5157939bf3d7023bfba38d15bc61047998d13628b881cc51c2307"
+  },
+  {
+    "id": "paciencia_verde",
+    "nome": "Paciência verde",
+    "categoria": "interface",
+    "arquivo": "interface/paciencia_verde.png",
+    "dimensoes": [
+      156,
+      24
+    ],
+    "status": "arte_inicial",
+    "fonte": "source_furniture_ui/interface_atlas_original.png",
+    "recorte": [
+      869,
+      980,
+      355,
+      112
+    ],
+    "nota": "",
+    "sha256": "dcd9c90319b881cf8b7db30483b493034c82c9075cbc6037eba73feb51de16b3"
+  },
+  {
+    "id": "paciencia_amarela",
+    "nome": "Paciência amarela",
+    "categoria": "interface",
+    "arquivo": "interface/paciencia_amarela.png",
+    "dimensoes": [
+      156,
+      24
+    ],
+    "status": "arte_inicial",
+    "fonte": "interface/paciencia_verde.png",
+    "recorte": null,
+    "nota": "",
+    "sha256": "0a38963c03b86779e0476c7fe9d25855e8dd4e59cdc03d36578a868e6b8d5264"
+  },
+  {
+    "id": "paciencia_vermelha",
+    "nome": "Paciência vermelha",
+    "categoria": "interface",
+    "arquivo": "interface/paciencia_vermelha.png",
+    "dimensoes": [
+      156,
+      24
+    ],
+    "status": "arte_inicial",
+    "fonte": "interface/paciencia_verde.png",
+    "recorte": null,
+    "nota": "",
+    "sha256": "e5b8c1c71d497f28f23e3dd12aace3165405f87b19b6bccdf209c3187195c4fb"
+  },
+  {
+    "id": "bancada_montagem_01",
+    "nome": "Bancada genérica 01",
+    "categoria": "mobiliario",
+    "arquivo": "montagem/bancada_montagem_01.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "grupo": "montagem_generica",
+    "fonte": "montagem/fontes/bancadas_genericas_atlas.png",
+    "recorte": [
+      24,
+      136,
+      676,
+      432
+    ],
+    "status": "arte_inicial",
+    "nota": "Variação cosmética, superfície vazia; sobrepor componentes e kits em sprites separados.",
+    "sha256": "e6e3e814cbcb90919d6a41d216cba0d4ee7c945b8a282568688d43408d3c3f31"
+  },
+  {
+    "id": "bancada_montagem_02",
+    "nome": "Bancada genérica 02",
+    "categoria": "mobiliario",
+    "arquivo": "montagem/bancada_montagem_02.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "grupo": "montagem_generica",
+    "fonte": "montagem/fontes/bancadas_genericas_atlas.png",
+    "recorte": [
+      748,
+      136,
+      676,
+      432
+    ],
+    "status": "arte_inicial",
+    "nota": "Variação cosmética, superfície vazia; sobrepor componentes e kits em sprites separados.",
+    "sha256": "464ff3d55c1524decccd5e73f195f30b1f54170d5e1d2d29f5ad2d8a176d88cb"
+  },
+  {
+    "id": "bancada_montagem_03",
+    "nome": "Bancada genérica 03",
+    "categoria": "mobiliario",
+    "arquivo": "montagem/bancada_montagem_03.png",
+    "dimensoes": [
+      192,
+      128
+    ],
+    "grupo": "montagem_generica",
+    "fonte": "montagem/fontes/bancadas_genericas_atlas.png",
+    "recorte": [
+      1472,
+      136,
+      676,
+      432
+    ],
+    "status": "arte_inicial",
+    "nota": "Variação cosmética, superfície vazia; sobrepor componentes e kits em sprites separados.",
+    "sha256": "d83eb73c15185d9da7972a3b17a88c197ec2db7de4cf9b7a50746bc9ae2a3a4c"
+  }
+]

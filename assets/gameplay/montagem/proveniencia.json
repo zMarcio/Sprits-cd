@@ -1,0 +1,108 @@
+{
+  "assets": [
+    {
+      "arquivo": "montagem/bancada_vazia.png",
+      "nome": "Bancada vazia",
+      "largura": 192,
+      "altura": 128,
+      "sha256": "b5e4f8e3a796b02c9e9853f3db83277251175f05c45ac4d89d61a79ff1e82be6",
+      "alpha_bbox_gt128": [
+        24,
+        25,
+        167,
+        125
+      ],
+      "categoria": "montagem",
+      "source_crop": [
+        30,
+        80,
+        670,
+        530
+      ],
+      "resize": "fit176x116 + south extent192x128, nearest"
+    },
+    {
+      "arquivo": "montagem/bancada_componentes.png",
+      "nome": "Bancada com componente",
+      "largura": 192,
+      "altura": 128,
+      "sha256": "bfafccb4b82c3a207cb5c8b5f120840f74f157484611f283ffd6e27360002b6a",
+      "alpha_bbox_gt128": [
+        24,
+        25,
+        166,
+        125
+      ],
+      "categoria": "montagem",
+      "source_crop": [
+        754,
+        80,
+        670,
+        530
+      ],
+      "resize": "fit176x116 + south extent192x128, nearest"
+    },
+    {
+      "arquivo": "montagem/bancada_kit_pronto.png",
+      "nome": "Bancada com kit pronto",
+      "largura": 192,
+      "altura": 128,
+      "sha256": "9f7fe219ec2fb43d0be110b89dd190d6801bf3a15d9ecdbbf76f1e020e5825b4",
+      "alpha_bbox_gt128": [
+        23,
+        16,
+        166,
+        125
+      ],
+      "categoria": "montagem",
+      "source_crop": [
+        1478,
+        80,
+        670,
+        530
+      ],
+      "resize": "fit176x116 + south extent192x128, nearest"
+    },
+    {
+      "arquivo": "componentes/guia_preparacao_enade.png",
+      "nome": "Guia de Preparação para o ENADE",
+      "largura": 128,
+      "altura": 128,
+      "sha256": "5e138cde9823c2a5f38cbd19306986124db17015cb51d23afad6015cac343d39",
+      "alpha_bbox_gt128": [
+        25,
+        12,
+        103,
+        116
+      ],
+      "categoria": "componentes",
+      "source_crop": [
+        265,
+        169,
+        702,
+        934
+      ],
+      "resize": "fit104x104 + center extent128x128, nearest"
+    }
+  ],
+  "sources": [
+    {
+      "arquivo": "montagem/fontes/bancadas_estados_atlas.png",
+      "sha256": "111eabcba2d3bc91d0695c5e760cbe4e3c8f7a13e7f9c0a013d861abcd9b3ac1",
+      "tool": "image_gen",
+      "preserved_original": true
+    },
+    {
+      "arquivo": "montagem/fontes/guia_enade_original.png",
+      "sha256": "bea7e16ff1ed98ea8d109765b7d50edabfca1491ae39cd23af5e3ff3c29978cc",
+      "tool": "image_gen",
+      "preserved_original": true
+    }
+  ],
+  "view": "front slightly top-down, no isometric",
+  "same_canvas": true,
+  "processing_time_implied": false,
+  "gameplay_implemented": false,
+  "guide_old_preserved": true,
+  "production": "Image generation, mechanical crops/normalization with ImageMagick; no original game assets overwritten."
+}

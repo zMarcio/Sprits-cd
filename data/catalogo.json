@@ -1,0 +1,187 @@
+{
+  "items": {
+    "livro_biologia": {
+      "name": "Livro de Biologia",
+      "texture": "res://assets/gameplay/componentes/livro_biologia.png",
+      "kind": "component"
+    },
+    "estetoscopio": {
+      "name": "Estetoscópio",
+      "texture": "res://assets/gameplay/componentes/estetoscopio.png",
+      "kind": "component"
+    },
+    "vade_mecum": {
+      "name": "Vade Mecum",
+      "texture": "res://assets/gameplay/componentes/vade_mecum.png",
+      "kind": "component"
+    },
+    "caneta": {
+      "name": "Caneta",
+      "texture": "res://assets/gameplay/componentes/caneta.png",
+      "kind": "component"
+    },
+    "maca": {
+      "name": "Maçã",
+      "texture": "res://assets/gameplay/componentes/maca.png",
+      "kind": "component"
+    },
+    "agua": {
+      "name": "Água",
+      "texture": "res://assets/gameplay/componentes/agua.png",
+      "kind": "component"
+    },
+    "cha_camomila": {
+      "name": "Chá de Camomila",
+      "texture": "res://assets/gameplay/componentes/cha_camomila.png",
+      "kind": "component"
+    },
+    "cartilha_saude_mental": {
+      "name": "Cartilha de Saúde Mental",
+      "texture": "res://assets/gameplay/componentes/cartilha_saude_mental.png",
+      "kind": "component"
+    },
+    "xilogravura": {
+      "name": "Xilogravura",
+      "texture": "res://assets/gameplay/componentes/xilogravura.png",
+      "kind": "component"
+    },
+    "cordel": {
+      "name": "Cordel",
+      "texture": "res://assets/gameplay/componentes/cordel.png",
+      "kind": "component"
+    },
+    "sanfona": {
+      "name": "Sanfona",
+      "texture": "res://assets/gameplay/componentes/sanfona.png",
+      "kind": "component"
+    },
+    "zabumba": {
+      "name": "Zabumba",
+      "texture": "res://assets/gameplay/componentes/zabumba.png",
+      "kind": "component"
+    },
+    "bolsa_reutilizavel": {
+      "name": "Bolsa reutilizável",
+      "texture": "res://assets/gameplay/componentes/bolsa_reutilizavel.png",
+      "kind": "component"
+    },
+    "bloco_anotacoes": {
+      "name": "Bloco de anotações",
+      "texture": "res://assets/gameplay/componentes/bloco_anotacoes.png",
+      "kind": "component"
+    },
+    "guia_preparacao_enade": {
+      "name": "Guia de Preparação para o ENADE",
+      "texture": "res://assets/gameplay/componentes/guia_preparacao_enade.png",
+      "kind": "component"
+    },
+    "kit_medicina": {
+      "name": "Kit de Medicina",
+      "texture": "res://assets/gameplay/kits/kit_medicina.png",
+      "kind": "kit"
+    },
+    "kit_direito": {
+      "name": "Kit de Direito",
+      "texture": "res://assets/gameplay/kits/kit_direito.png",
+      "kind": "kit"
+    },
+    "kit_energia": {
+      "name": "Combo Energia",
+      "texture": "res://assets/gameplay/kits/combo_energia.png",
+      "kind": "kit"
+    },
+    "kit_antiestresse": {
+      "name": "Kit Antiestresse",
+      "texture": "res://assets/gameplay/kits/kit_antiestresse.png",
+      "kind": "kit"
+    },
+    "kit_cordel": {
+      "name": "Varal de Cordel",
+      "texture": "res://assets/gameplay/kits/varal_cordel.png",
+      "kind": "kit"
+    },
+    "kit_forro": {
+      "name": "Trio de Forró",
+      "texture": "res://assets/gameplay/kits/trio_forro.png",
+      "kind": "kit"
+    },
+    "kit_enade": {
+      "name": "Kit de Preparação ENADE",
+      "texture": "res://assets/gameplay/kits/kit_preparacao_enade.png",
+      "kind": "kit"
+    }
+  },
+  "recipes": [
+    {
+      "id": "medicina",
+      "name": "Kit de Medicina",
+      "ingredients": [
+        "livro_biologia",
+        "estetoscopio"
+      ],
+      "profile": "medicina",
+      "result": "kit_medicina"
+    },
+    {
+      "id": "direito",
+      "name": "Kit de Direito",
+      "ingredients": [
+        "vade_mecum",
+        "caneta"
+      ],
+      "profile": "direito",
+      "result": "kit_direito"
+    },
+    {
+      "id": "energia",
+      "name": "Combo Energia",
+      "ingredients": [
+        "maca",
+        "agua"
+      ],
+      "profile": "educacao_fisica",
+      "result": "kit_energia"
+    },
+    {
+      "id": "antiestresse",
+      "name": "Kit Antiestresse",
+      "ingredients": [
+        "cha_camomila",
+        "cartilha_saude_mental"
+      ],
+      "profile": "educacao_fisica",
+      "result": "kit_antiestresse"
+    },
+    {
+      "id": "cordel",
+      "name": "Varal de Cordel",
+      "ingredients": [
+        "xilogravura",
+        "cordel"
+      ],
+      "profile": "artes_design",
+      "result": "kit_cordel"
+    },
+    {
+      "id": "forro",
+      "name": "Trio de Forró",
+      "ingredients": [
+        "sanfona",
+        "zabumba"
+      ],
+      "profile": "artes_design",
+      "result": "kit_forro"
+    },
+    {
+      "id": "enade",
+      "name": "Kit de Preparação ENADE",
+      "ingredients": [
+        "bolsa_reutilizavel",
+        "bloco_anotacoes",
+        "guia_preparacao_enade"
+      ],
+      "profile": "padrao",
+      "result": "kit_enade"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "id": 0,
+    "name": "Biblioteca Central",
+    "background": "res://backgrounds/biblioteca_central_1920x1080.png",
+    "arrival": [
+      5,
+      10
+    ],
+    "patience": 40,
+    "cap": 4,
+    "duration": 180,
+    "goal": 500,
+    "profiles": [
+      "medicina",
+      "direito",
+      "padrao"
+    ],
+    "rival_interval": [
+      20,
+      30
+    ],
+    "rival_away": 12,
+    "anxiety": 0.1,
+    "pin": "cordel",
+    "tip": "Cada viagem leva um item. Junte os componentes na mesa; segure interação para recolher o kit."
+  },
+  {
+    "id": 1,
+    "name": "Parque Esportivo / Praça",
+    "background": "res://backgrounds/parque_esportivo_1920x1080.png",
+    "arrival": [
+      2,
+      7
+    ],
+    "patience": 30,
+    "cap": 5,
+    "duration": 180,
+    "goal": 700,
+    "profiles": [
+      "medicina",
+      "direito",
+      "padrao",
+      "educacao_fisica"
+    ],
+    "rival_interval": [
+      15,
+      25
+    ],
+    "rival_away": 10,
+    "anxiety": 0.15,
+    "pin": "forro",
+    "tip": "Cuide do ritmo! Os novos kits de energia e acolhimento ajudam os colegas a organizar o festival."
+  },
+  {
+    "id": 2,
+    "name": "Espaço Cultural",
+    "background": "res://backgrounds/espaco_cultural_1920x1080.png",
+    "arrival": [
+      2,
+      5
+    ],
+    "patience": 23,
+    "cap": 6,
+    "duration": 180,
+    "goal": 900,
+    "profiles": [
+      "medicina",
+      "direito",
+      "padrao",
+      "educacao_fisica",
+      "artes_design"
+    ],
+    "rival_interval": [
+      12,
+      20
+    ],
+    "rival_away": 8,
+    "anxiety": 0.2,
+    "pin": "renda",
+    "tip": "Cordel e forró também fazem parte do conhecimento. Observe o vento e afaste o veterano pelo balcão."
+  },
+  {
+    "id": 3,
+    "name": "Festival",
+    "background": "res://backgrounds/praca_convivencia_1920x1080.png",
+    "arrival": [
+      1.5,
+      4
+    ],
+    "patience": 18,
+    "cap": 6,
+    "duration": 240,
+    "goal": 1200,
+    "profiles": [
+      "medicina",
+      "direito",
+      "padrao",
+      "educacao_fisica",
+      "artes_design"
+    ],
+    "rival_interval": [
+      10,
+      15
+    ],
+    "rival_away": 6,
+    "anxiety": 0.25,
+    "pin": "unifor",
+    "tip": "Agora você conhece o campus. Reúna os kits, acolha os colegas e faça o festival acontecer!"
+  }
+]

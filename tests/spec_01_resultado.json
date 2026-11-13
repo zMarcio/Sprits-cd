@@ -1,0 +1,8 @@
+{
+	"checks": 21,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"human_approval": "pending",
+	"physical_gamepads": "not tested",
+	"status": "passed"
+}

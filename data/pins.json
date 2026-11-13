@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cordel",
+    "title": "Cordel e xilogravura",
+    "text": "O cordel circula em pequenos folhetos com versos e narrativas. A xilogravura, gravura feita a partir de uma matriz de madeira, ganhou forte presença em suas capas. São expressões diferentes que frequentemente se encontram.",
+    "source": "IPHAN — Literatura de Cordel e Dossiê de Registro (2018)",
+    "url": "https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-imaterial/"
+  },
+  {
+    "id": "forro",
+    "title": "Forró",
+    "text": "Música, dança, festas e saberes fazem parte das Matrizes Tradicionais do Forró, reconhecidas como Patrimônio Cultural do Brasil. Sanfona, zabumba e triângulo são instrumentos de sua formação tradicional.",
+    "source": "IPHAN — Matrizes Tradicionais do Forró, registro de 2021",
+    "url": "https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-imaterial/"
+  },
+  {
+    "id": "renda",
+    "title": "Renda de bilro",
+    "text": "Sobre uma almofada, fios presos a pequenos bilros são cruzados seguindo um desenho. A renda de bilro faz parte dos saberes artesanais presentes no litoral cearense, transmitidos entre gerações.",
+    "source": "Governo do Ceará — CeArt, artesanato e renda de bilro",
+    "url": "https://www.ceara.gov.br/"
+  },
+  {
+    "id": "unifor",
+    "title": "Universidade e cultura",
+    "text": "O Espaço Cultural Unifor recebe exposições e ações educativas que aproximam universidade e comunidade. Neste jogo, essa relação inspira um festival fictício de encontro entre estudo, bem-estar e cultura.",
+    "source": "Universidade de Fortaleza — Espaço Cultural Unifor",
+    "url": "https://unifor.br/espaco-cultural-unifor"
+  }
+]

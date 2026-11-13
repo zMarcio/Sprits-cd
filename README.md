@@ -1,12 +1,28 @@
-# Caminhos da Unifor — personagens animados
+# Caminhos da Unifor — protótipo em Godot
 
-Pacote de 16 personagens, cada um em sua própria pasta, com frente, costas e um ciclo curto de caminhada para prototipagem em Godot 4.3 ou superior. Testado com Godot 4.6.3.
+Protótipo integrado com campanha e pacote de 16 personagens, cada um em sua própria pasta, com frente, costas e um ciclo curto de caminhada para prototipagem em Godot 4.3 ou superior. Testado com Godot 4.6.3.
 
-## Abrir a demonstração
+## Jogar a campanha integrada
+
+Requer **Godot 4.6.3**. Importe `project.godot`, aguarde as imagens e pressione **F5**.
+
+Menu → Jogar/Continuar → modo Normal ou Tranquilo → protagonistas/controles → mapa. A campanha tem Biblioteca, Parque/Praça, Espaço Cultural e Festival. Conclua as fases para conquistar seus pins culturais.
+
+- P1: **WASD**, **E** interagir, **Q** descartar, **Espaço** acolher.
+- P2: **setas**, **Enter**, **Shift direito**, **Ctrl direito**.
+- Gamepad associado: analógico/direcional, **A**, **X**, **Y**; **Start** pausa.
+- Nas mesas: toque em interação seleciona o próximo item; segure **0,4 s** para retirar. Com item nas mãos, interação deposita componente compatível ou entrega no balcão.
+- **Esc** abre pausa, receitas e opções. Dois jogadores compartilham duas mesas e o mesmo objetivo.
+
+Há sete kits, três filas por mapa, ansiedade, vento direcional, rival, pontuação/combo, quatro pins, álbum, opções e save com backup. O Modo Tranquilo não tem cronômetro e conserva progresso separado.
+
+Veja [o roteiro de teste integrado](tests/VALIDAR_INTEGRADO.md) e [a cobertura por spec, parâmetros provisórios e limites](specs/IMPLEMENTACAO_INTEGRADA.md). A sala antiga de validação da Spec 1 foi preservada em `scenes/validacao/spec_01.tscn` (F6) e no menu.
+
+## Abrir a galeria original
 
 1. Baixe e extraia o ZIP ou clone este repositório.
 2. No Godot, escolha **Importar** e selecione `project.godot`.
-3. Aguarde a importação das imagens e pressione **F6** na cena `demo/galeria.tscn`, ou **F5** para executar o projeto.
+3. Aguarde a importação das imagens e pressione **F6** na cena `demo/galeria.tscn`, para executar a galeria; **F5** abre a campanha integrada.
 4. Clique em um dos 16 personagens. Use **WASD** ou **setas** para andar. **Tab** seleciona o próximo; **V** alterna a galeria inteira entre frente e costas.
 
 O ciclo é inicial, com três poses por direção: parado e duas variações de passo. Há pequenas variações de desenho entre poses. O pacote cobre frente/costas; deslocamentos horizontais usam a última orientação vertical. Não inclui vistas laterais, corrida ou animações de interação.
@@ -77,3 +93,7 @@ Ele carrega as 16 cenas e 64 animações, verifica as texturas, observa o avanç
 ## Referências
 
 Arte gerada a partir do elenco da primeira entrega e dos documentos DOCX do projeto. As costas são interpretações novas consistentes com as roupas. O PDF de storyboards não foi inspecionado devido ao limite de transferência; os protagonistas continuam como propostas originais.
+
+## Produção de vídeos
+
+A skill [Game Pitch Video Director](.agents/skills/game-pitch-video/SKILL.md) reúne as instruções para criar trailers narrativos de 60 segundos, investigar os materiais do jogo, distinguir imagens conceituais de gameplay real e validar a exportação final.
