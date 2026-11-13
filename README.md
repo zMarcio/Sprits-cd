@@ -1,6 +1,15 @@
 # Caminhos da Unifor — protótipo em Godot
 
-Protótipo integrado com campanha e pacote de 16 personagens, cada um em sua própria pasta, com frente, costas e um ciclo curto de caminhada para prototipagem em Godot 4.3 ou superior. Testado com Godot 4.6.3.
+Protótipo integrado com campanha de quatro fases e pacote de 16 personagens, cada um em sua própria pasta, com frente, costas e um ciclo curto de caminhada. Use **Godot 4.6.3** para executar e testar o projeto.
+
+## Baixar, testar e reportar problemas
+
+- [Como baixar o ZIP, clonar e abrir no Godot](docs/instalacao/README.md).
+- [Como reportar um bug e escolher sua spec](docs/bugs/README.md).
+- [Abrir uma issue de correção no GitHub](https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml).
+- [Padrão de contribuição e correção](CONTRIBUTING.md) · [Instruções para IA/agentes](AGENTS.md).
+
+Bugs usam o título **`[BUG][SPEC-XX] descrição`**, por exemplo `[BUG][SPEC-02] Kit duplica ao retirar da mesa`. O formulário pede spec, versão, reprodução, esperado/observado e evidências; ao enviá-lo no GitHub, a issue é criada. Se não souber a spec, use TRIAGEM conforme o guia. Cada correção deve vincular a issue, o requisito e sua validação.
 
 ## Jogar a campanha integrada
 

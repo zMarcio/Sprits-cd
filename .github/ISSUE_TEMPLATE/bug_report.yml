@@ -1,0 +1,126 @@
+name: Bug por spec
+description: Relate um defeito do jogo e vincule a spec responsável.
+title: "[BUG][SPEC-XX] Descreva o comportamento observado"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de enviar, consulte o [guia de bugs](https://github.com/zMarcio/Sprits-cd/blob/main/docs/bugs/README.md) e pesquise duplicatas.
+        Substitua SPEC-XX no título pela spec principal. Se não souber, use [BUG][TRIAGEM].
+        Preencher e enviar este formulário cria uma issue de correção. Não inclua credenciais nos anexos.
+  - type: dropdown
+    id: spec_principal
+    attributes:
+      label: Spec principal
+      description: Escolha pelo comportamento afetado; a triagem pode ajustar a classificação.
+      options:
+        - SPEC-01 — Jogador e cooperativo
+        - SPEC-02 — Inventário e atendimento
+        - SPEC-03 — Receitas e validação
+        - SPEC-04 — Alunos, fila e paciência
+        - SPEC-05 — Navegação e algoritmos
+        - SPEC-06 — Eventos e Saúde
+        - SPEC-07 — Campanha e save
+        - SPEC-08 — Interface, acessibilidade e áudio
+        - SPEC-09 — Narrativa, conteúdo e arte
+        - SPEC-10 — Validação e entrega
+        - A classificar — triagem necessária
+    validations:
+      required: true
+  - type: input
+    id: specs_relacionadas
+    attributes:
+      label: Specs relacionadas
+      description: Opcional; mantenha apenas uma spec principal.
+      placeholder: "SPEC-01, SPEC-08"
+  - type: input
+    id: requisito
+    attributes:
+      label: Requisito ou cenário
+      description: Informe IDs existentes ou escreva A identificar na triagem.
+      placeholder: "INV-12; INV-A06"
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão testada
+      description: Commit real, dados do build-info.json ou data/origem do ZIP.
+      placeholder: "Commit abc1234; ou ZIP do main baixado em DD/MM/AAAA"
+    validations:
+      required: true
+  - type: textarea
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Versão exata do Godot, sistema operacional, hardware relevante e controles utilizados.
+      placeholder: "Godot 4.6.3; Windows 11; teclado; informar GPU/RAM se for problema de desempenho."
+    validations:
+      required: true
+  - type: input
+    id: contexto
+    attributes:
+      label: Modo e fase
+      description: Normal/Tranquilo, fase, individual/cooperativo e personagens, se relevante. Se falhar antes de jogar, indique a tela.
+      placeholder: "Normal; Biblioteca; cooperativo; P1 menino / P2 menina"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Uma sequência que outra pessoa consiga repetir; informe condições iniciais.
+      placeholder: |
+        1. Abrir...
+        2. Fazer...
+        3. Observar...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: Comportamento previsto pela spec/decisão vigente; identifique quando for proposta de ajuste.
+    validations:
+      required: true
+  - type: textarea
+    id: observado
+    attributes:
+      label: Resultado observado
+      description: O que aconteceu de fato; inclua a mensagem exata de erro quando existir.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequencia
+    attributes:
+      label: Frequência
+      options:
+        - Sempre
+        - Às vezes — detalhar nas evidências
+        - Aconteceu uma vez
+        - Ainda não consegui reproduzir novamente
+    validations:
+      required: true
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto
+      options:
+        - Bloqueia iniciar/jogar ou envolve perda de progresso
+        - Quebra uma mecânica ou permite resultado incorreto
+        - Prejudica interface, acessibilidade, áudio ou conteúdo
+        - Ainda precisa de avaliação
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Evidências
+      description: Arraste imagens/vídeos ou cole logs do Output. Se não houver evidência adicional, informe isso.
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Verificações iniciais
+      options:
+        - label: Pesquisei as issues existentes e este relato descreve um único problema.
+          required: true

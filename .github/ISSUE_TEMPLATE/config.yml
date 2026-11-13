@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Baixar e executar o projeto
+    url: https://github.com/zMarcio/Sprits-cd/blob/main/docs/instalacao/README.md
+    about: Instruções de instalação, controles e identificação da versão.
+  - name: Guia de bugs por spec
+    url: https://github.com/zMarcio/Sprits-cd/blob/main/docs/bugs/README.md
+    about: Escolha a spec, prepare a reprodução e siga o padrão de correção.
