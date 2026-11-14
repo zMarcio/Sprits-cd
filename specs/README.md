@@ -85,3 +85,10 @@ Campanha integrada implementada para testes, com 102 verificações automatizada
 - [F02 — Mesas de materiais](features/F02-mesas-de-materiais.md): issue #12; bancadas físicas e componentes sobre o tampo.
 - [F03 — Fundos e ambientação](features/F03-fundos-e-ambientacao.md): issue #13; background original e elementos do local.
 - [F04 — Escopo por mapa](features/F04-escopo-de-alunos-e-materiais.md): issue #14; distribuição temática aprovada em DEC-69. [Validação do conjunto](../docs/features/F02-F04/README.md).
+
+## Próximas melhorias especificadas — pendentes de implementação
+
+- [F05 — Esteira de entrega](features/F05-esteira-de-entrega.md): issue #15; substituir a faixa/linha por balcão de despacho com três módulos, direção visível e feedback de entrega.
+- [F06 — Bancadas de coleta vistas de cima](features/F06-bancadas-de-coleta-topdown.md): issue #16; tampo amplo, lugares separados e foco fiel ao material coletado.
+
+As duas specs são propostas para revisão. Nenhum novo asset, código de gameplay ou teste de implementação foi criado nesta etapa.

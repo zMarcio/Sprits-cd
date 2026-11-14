@@ -28,6 +28,13 @@ Materiais ficam sobre bancadas de estoque. Pegue um componente, leve à mesa de 
 
 Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Specs, fotos e validação](docs/features/F02-F04/README.md).
 
+## Melhorias especificadas para revisão (F05–F06)
+
+- [Esteira de entrega](specs/features/F05-esteira-de-entrega.md): balcão de despacho com três módulos e feedback da passagem do kit.
+- [Bancadas de coleta vistas de cima](specs/features/F06-bancadas-de-coleta-topdown.md): tampo amplo, componentes separados e destaque do material selecionado.
+
+Status: specs criadas; implementação e novos assets pendentes.
+
 ## Jogar a campanha integrada
 
 Requer **Godot 4.6.3**. Importe `project.godot`, aguarde as imagens e pressione **F5**.
