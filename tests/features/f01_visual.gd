@@ -1,7 +1,7 @@
 extends SceneTree
 ## Fixtures visuais; não representam partida vencida nem aceite humano.
 var game:Node2D
-const OUTPUT="res://docs/features/F01/capturas/"
+const OUTPUT="res://docs/features/F02-F04/capturas/regressao-f01/"
 func _initialize():call_deferred("run")
 func capture(name:String):
 	game.board.queue_redraw();game.hud.queue_redraw()
@@ -23,12 +23,12 @@ func run():
 		game.start_phase(phase);game.begin_round();game.set_physics_process(false)
 		for id in game.round_state.students.keys():game.round_state.remove_student(id)
 		game._sync_students(0)
-		add_student(0,"medicina","kit_medicina")
-		add_student(1,"direito","kit_direito")
-		add_student(2,"padrao","kit_enade",true)
+		for q in 3:
+			var recipe:Dictionary=game.round_state.available_recipes[q%game.round_state.available_recipes.size()]
+			add_student(q,recipe.profile,recipe.result,recipe.profile=="padrao")
 		game.round_state.students[game.round_state.queues[2][0]].patience=2
-		game.round_state.tables[0].items=["livro_biologia"]
-		game.round_state.hands[1]="estetoscopio"
+		game.round_state.tables[0].items=[game.round_state.available_recipes[0].ingredients[0]]
+		game.round_state.hands[1]=game.round_state.available_recipes[0].ingredients[1]
 		game.players[0].position=game.table_position(0)+Vector2(0,52)
 		game.players[1].position=game.source_position(game.round_state.sources.size()-2)-Vector2(0,48)
 		paused=true

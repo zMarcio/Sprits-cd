@@ -135,3 +135,7 @@ Quatro pins culturais aprovados, um por fase. Cordel e xilogravura compartilham 
 | Festival | Papel cultural da Unifor |
 
 O usuário aprovou essa distribuição. Cada pin é conquistado ao concluir sua fase, com estado vazio antes e preenchido depois; no álbum apresenta ilustração, texto e fonte. A associação cultural não restringe as receitas da fase. Progresso permanece separado por modo conforme DEC-51. Esta decisão resolve a associação pendente em DEC-60.
+
+## DEC-69 — Evolução temática e bancadas
+
+A [F04](features/F04-escopo-de-alunos-e-materiais.md) substitui DEC-50 quanto aos perfis/receitas: especialização temática nos três primeiros mapas, com todos no Festival. Componentes resultam dessas receitas, sem materiais alheios. Sequência, IDs, metas, duração, pins e save não mudam.

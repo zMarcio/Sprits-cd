@@ -127,5 +127,5 @@ func run():
 	game.store.options.bindings={"1:interagir":{"key":KEY_F,"location":KEY_LOCATION_UNSPECIFIED}}
 	check(game.action_hint("interagir",0)=="F","rodapé respeita remapeamento de P1")
 	var report={"checks":checks.size(),"failures":failures,"status":"passed" if failures.is_empty() else "failed","engine":Engine.get_version_info().string,"human_approval":"pending"}
-	FileAccess.open("res://tests/features/f01_resultado.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open("res://tests/features/f01_revalidacao_f04.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

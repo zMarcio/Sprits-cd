@@ -124,3 +124,7 @@ Cada perfil continua restrito ao próprio escopo aprovado. Preservar intervalos 
 ## DEC-57 — Composição de modo e ansiedade
 
 No Modo Tranquilo, consumir paciência a 0,5×; se aluno padrão ENADE for ansioso, aplicar 1,25× sobre essa taxa, totalizando 0,625×. No modo normal, taxas continuam 1× e 1,25×. Respeitar início de espera no spot, pausa e ordenação por tempo real restante.
+
+## DEC-69 — Evolução temática e bancadas
+
+A distribuição temática da [F04](features/F04-escopo-de-alunos-e-materiais.md) substitui a ampliação cumulativa de DEC-50: Biblioteca Medicina/Direito; Parque Educação Física/ENADE; Cultural Artes/Design/ENADE; Festival todos. Apenas receitas habilitadas desses perfis são sorteadas. Limites 4/5/6/6, paciência 40/30/23/18, intervalos e multiplicadores permanecem iguais.

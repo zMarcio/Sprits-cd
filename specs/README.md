@@ -81,3 +81,7 @@ Campanha integrada implementada para testes, com 102 verificações automatizada
 ## Features posteriores
 
 - [F01 — Visão top-down, atendimento e mapas temáticos](features/F01-topdown-atendimento-mapas.md): issue #10; layout aprovado, sprites originais mantidos conforme DEC-68. [Validação e capturas](../docs/features/F01/README.md).
+
+- [F02 — Mesas de materiais](features/F02-mesas-de-materiais.md): issue #12; bancadas físicas e componentes sobre o tampo.
+- [F03 — Fundos e ambientação](features/F03-fundos-e-ambientacao.md): issue #13; background original e elementos do local.
+- [F04 — Escopo por mapa](features/F04-escopo-de-alunos-e-materiais.md): issue #14; distribuição temática aprovada em DEC-69. [Validação do conjunto](../docs/features/F02-F04/README.md).

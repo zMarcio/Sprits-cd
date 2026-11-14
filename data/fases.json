@@ -13,8 +13,7 @@
     "goal": 500,
     "profiles": [
       "medicina",
-      "direito",
-      "padrao"
+      "direito"
     ],
     "rival_interval": [
       20,
@@ -23,7 +22,11 @@
     "rival_away": 12,
     "anxiety": 0.1,
     "pin": "cordel",
-    "tip": "Cada viagem leva um item. Junte os componentes na mesa; segure interação para recolher o kit."
+    "tip": "Cada viagem leva um item. Junte os componentes na mesa; segure interação para recolher o kit.",
+    "recipes": [
+      "medicina",
+      "direito"
+    ]
   },
   {
     "id": 1,
@@ -38,10 +41,8 @@
     "duration": 180,
     "goal": 700,
     "profiles": [
-      "medicina",
-      "direito",
-      "padrao",
-      "educacao_fisica"
+      "educacao_fisica",
+      "padrao"
     ],
     "rival_interval": [
       15,
@@ -50,7 +51,12 @@
     "rival_away": 10,
     "anxiety": 0.15,
     "pin": "forro",
-    "tip": "Cuide do ritmo! Os novos kits de energia e acolhimento ajudam os colegas a organizar o festival."
+    "tip": "Cuide do ritmo! Os novos kits de energia e acolhimento ajudam os colegas a organizar o festival.",
+    "recipes": [
+      "energia",
+      "antiestresse",
+      "enade"
+    ]
   },
   {
     "id": 2,
@@ -65,11 +71,8 @@
     "duration": 180,
     "goal": 900,
     "profiles": [
-      "medicina",
-      "direito",
-      "padrao",
-      "educacao_fisica",
-      "artes_design"
+      "artes_design",
+      "padrao"
     ],
     "rival_interval": [
       12,
@@ -78,7 +81,12 @@
     "rival_away": 8,
     "anxiety": 0.2,
     "pin": "renda",
-    "tip": "Cordel e forró também fazem parte do conhecimento. Observe o vento e afaste o veterano pelo balcão."
+    "tip": "Cordel e forró também fazem parte do conhecimento. Observe o vento e afaste o veterano pelo balcão.",
+    "recipes": [
+      "cordel",
+      "forro",
+      "enade"
+    ]
   },
   {
     "id": 3,
@@ -106,6 +114,15 @@
     "rival_away": 6,
     "anxiety": 0.25,
     "pin": "unifor",
-    "tip": "Agora você conhece o campus. Reúna os kits, acolha os colegas e faça o festival acontecer!"
+    "tip": "Agora você conhece o campus. Reúna os kits, acolha os colegas e faça o festival acontecer!",
+    "recipes": [
+      "medicina",
+      "direito",
+      "energia",
+      "antiestresse",
+      "cordel",
+      "forro",
+      "enade"
+    ]
   }
 ]

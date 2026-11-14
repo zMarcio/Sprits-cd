@@ -48,7 +48,8 @@ static func draw_prop(c:CanvasItem,prop:Dictionary,theme:Dictionary) -> void:
 				c.draw_circle(p,22,Color("739758") if i%2 else Color("628d55"))
 			c.draw_circle(center,27,Color("85a968"))
 		"court":
-			box(c,r,Color("638b91"),8)
+			box(c,r,Color("5893bc"),8)
+			for x in [at.x+10,r.end.x-44]:box(c,Rect2(x,center.y-30,34,60),Color("d79b61"),2)
 			c.draw_rect(r.grow(-9),Color("e3e5bd"),false,2)
 			c.draw_line(Vector2(center.x,at.y+9),Vector2(center.x,r.end.y-9),Color("e3e5bd"),2)
 			c.draw_arc(center,24,0,TAU,36,Color("e3e5bd"),2)
@@ -91,7 +92,39 @@ static func draw_prop(c:CanvasItem,prop:Dictionary,theme:Dictionary) -> void:
 		"exhibition":
 			box(c,r,Color("9a6c50"),5,edge)
 			for i in 3:
-				var frame:=Rect2(at+Vector2(9,8+i*44),Vector2(r.size.x-18,36))
-				box(c,frame,Color("edcf95"),2)
-				c.draw_colored_polygon(PackedVector2Array([frame.position+Vector2(5,30),frame.position+Vector2(25,5),frame.position+Vector2(58,30)]),Color("627a6d"))
-				c.draw_circle(frame.position+Vector2(49,10),5,Color("cc8552"))
+				var frame:=Rect2(at+Vector2(7,8+i*44),Vector2(r.size.x-14,36))
+				box(c,frame,Color("bf8b60"),2)
+				var p:=frame.get_center()
+				for j in 12:
+					var tip:=p+Vector2.from_angle(j*TAU/12)*11
+					c.draw_circle(tip,4,Color("f2deb3"),false,1)
+					c.draw_line(p,tip,Color("f2deb3"),1)
+				c.draw_arc(p,15,0,TAU,32,Color("f2deb3"),1)
+		"stall":
+			box(c,r,Color("b58c5c"),5,edge)
+			box(c,Rect2(at+Vector2(5,5),Vector2(r.size.x-10,24)),Color("d1b27b"),3)
+			for j in 7:
+				var stripe:=r.size.x/7
+				box(c,Rect2(at+Vector2(j*stripe,0),Vector2(stripe,18)),Color("709950") if j%2 else Color("efeacb"),3)
+			box(c,Rect2(at+Vector2(7,34),Vector2(r.size.x-14,r.size.y-40)),Color("648b51"),3)
+			for j in 5:c.draw_circle(at+Vector2(18+j*13,27),5,Color("edbf5d") if j%2 else Color("a4b35b"))
+			box(c,Rect2(at+Vector2(r.size.x-34,20),Vector2(15,18)),Color("e1c68a"),3)
+			c.draw_line(at+Vector2(r.size.x-26,24),at+Vector2(r.size.x-26,32),Color("dc9754"),3)
+
+static func floor_pattern(c:CanvasItem,r:Rect2,theme:Dictionary,index:int) -> void:
+	var line:=Color(theme.tile)
+	if index==0:
+		for x in range(int(r.position.x),int(r.end.x),32):
+			for y in range(int(r.position.y),int(r.end.y)-30,32):c.draw_rect(Rect2(x,y,30,30),line,false,1)
+	elif index==2:
+		# Tijolos diagonais em terracota, como o piso do Espaço Cultural.
+		for row in range(0,int(r.size.y)-24,20):
+			for col in range(0,int(r.size.x)-32,30):
+				var at:=r.position+Vector2(col+(15 if row%40 else 0),row)
+				c.draw_polyline(PackedVector2Array([at+Vector2(0,10),at+Vector2(10,0),at+Vector2(28,18),at+Vector2(18,28)]),line,1)
+	else:
+		for row in range(0,int(r.size.y)-18,20):
+			c.draw_line(r.position+Vector2(0,row),Vector2(r.end.x,r.position.y+row),line,1)
+			for col in range(0,int(r.size.x)-32,40):
+				var x:=r.position.x+col+(20 if row%40 else 0)
+				c.draw_line(Vector2(x,r.position.y+row),Vector2(x,r.position.y+row+20),line,1)

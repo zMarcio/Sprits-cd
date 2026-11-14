@@ -8,8 +8,15 @@ const QUEUE_STEP := 56.0
 
 static func queue_position(queue: int, index: int) -> Vector2:
 	return Vector2(SPOTS[queue].x+index*QUEUE_STEP,276)
-static func source_position(index:int,count:int) -> Vector2:
-	return Vector2(576-(count-1)*28+index*56,568)
+static func stock_position(index:int,count:int) -> Vector2:
+	return Vector2(576+(index-(count-1)*.5)*128,568)
+static func stock_rect(index:int,count:int) -> Rect2:
+	return Rect2(stock_position(index,count)-Vector2(56,20),Vector2(112,48))
+static func source_position(index:int,groups:Array) -> Vector2:
+	for i in groups.size():
+		var slot:int=groups[i].find(index)
+		if slot>=0:return stock_position(i,groups.size())+Vector2((slot-(groups[i].size()-1)*.5)*32,0)
+	return Vector2(INF,INF)
 static func table_position(index:int,cooperative:bool) -> Vector2:
 	return Vector2(432+index*304,456) if cooperative else Vector2(576,456)
 static func table_rect(index:int,cooperative:bool) -> Rect2:
@@ -17,7 +24,7 @@ static func table_rect(index:int,cooperative:bool) -> Rect2:
 static func theme(index:int) -> Dictionary:
 	return [
 		{"name":"BIBLIOTECA CENTRAL","floor":"d8c8a2","tile":"c7b690","wall":"375b72","accent":"6fb9d0","light":"f4e9c9"},
-		{"name":"PARQUE ESPORTIVO","floor":"9fba9d","tile":"8ca98a","wall":"365f5b","accent":"ffce75","light":"e1ead0"},
+		{"name":"PARQUE ESPORTIVO","floor":"c8bea4","tile":"b4ad95","wall":"365f5b","accent":"ffce75","light":"e1ead0"},
 		{"name":"ESPAÇO CULTURAL","floor":"ce9875","tile":"bb8666","wall":"704e47","accent":"f8c06e","light":"efcf9b"},
 		{"name":"FESTIVAL NO CAMPUS","floor":"d8c9ab","tile":"c4b695","wall":"526d64","accent":"f1c66d","light":"f5e8c5"}
 	][index]
@@ -32,8 +39,8 @@ static func props(index:int) -> Array:
 		1:return [
 			{"kind":"court","rect":Rect2(88,376,220,164),"solid":false},
 			{"kind":"water","rect":Rect2(332,386,32,38),"solid":true},
-			{"kind":"bench","rect":Rect2(1020,392,44,128),"solid":true},
-			{"kind":"balls","rect":Rect2(954,398,44,44),"solid":true},
+			{"kind":"bench","rect":Rect2(1020,464,44,128),"solid":true},
+			{"kind":"stall","rect":Rect2(900,384,164,64),"solid":true},
 			{"kind":"plant","rect":Rect2(88,562,36,36),"solid":true}]
 		2:return [
 			{"kind":"stage","rect":Rect2(88,374,220,174),"solid":false},
@@ -44,15 +51,18 @@ static func props(index:int) -> Array:
 		_:return [
 			{"kind":"tree","rect":Rect2(88,398,104,104),"solid":true},
 			{"kind":"bench","rect":Rect2(242,400,84,34),"solid":true},
-			{"kind":"bench","rect":Rect2(968,400,88,34),"solid":true},
+			{"kind":"stall","rect":Rect2(920,388,144,60),"solid":true},
 			{"kind":"flowers","rect":Rect2(96,532,48,40),"solid":true},
 			{"kind":"flowers","rect":Rect2(1016,528,48,40),"solid":true}]
 static func walls() -> Array[Rect2]:
 	return [Rect2(48,320,1056,12),Rect2(48,608,1056,12),Rect2(48,320,12,300),Rect2(1092,320,12,300)]
-static func solids(index:int,cooperative:bool,count:int) -> Array[Rect2]:
+static func solids(index:int,cooperative:bool,groups:Array) -> Array[Rect2]:
 	var result:Array[Rect2]=walls()
 	for i in (2 if cooperative else 1):result.append(table_rect(i,cooperative))
-	for i in count:result.append(Rect2(source_position(i,count)-Vector2(24,20),Vector2(48,40)))
+	for i in groups.size():result.append(stock_rect(i,groups.size()))
 	for prop in props(index):
 		if prop.solid:result.append(prop.rect)
 	return result
+
+static func background_panorama(index:int) -> Rect2:
+	return [Rect2(0,160,1920,128),Rect2(0,20,1920,128),Rect2(0,110,1920,128),Rect2(0,300,1920,128)][index]

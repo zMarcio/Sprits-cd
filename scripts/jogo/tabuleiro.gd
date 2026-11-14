@@ -19,11 +19,14 @@ func _draw() -> void:
 		return
 	var theme:Dictionary=Layout.theme(game.selected_phase)
 	var accent:=Color(theme.accent)
-	draw_rect(Rect2(0,80,1152,640),Color("75977b"))
+	image(self,game.phases[game.selected_phase].background,Rect2(0,80,1152,594))
+	draw_rect(Rect2(0,80,1152,594),Color(0.03,0.08,0.08,.12))
+	var background:Texture2D=game.icon(game.phases[game.selected_phase].background)
+	if background!=null:draw_texture_rect_region(background,Rect2(0,80,1152,77),Layout.background_panorama(game.selected_phase))
 	# Praça de circulação dos colegas; nenhuma fachada frontal sobre o mapa.
-	Decor.box(self,Rect2(32,100,1088,216),Color("bfb69c"),16)
+	Decor.box(self,Rect2(32,152,1088,164),Color("bfb69c"),16)
 	for x in range(44,1110,28):
-		for y in range(112,309,28):draw_rect(Rect2(x,y,25,25),Color(1,1,.9,.09 if (x+y)%3 else .16))
+		for y in range(164,309,28):draw_rect(Rect2(x,y,25,25),Color(1,1,.9,.09 if (x+y)%3 else .16))
 	for q in 3:
 		var x:float=Layout.SPOTS[q].x
 		Decor.box(self,Rect2(x-30,158,284,140),Color("e1d6b6"),16)
@@ -35,9 +38,7 @@ func _draw() -> void:
 		draw_line(Vector2(x-32,302),Vector2(x+260,302),accent,3)
 	# Espaço do jogador, mobiliário e colisões usam uma planta única.
 	Decor.box(self,Layout.WORK,Color(theme.floor),8)
-	for x in range(60,1093,32):
-		for y in range(334,608,32):
-			draw_rect(Rect2(x,y,30,30),Color(theme.tile),false,1)
+	Decor.floor_pattern(self,Rect2(60,332,1032,276),theme,game.selected_phase)
 	for prop in Layout.props(game.selected_phase):Decor.draw_prop(self,prop,theme)
 	for wall in Layout.walls():
 		draw_rect(wall,Color(theme.wall))
@@ -46,12 +47,6 @@ func _draw() -> void:
 		var at:Vector2=Layout.SPOTS[q]
 		Decor.box(self,Rect2(at-Vector2(26,10),Vector2(52,26)),accent,7)
 		text(self,"0%d"%(q+1),at+Vector2(-12,10),12,INK)
-	for i in game.round_state.sources.size():
-		var at:Vector2=game.source_position(i)
-		Decor.box(self,Rect2(at-Vector2(22,16),Vector2(48,40)),Color(0,0,0,.16),6)
-		Decor.box(self,Rect2(at-Vector2(24,20),Vector2(48,40)),Color(theme.wall),6)
-		Decor.box(self,Rect2(at-Vector2(21,17),Vector2(42,34)),Color(theme.light),4)
-		image(self,game.round_state.sources[i],Rect2(at-Vector2(17,17),Vector2(34,34)))
 	for i in game.round_state.tables.size():
 		text(self,"MESA %d"%(i+1),game.table_position(i)+Vector2(-31,-34),10,INK)
 	if game.selected_phase==3:
@@ -78,7 +73,7 @@ func draw_hud(canvas:CanvasItem) -> void:
 	text(canvas,"SEM LIMITE" if state.tranquil else "%02d:%02d"%[int(ceil(state.remaining))/60,int(ceil(state.remaining))%60],Vector2(486,33),19)
 	text(canvas,"%d / %d pts%s"%[state.points,state.phase.goal," ✓" if state.passed else ""],Vector2(712,32),16)
 	text(canvas,"Combo +%d%%"%mini(state.combo,15),Vector2(966,32),12)
-	var notice:="Monte os kits · entregue na ordem da fila"
+	var notice:String="Neste mapa: "+game.phase_scope_label(game.selected_phase)
 	if game.wind_elapsed>=0:
 		notice="VENTO → "+direction_name(game.wind_direction)
 		if game.wind_elapsed>=1 and game.wind_elapsed<3:notice+=" · muda para %s em %.1f s"%[direction_name(game.wind_next),3-game.wind_elapsed]
@@ -131,7 +126,8 @@ func _draw_order(canvas:CanvasItem,q:int) -> void:
 	var state=game.round_state
 	var x:float=Layout.SPOTS[q].x
 	var title:="PONTO %d · %d/5"%[q+1,state.queues[q].size()]
-	text(canvas,title,Vector2(x-28,143),11,INK)
+	Decor.box(canvas,Rect2(x-32,124,288,28),Color("173c47"),7)
+	text(canvas,title,Vector2(x-24,144),11,CREAM)
 	var r:=order_rect(q)
 	if state.queues[q].is_empty():
 		text(canvas,"Aguardando colegas",r.position+Vector2(3,22),10)
@@ -169,7 +165,9 @@ func _draw_player_panel(canvas:CanvasItem,i:int) -> void:
 			var hints:=table_hints(i,target.index)
 			line2=hints[0]+" · "+hints[1]
 			if game.holding.has(i):canvas.draw_rect(Rect2(x+94,714,440*clampf(game.holding[i].elapsed/float(game.tuning.table_hold_seconds),0,1),3),tint)
-		elif target.kind=="source":line1="Pegar: "+state.catalog.name_of(state.sources[target.index])
+		elif target.kind=="source":
+			line1="Pegar: "+state.catalog.name_of(state.sources[target.index])
+			line2=game.action_hint("interagir",i)+": pegar da bancada · mãos livres"
 		elif target.kind=="delivery":
 			line1="Entregar ao 1º · ponto %d"%(target.index+1)
 			line2=game.action_hint("encaminhar",i)+": acolher quando indicado"
@@ -197,6 +195,6 @@ func table_hints(player_index: int, table: int) -> Array:
 		return ["Mesa com kit","Libere as mãos"]
 	var proposed: Array = state.tables[table].items.duplicate()
 	proposed.append(held)
-	if state.catalog.candidates(proposed,state.phase.profiles).is_empty():
+	if state.candidates(proposed).is_empty():
 		return ["Incompatível","Item na mão"]
 	return ["Toque: colocar","Componente"]

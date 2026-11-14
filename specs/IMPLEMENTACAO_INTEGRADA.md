@@ -51,6 +51,12 @@ A [feature F01](features/F01-topdown-atendimento-mapas.md) reorganiza a campanha
 
 Música e efeitos são sintetizados originais (`audio/ORIGEM.md`). O canal de falas está pronto, mas os diálogos desta versão são em texto: **não há dublagem**. Nenhuma música comercial foi adicionada. As origens dos personagens e fundos permanecem nos READMEs do pacote original; revisão institucional e licenças finais continuam parte da entrega editorial.
 
+## Incremento F02–F04
+
+[DEC-69](decisions.md) especializa os alunos/receitas dos três primeiros mapas e reúne todos no Festival. `data/fases.json` declara perfis e receitas; o escopo resolvido alimenta sorteio, materiais, montagem e pausa. Biblioteca tem 4 tipos de materiais; Parque e Cultural, 7 cada; Festival, 15. O estoque se repõe como as fontes anteriores.
+
+Materiais aparecem sobre bancadas usando o PNG original de fornecimento; as mesas de montagem continuam separadas. Cada local usa seu background original na moldura/panorama e piso/decoração relacionados na área jogável. [Specs e evidências](../docs/features/F02-F04/README.md). As listas cumulativas anteriores de DEC-50 foram substituídas; os demais parâmetros da campanha e os saves permanecem.
+
 ## Algoritmos e pendências acadêmicas
 
 - FIFO por ponto, min-heap de urgência, hash de receitas, A* e BFS têm uso real no código.

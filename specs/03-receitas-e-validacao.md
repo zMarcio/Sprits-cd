@@ -67,3 +67,7 @@ O catálogo aprovado não possui receitas em que uma combinação pronta seja su
 | REC-A09 | Retirar pela UI o único componente de uma mesa parcial | Mesa vazia fica apta a iniciar qualquer receita permitida; candidatas antigas não ficam travadas. |
 
 Verificação futura: chaves com multiplicidade, compatibilidade por multiconjunto, permutações de ingredientes, referências inválidas, autocraft atômico e integração fonte → mesa → kit → balcão. Não foram implementados código ou testes nesta revisão documental.
+
+## DEC-69 — Evolução temática e bancadas
+
+A [F04](features/F04-escopo-de-alunos-e-materiais.md) exige whitelist explícita de receitas por fase além dos perfis. Depósito/candidatas, fontes, sorteio de pedidos e receitas da pausa compartilham esse escopo; uma receita do mesmo perfil pode ficar desabilitada. O catálogo global mantém as sete receitas.

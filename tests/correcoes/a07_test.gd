@@ -4,7 +4,7 @@ func run():
 	var game=load("res://scenes/jogo/campanha.tscn").instantiate();root.add_child(game);await process_frame
 	game.start_phase(0);game.begin_round();var state=game.round_state
 	assert(game.board.table_hints(0,0)[0]=="Mesa vazia")
-	state.collect(0,state.sources.find("bolsa_reutilizavel"))
+	state.collect(0,state.sources.find("livro_biologia"))
 	assert(game.board.table_hints(0,0)[0]=="Toque: colocar")
 	assert(state.deposit(0,0))
 	assert(game.board.table_hints(0,0)[1]=="Segure: retirar")

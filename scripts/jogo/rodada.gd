@@ -27,6 +27,8 @@ var spawn_blocked := false
 var heap = Heap.new()
 var heap_due := 0.0
 var sources: Array = []
+var available_recipes: Array = []
+var source_groups: Array = []
 # Parametrização provisória do acolhimento, aberta à avaliação do usuário.
 var health_enabled := true
 var critical_fraction := 0.2
@@ -46,7 +48,11 @@ func setup(data: Dictionary, quiet: bool, cooperative: bool, random_seed: int = 
 		rng.seed = random_seed
 	for i in (2 if cooperative else 1):
 		tables.append({"items": [], "result":"", "version":0})
-	sources = catalog.components_for(phase.profiles)
+	catalog.errors.append_array(catalog.validate_phase(phase))
+	if not catalog.errors.is_empty():return
+	available_recipes = catalog.recipes_for_phase(phase)
+	sources = catalog.components_for_recipes(available_recipes)
+	source_groups = catalog.source_groups(available_recipes,sources)
 
 func start() -> void:
 	active = catalog.errors.is_empty()
@@ -113,7 +119,8 @@ func spawn(queue: int, profile: String = "", kit: String = "") -> int:
 		profile = phase.profiles[rng.randi_range(0, phase.profiles.size() - 1)]
 	if profile not in phase.profiles:
 		return -1
-	var allowed: Array = catalog.recipes.filter(func(recipe): return recipe.profile == profile)
+	var allowed: Array = available_recipes.filter(func(recipe): return recipe.profile == profile)
+	if allowed.is_empty():return -1
 	if kit.is_empty():
 		kit = allowed[rng.randi_range(0, allowed.size() - 1)].result
 	if allowed.filter(func(recipe): return recipe.result == kit).is_empty():
@@ -160,7 +167,7 @@ func deposit(player: int, table: int) -> bool:
 		return false
 	var proposed: Array = station.items.duplicate()
 	proposed.append(hands[player])
-	if catalog.candidates(proposed, phase.profiles).is_empty():
+	if candidates(proposed).is_empty():
 		event.emit("error", "Esse componente não combina. Continua nas suas mãos.")
 		return false
 	station.items = proposed
@@ -257,3 +264,6 @@ func finish() -> void:
 		return
 	active = false
 	ended.emit()
+
+func candidates(content: Array) -> Array:
+	return available_recipes.filter(func(recipe):return Catalog.subset(content,recipe.ingredients))
