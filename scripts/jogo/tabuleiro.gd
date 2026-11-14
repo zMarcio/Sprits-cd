@@ -128,7 +128,7 @@ func direction_name(direction: Vector2) -> String:
 	return "BAIXO"
 
 func order_rect(queue: int) -> Rect2:
-	return Rect2(game.SPOTS[queue].x-106,94,184,184)
+	return Rect2(game.SPOTS[queue].x-224,94,184,184)
 
 func fit_label(value: String, size: int, width: float) -> String:
 	var pixels := roundi(size * float(game.store.options.scale))
