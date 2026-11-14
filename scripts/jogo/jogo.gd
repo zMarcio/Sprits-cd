@@ -635,9 +635,6 @@ func _input(event: InputEvent) -> void:
 			capture_binding = ""
 			binding_notice.text = "Alteração cancelada."
 			return
-		var parts := capture_binding.split(":")
-		var id := int(parts[0])
-		var verb: String = parts[1]
 		var candidate: Dictionary = store.options.bindings.duplicate(true)
 		candidate[capture_binding] = {"key":int(event.physical_keycode),"location":int(event.location)}
 		var conflicts := Controls.conflicts(candidate,SessaoJogador.devices,SessaoJogador.cooperative)
@@ -869,11 +866,14 @@ func show_options() -> void:
 	_focus_first(column)
 
 func _apply_bindings() -> bool:
+	var previous_error := input_error
 	var conflicts := Controls.conflicts(store.options.bindings,SessaoJogador.devices,SessaoJogador.cooperative)
 	input_error = "\n".join(conflicts)
 	if not conflicts.is_empty():
 		store.notice = input_error + " Ajuste as teclas nas opções."
 		return false
+	if not previous_error.is_empty() and store.notice.begins_with(previous_error):
+		store.notice = ""
 	var keys := Controls.keyboard_map(store.options.bindings)
 	for player in [1,2]:
 		Controls.configure(player,SessaoJogador.devices[player-1])
