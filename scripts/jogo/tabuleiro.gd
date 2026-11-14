@@ -180,8 +180,24 @@ func _draw_table_panel(canvas: CanvasItem, player_index: int, table: int) -> voi
 				canvas.draw_rect(Rect2(at+Vector2(4,32+i*42),Vector2(109,40)),Color("3c737b"))
 			image(canvas,content[i],Rect2(at+Vector2(10,35+i*42),Vector2(34,34)))
 			text(canvas,"◀" if i==selected else "",at+Vector2(58,59+i*42),12)
-	text(canvas,"Toque: próximo",at+Vector2(4,181),9)
-	text(canvas,"Segure: retirar",at+Vector2(4,201),9)
+	var hints := table_hints(player_index,table)
+	text(canvas,fit_label(hints[0],9,109),at+Vector2(4,181),9)
+	text(canvas,fit_label(hints[1],9,109),at+Vector2(4,201),9)
 	if game.holding.has(player_index):
 		var fraction: float = clampf(game.holding[player_index].elapsed/float(game.tuning.table_hold_seconds),0,1)
 		canvas.draw_rect(Rect2(at+Vector2(4,210),Vector2(109*fraction,5)),Color("ffd166"))
+
+func table_hints(player_index: int, table: int) -> Array:
+	var state = game.round_state
+	var held: String = state.hands[player_index]
+	if held.is_empty():
+		return ["Mesa vazia","Traga componente"] if state.table_items(table).is_empty() else ["Toque: próximo","Segure: retirar"]
+	if state.catalog.items[held].kind == "kit":
+		return ["Kit nas mãos","Leve ao balcão"]
+	if not state.tables[table].result.is_empty():
+		return ["Mesa com kit","Libere as mãos"]
+	var proposed: Array = state.tables[table].items.duplicate()
+	proposed.append(held)
+	if state.catalog.candidates(proposed,state.phase.profiles).is_empty():
+		return ["Incompatível","Item na mão"]
+	return ["Toque: depositar","Componente"]
