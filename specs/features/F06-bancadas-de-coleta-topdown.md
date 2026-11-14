@@ -1,6 +1,6 @@
 # F06 — Melhor leitura 2D das bancadas de coleta
 
-Status: **especificada para revisão** em 14/11/2026. Implementação, novos assets e validação visual pendentes. Este documento não declara a feature implementada.
+Status: **implementada para teste humano** em 14/11/2026, após a autorização “faça”. Novos assets, render e verificações disponíveis em [validação e fotos](../../docs/features/F05-F06/README.md). Aceite visual humano pendente.
 
 ## Pedido e problema observado
 
@@ -10,13 +10,13 @@ Na versão `dc8875f`, `scripts/jogo/estoque_visual.gd` usa `fonte_materiais.png`
 
 Domínios: SPEC-02 (coleta), SPEC-05 (planta/colisão), SPEC-08 (leitura/foco), SPEC-09 (arte). Evolui F02; mantém os escopos de F04. F05 trata da entrega, que deve continuar visualmente distinta. [Issue de feature #16](https://github.com/zMarcio/Sprits-cd/issues/16).
 
-## Proposta de solução
+## Solução implementada
 
 Usar uma **bancada de estoque vista de cima**, com tampo amplo e lugares visíveis para os componentes. Reduzir a frente vertical/gavetas, separar os lugares por bandejas ou divisórias sutis e destacar exatamente o material que será coletado. A câmera permanece 2D; os sprites antigos dos personagens continuam em uso.
 
 Criar variante nova do móvel, preservando o PNG anterior como original. Esta proposta substitui a obrigação de usar exatamente o desenho frontal de F02-REQ-01 na campanha; conserva o fornecimento físico de materiais, a reposição automática e as mesas de montagem separadas.
 
-**Dimensões propostas para produção:** base transparente de aproximadamente 128×80 px, com tampo útil de pelo menos 112×48 px; componentes em torno de 32×32 px, com intervalo visual mínimo de 4 px. A escala final e o retângulo da planta devem ser ajustados em conjunto após render, sem espremer a arte para caber na geometria antiga. São parâmetros de partida para revisão visual, não assets já produzidos.
+**Dimensões em jogo:** base desenhada em 128×64, tampo útil de 112×48 e corpo sólido de 120×56. Lugares de 34×40 acomodam ícones de 32×32 com passo de 36, deixando quatro pixels entre componentes. O PNG RGBA original gerado foi preservado; um AtlasTexture delimita a região da arte, e a escala é aplicada no Godot. A posição e o corpo dos móveis foram ajustados em conjunto.
 
 ## Requisitos
 
@@ -46,15 +46,15 @@ Criar variante nova do móvel, preservando o PNG anterior como original. Esta pr
 | Componente trocado pelo vento/veterano | Arte, nome e coleta mostram o novo conteúdo do lugar |
 | Dois jogadores na mesma bancada | Identificação P1/P2 do foco e dos comandos; resultado segue a regra de interação existente |
 
-## Assets e integração previstos
+## Assets e integração
 
-- Criar base de bancada vazia em PNG RGBA, com tampo visto de cima; lugares e moldura de foco separados ou desenhados como camadas reutilizáveis.
-- Organizar a nova variante em `assets/gameplay/mobiliario/topdown/`, preservando `mobiliario/fonte_materiais.png`. Registrar origem e dimensões dos arquivos quando forem produzidos.
+- Base de bancada vazia produzida em PNG RGBA, com tampo visto de cima; lugares e moldura de foco são desenhados como camadas reutilizáveis.
+- Nova variante em `assets/gameplay/mobiliario/topdown/`, preservando `mobiliario/fonte_materiais.png`. Origem e dimensões constam no README e manifesto dos assets.
 - Reutilizar os componentes de `assets/gameplay/componentes/`. Não é necessário gerar um PNG diferente de bancada para cada receita ou mapa.
-- Revisar `estoque_visual.gd`, geometria dos lugares em `campus_layout.gd` e contexto da coleta no HUD. Reutilizar `round_state.sources` e `source_groups`, sem duplicar listas de materiais.
-- Capturar comparação da bancada anterior com a nova, além dos quatro mapas e da situação mais carregada do Festival. Preservar as evidências históricas.
+- `estoque_visual.gd`, geometria dos lugares em `campus_layout.gd` e contexto da coleta no HUD foram ajustados. Reutilizam `round_state.sources` e `source_groups`, sem duplicar listas de materiais.
+- Comparação da bancada anterior com a nova, quatro mapas e Festival com fila cheia estão na galeria do incremento. Evidências históricas preservadas.
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | ID | Cenário | Resultado esperado |
 | --- | --- | --- |
@@ -70,3 +70,7 @@ Criar variante nova do móvel, preservando o PNG anterior como original. Esta pr
 ## Definição de conclusão
 
 Produzir/importar a variante visual, ajustar planta e foco, executar os cenários afetados e regressões de escopo, inventário, colisão e coop, e apresentar renders para avaliação humana. As imagens atuais de F02–F04 não comprovam este novo tratamento visual.
+
+## Evidências da implementação
+
+Variante nova em `assets/gameplay/mobiliario/topdown/`; componentes e foco são camadas separadas. A coleta e o foco leem `round_state.sources`, e o HUD diferencia mãos livres/ocupadas. [Capturas de um/dois/três lugares e quatro mapas, testes e comparação](../../docs/features/F05-F06/README.md). Arte anterior preservada.

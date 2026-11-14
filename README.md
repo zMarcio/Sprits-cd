@@ -28,12 +28,9 @@ Materiais ficam sobre bancadas de estoque. Pegue um componente, leve à mesa de 
 
 Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Specs, fotos e validação](docs/features/F02-F04/README.md).
 
-## Melhorias especificadas para revisão (F05–F06)
+## Esteiras e bancadas vistas de cima (F05–F06)
 
-- [Esteira de entrega](specs/features/F05-esteira-de-entrega.md): balcão de despacho com três módulos e feedback da passagem do kit.
-- [Bancadas de coleta vistas de cima](specs/features/F06-bancadas-de-coleta-topdown.md): tampo amplo, componentes separados e destaque do material selecionado.
-
-Status: specs criadas; implementação e novos assets pendentes.
+Três esteiras mostram o despacho dos kits após a entrega aceita. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos, vídeo e testes](docs/features/F05-F06/README.md). Implementadas para avaliação humana.
 
 ## Jogar a campanha integrada
 

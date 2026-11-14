@@ -34,19 +34,21 @@ func _draw() -> void:
 			var slot:Vector2=game.queue_position(q,j)
 			draw_arc(slot+Vector2(0,1),22,0,TAU,32,Color("c3b593"),1)
 			if j>0:draw_line(slot+Vector2(-28,4),slot+Vector2(-24,4),Color("a89e82"),2)
-		Decor.box(self,Rect2(x-38,300,304,34),Color(theme.wall),7)
-		draw_line(Vector2(x-32,302),Vector2(x+260,302),accent,3)
 	# Espaço do jogador, mobiliário e colisões usam uma planta única.
 	Decor.box(self,Layout.WORK,Color(theme.floor),8)
 	Decor.floor_pattern(self,Rect2(60,332,1032,276),theme,game.selected_phase)
 	for prop in Layout.props(game.selected_phase):Decor.draw_prop(self,prop,theme)
-	for wall in Layout.walls():
+	for wall_index in Layout.walls().size():
+		if wall_index==0:continue
+		var wall:Rect2=Layout.walls()[wall_index]
 		draw_rect(wall,Color(theme.wall))
 		draw_line(wall.position,Vector2(wall.end.x,wall.position.y),accent,2)
-	for q in 3:
-		var at:Vector2=Layout.SPOTS[q]
-		Decor.box(self,Rect2(at-Vector2(26,10),Vector2(52,26)),accent,7)
-		text(self,"0%d"%(q+1),at+Vector2(-12,10),12,INK)
+	# Balcão de despacho tem corpo visível; substitui a linha da parede anterior.
+	Decor.box(self,Layout.dispatch_counter(),Color(theme.wall),7,Color("233e4b"))
+	Decor.box(self,Rect2(52,300,1048,42),Color("e2dfc6"),5)
+	for q in 3:_draw_receipt(self,q)
+	Decor.box(self,Rect2(408,626,336,25),Color("173c47"),8)
+	text(self,"MATERIAIS · UM ITEM POR VIAGEM",Vector2(422,644),10)
 	for i in game.round_state.tables.size():
 		text(self,"MESA %d"%(i+1),game.table_position(i)+Vector2(-31,-34),10,INK)
 	if game.selected_phase==3:
@@ -83,7 +85,7 @@ func draw_hud(canvas:CanvasItem) -> void:
 	text(canvas,fit_label(notice,11,790),Vector2(24,63),11,Color("b9d4cc"))
 	text(canvas,"Esc / Start: pausa",Vector2(934,63),10,Color("b9d4cc"))
 	if game.screen not in ["playing","pause","options","recipes","confirm"]:return
-	for q in 3:_draw_order(canvas,q)
+	for q in 3:_draw_queue_header(canvas,q)
 	for id in game.actors:
 		if state.students.has(id):_draw_student(canvas,state.students[id],game.actors[id])
 	canvas.draw_rect(Rect2(0,674,1152,46),Color("102c3a"))
@@ -104,8 +106,8 @@ func _draw_student(canvas:CanvasItem,student:Dictionary,actor:Node2D) -> void:
 	var head:bool=not state.queues[student.queue].is_empty() and state.queues[student.queue][0]==student.id
 	if head:
 		canvas.draw_arc(actor.position+Vector2(0,3),25,0,TAU,36,Color("edc56a"),3)
-		Decor.box(canvas,Rect2(actor.position+Vector2(-31,13),Vector2(24,18)),Color("edc56a"),5)
-		text(canvas,"1º",actor.position+Vector2(-29,27),8,INK)
+		Decor.box(canvas,Rect2(actor.position+Vector2(-37,-9),Vector2(24,18)),Color("edc56a"),5)
+		text(canvas,"1º",actor.position+Vector2(-35,5),8,INK)
 	Decor.box(canvas,r,Color("fcf0d4"),8,Color("bd8e47") if head else Color("a49a83"))
 	canvas.draw_colored_polygon(PackedVector2Array([r.position+Vector2(21,53),r.position+Vector2(31,53),r.position+Vector2(26,59)]),Color("fcf0d4"))
 	image(canvas,student.kit,Rect2(r.position+Vector2(10,3),Vector2(32,32)))
@@ -121,25 +123,30 @@ func _draw_student(canvas:CanvasItem,student:Dictionary,actor:Node2D) -> void:
 		canvas.draw_rect(r.grow(1),color,false,2)
 		text(canvas,"!",r.position+Vector2(36,51),8,INK)
 func order_rect(q:int) -> Rect2:
-	return Rect2(Layout.SPOTS[q].x+40,302,224,34)
-func _draw_order(canvas:CanvasItem,q:int) -> void:
-	var state=game.round_state
+	return Rect2(Layout.SPOTS[q].x+54,296,220,56)
+func _draw_queue_header(canvas:CanvasItem,q:int) -> void:
 	var x:float=Layout.SPOTS[q].x
-	var title:="PONTO %d · %d/5"%[q+1,state.queues[q].size()]
 	Decor.box(canvas,Rect2(x-32,124,288,28),Color("173c47"),7)
-	text(canvas,title,Vector2(x-24,144),11,CREAM)
+	text(canvas,"PONTO %d · %d/5"%[q+1,game.round_state.queues[q].size()],Vector2(x-24,144),11,CREAM)
+func _draw_receipt(canvas:CanvasItem,q:int) -> void:
+	var state=game.round_state
 	var r:=order_rect(q)
-	if state.queues[q].is_empty():
-		text(canvas,"Aguardando colegas",r.position+Vector2(3,22),10)
-		return
-	var student:Dictionary=state.students[state.queues[q][0]]
-	var recipe:Dictionary=state.catalog.recipe_for(student.kit)
-	var ready:bool=student.get("ready_for_delivery",false)
-	var status:="ENTREGAR" if ready else "A CAMINHO"
-	if ready and state.health_enabled and state.phase.id>=1 and student.patience/state.phase.patience<=state.critical_fraction:
-		status="ACOLHER"
-	text(canvas,fit_label(status,9,124),r.position+Vector2(2,22),9,Color("edc56a"))
-	for i in recipe.ingredients.size():image(canvas,recipe.ingredients[i],Rect2(r.position+Vector2(128+i*29,2),Vector2(28,28)))
+	Decor.box(canvas,r,Color("173c47"),5)
+	var title:="%02d · ENTREGA"%(q+1)
+	var recipe:Dictionary={}
+	if not state.queues[q].is_empty():
+		var student:Dictionary=state.students[state.queues[q][0]]
+		recipe=state.catalog.recipe_for(student.kit)
+		title="%02d · %s"%[q+1,recipe.name.replace("Kit de Preparação ENADE","Kit ENADE")]
+	text(canvas,fit_label(title,10,204),r.position+Vector2(8,18),10)
+	var status:String=game.delivery_visuals[q].display_state() if game.delivery_visuals.size()>q else "SEM ALUNOS"
+	text(canvas,fit_label(status,9,122),r.position+Vector2(8,43),9,Color("edc56a"))
+	for i in recipe.get("ingredients",[]).size():image(canvas,recipe.ingredients[i],Rect2(r.position+Vector2(134+i*26,25),Vector2(24,24)))
+func source_context(player_index:int,source:int) -> Array[String]:
+	var state=game.round_state
+	var label:String=state.catalog.name_of(state.sources[source])
+	if state.hands[player_index].is_empty():return ["Pegar: "+label,game.action_hint("interagir",player_index)+": coletar um componente"]
+	return ["Estoque: "+label,"Mãos ocupadas · libere para pegar"]
 func _draw_player_panel(canvas:CanvasItem,i:int) -> void:
 	var state=game.round_state
 	var player:CharacterBody2D=game.players[i]
@@ -154,7 +161,7 @@ func _draw_player_panel(canvas:CanvasItem,i:int) -> void:
 	var line1:String=game.action_hint("interagir",i)+": pegar ou entregar"
 	var line2:String=game.action_hint("descartar",i)+": descartar · monte na mesa"
 	if not target.is_empty():
-		canvas.draw_arc(target.position,26,0,TAU,32,tint,2)
+		if target.kind not in ["source","delivery"]:canvas.draw_arc(target.position,26,0,TAU,32,tint,2)
 		if target.kind=="table":
 			var items:Array=state.table_items(target.index)
 			line1="MESA %d"%(target.index+1)
@@ -166,10 +173,10 @@ func _draw_player_panel(canvas:CanvasItem,i:int) -> void:
 			line2=hints[0]+" · "+hints[1]
 			if game.holding.has(i):canvas.draw_rect(Rect2(x+94,714,440*clampf(game.holding[i].elapsed/float(game.tuning.table_hold_seconds),0,1),3),tint)
 		elif target.kind=="source":
-			line1="Pegar: "+state.catalog.name_of(state.sources[target.index])
-			line2=game.action_hint("interagir",i)+": pegar da bancada · mãos livres"
+			var context:=source_context(i,target.index)
+			line1=context[0];line2=context[1]
 		elif target.kind=="delivery":
-			line1="Entregar ao 1º · ponto %d"%(target.index+1)
+			line1=game.action_hint("interagir",i)+": esteira %02d · primeiro da fila"%(target.index+1)
 			line2=game.action_hint("encaminhar",i)+": acolher quando indicado"
 	text(canvas,fit_label(line1,10,440),Vector2(x+94,690),10)
 	text(canvas,fit_label(line2,10,440),Vector2(x+94,713),10,Color("b9d4cc"))

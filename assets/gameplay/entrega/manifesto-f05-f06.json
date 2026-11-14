@@ -1,0 +1,48 @@
+[
+  {
+    "source": "/workspace/generated_images/exec-2eb75b24-89dc-49d4-916d-918282579f89.png",
+    "png": "assets/gameplay/mobiliario/topdown/bancada_base.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      1746,
+      887
+    ],
+    "sha256": "7fbaccf72b68c5493cde18506944394d1df28d2509f51107404017187a754a17",
+    "method": "imagegen; PNG original copiado sem edição; região virtual AtlasTexture para margem transparente",
+    "atlas_region_alpha_threshold": 64,
+    "atlas_bbox": [
+      109,
+      143,
+      1665,
+      738
+    ]
+  },
+  {
+    "source": "/workspace/generated_images/exec-01bf800b-03b1-4cd0-8e07-a4fb764d3cf7.png",
+    "png": "assets/gameplay/entrega/esteira_base.png",
+    "dimensions": [
+      1402,
+      1122
+    ],
+    "alpha_bbox": [
+      0,
+      23,
+      1378,
+      1122
+    ],
+    "sha256": "5a04ad866ff09bad181925b91132c03f333613de4b5b57abc4d7b2c7c47b35e0",
+    "method": "imagegen; PNG original copiado sem edição; região virtual AtlasTexture para margem transparente",
+    "atlas_region_alpha_threshold": 64,
+    "atlas_bbox": [
+      117,
+      84,
+      1285,
+      1044
+    ]
+  }
+]

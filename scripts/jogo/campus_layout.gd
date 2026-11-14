@@ -11,11 +11,11 @@ static func queue_position(queue: int, index: int) -> Vector2:
 static func stock_position(index:int,count:int) -> Vector2:
 	return Vector2(576+(index-(count-1)*.5)*128,568)
 static func stock_rect(index:int,count:int) -> Rect2:
-	return Rect2(stock_position(index,count)-Vector2(56,20),Vector2(112,48))
+	return Rect2(stock_position(index,count)-Vector2(60,28),Vector2(120,56))
 static func source_position(index:int,groups:Array) -> Vector2:
 	for i in groups.size():
 		var slot:int=groups[i].find(index)
-		if slot>=0:return stock_position(i,groups.size())+Vector2((slot-(groups[i].size()-1)*.5)*32,0)
+		if slot>=0:return stock_position(i,groups.size())+Vector2((slot-(groups[i].size()-1)*.5)*36,0)
 	return Vector2(INF,INF)
 static func table_position(index:int,cooperative:bool) -> Vector2:
 	return Vector2(432+index*304,456) if cooperative else Vector2(576,456)
@@ -55,7 +55,7 @@ static func props(index:int) -> Array:
 			{"kind":"flowers","rect":Rect2(96,532,48,40),"solid":true},
 			{"kind":"flowers","rect":Rect2(1016,528,48,40),"solid":true}]
 static func walls() -> Array[Rect2]:
-	return [Rect2(48,320,1056,12),Rect2(48,608,1056,12),Rect2(48,320,12,300),Rect2(1092,320,12,300)]
+	return [Rect2(48,320,1056,34),Rect2(48,608,1056,12),Rect2(48,320,12,300),Rect2(1092,320,12,300)]
 static func solids(index:int,cooperative:bool,groups:Array) -> Array[Rect2]:
 	var result:Array[Rect2]=walls()
 	for i in (2 if cooperative else 1):result.append(table_rect(i,cooperative))
@@ -66,3 +66,14 @@ static func solids(index:int,cooperative:bool,groups:Array) -> Array[Rect2]:
 
 static func background_panorama(index:int) -> Rect2:
 	return [Rect2(0,160,1920,128),Rect2(0,20,1920,128),Rect2(0,110,1920,128),Rect2(0,300,1920,128)][index]
+
+static func stock_top(index:int,count:int) -> Rect2:
+	return Rect2(stock_position(index,count)-Vector2(56,24),Vector2(112,48))
+static func source_slot_rect(index:int,groups:Array) -> Rect2:
+	return Rect2(source_position(index,groups)-Vector2(17,20),Vector2(34,40))
+static func dispatch_counter() -> Rect2:
+	return Rect2(48,296,1056,58)
+static func delivery_position(queue:int) -> Vector2:
+	return Vector2(SPOTS[queue].x,330)
+static func delivery_rect(queue:int) -> Rect2:
+	return Rect2(delivery_position(queue)-Vector2(42,36),Vector2(84,64))

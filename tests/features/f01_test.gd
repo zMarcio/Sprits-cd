@@ -16,7 +16,8 @@ func key(value:bool):
 	var event:=InputEventKey.new();event.keycode=KEY_E;event.physical_keycode=KEY_E;event.pressed=value;Input.parse_input_event(event)
 func tap():key(true);await frames(2);key(false);await frames(1)
 func configure_player_nav():
-	nav.region=Rect2i(3,20,66,19)
+	nav.cell_size=8
+	nav.region=Rect2i(6,40,132,38) # Condutor de QA mais fino para passagens entre novos móveis.
 	var rects:Array[Rect2]=game.player_solids()
 	for i in rects.size():rects[i]=rects[i].grow(5) # Nav acrescenta 8, raio do jogador = 13.
 	nav.configure(rects)
@@ -46,7 +47,7 @@ func run():
 			check(game.campus_camera.enabled and game.campus_camera.zoom==Vector2.ONE and game.campus_camera.get_screen_center_position().is_equal_approx(Vector2(576,360)),"câmera enquadra planta %d/%s"%[phase,coop])
 			for player in game.players:check(player.topdown_view and player.sprite.visible and player.sprite.sprite_frames.resource_path.begins_with("res://personagens/"),"sprite original em %d/%s"%[phase,coop])
 			var origin:Vector2=game.players[0].position
-			for i in game.round_state.sources.size():check(not nav.path(origin,game.source_position(i)-Vector2(0,48)).is_empty(),"fonte alcançável %d/%s/%d"%[phase,coop,i])
+			for i in game.round_state.sources.size():check(not nav.path(origin,game.source_position(i)-Vector2(0,52)).is_empty(),"fonte alcançável %d/%s/%d"%[phase,coop,i])
 			for i in game.round_state.tables.size():check(not nav.path(origin,game.table_position(i)+Vector2(0,52)).is_empty(),"mesa alcançável %d/%s/%d"%[phase,coop,i])
 			for q in 3:
 				check(not nav.path(origin,game.SPOTS[q]+Vector2(0,20)).is_empty(),"balcão alcançável %d/%s/%d"%[phase,coop,q])
@@ -77,7 +78,7 @@ func run():
 		state.arrival_due=10000
 		configure_player_nav()
 		for ingredient in ["livro_biologia","estetoscopio"]:
-			check(await move_to(game.source_position(state.sources.find(ingredient))-Vector2(0,48)),"movimento real até "+ingredient+str(coop))
+			check(await move_to(game.source_position(state.sources.find(ingredient))-Vector2(0,52)),"movimento real até "+ingredient+str(coop))
 			await tap();game._flush_requests()
 			check(state.hands[0]==ingredient,"coleta real "+ingredient+str(coop))
 			check(await move_to(game.table_position(0)+Vector2(0,52)),"movimento real até mesa "+ingredient+str(coop))
@@ -127,5 +128,5 @@ func run():
 	game.store.options.bindings={"1:interagir":{"key":KEY_F,"location":KEY_LOCATION_UNSPECIFIED}}
 	check(game.action_hint("interagir",0)=="F","rodapé respeita remapeamento de P1")
 	var report={"checks":checks.size(),"failures":failures,"status":"passed" if failures.is_empty() else "failed","engine":Engine.get_version_info().string,"human_approval":"pending"}
-	FileAccess.open("res://tests/features/f01_revalidacao_f04.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open("res://tests/features/f01_revalidacao_f06.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

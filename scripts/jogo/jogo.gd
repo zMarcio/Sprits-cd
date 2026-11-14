@@ -6,6 +6,7 @@ const StudentVisual = preload("res://scripts/jogo/aluno_visual.gd")
 const Player = preload("res://scripts/jogador/calouro.gd")
 const Controls = preload("res://scripts/jogador/controles.gd")
 const Sound = preload("res://scripts/jogo/audio.gd")
+const DeliveryVisual = preload("res://scripts/jogo/entrega_visual.gd")
 const StockVisual = preload("res://scripts/jogo/estoque_visual.gd")
 const TableVisual = preload("res://scripts/jogo/mesa_visual.gd")
 const Board = preload("res://scripts/jogo/tabuleiro.gd")
@@ -29,6 +30,7 @@ var hud: Control
 var players: Array[CharacterBody2D] = []
 var table_visuals: Array[Node2D] = []
 var stock_visuals: Array[Node2D] = []
+var delivery_visuals: Array[Node2D] = []
 var actors: Dictionary = {}
 var actor_pool: Array[Node2D] = []
 var exiting: Array[Node2D] = []
@@ -293,6 +295,7 @@ func _clear_world() -> void:
 	players.clear()
 	table_visuals.clear()
 	stock_visuals.clear()
+	delivery_visuals.clear()
 	actors.clear()
 	actor_pool.clear()
 	exiting.clear()
@@ -329,6 +332,7 @@ func start_phase(index: int) -> void:
 	round_state = Round.new()
 	round_state.setup(phases[index],mode == "tranquilo",SessaoJogador.cooperative)
 	round_state.event.connect(_event)
+	round_state.delivery_accepted.connect(_delivery_accepted)
 	round_state.ended.connect(func(): call_deferred("show_result"))
 	if not round_state.catalog.errors.is_empty():
 		screen = "configuration_error"
@@ -339,6 +343,13 @@ func start_phase(index: int) -> void:
 	navigation.region = Rect2i(-5,-5,82,50)
 	navigation.configure([WORK])
 	for rect in player_solids():_solid(rect)
+	for queue in 3:
+		var delivery := DeliveryVisual.new()
+		delivery.game = self
+		delivery.queue_index = queue
+		delivery.position = Layout.delivery_position(queue)
+		world.add_child(delivery)
+		delivery_visuals.append(delivery)
 	for i in round_state.source_groups.size():
 		var stock := StockVisual.new()
 		stock.game = self
@@ -358,7 +369,7 @@ func start_phase(index: int) -> void:
 		var player := Player.new()
 		player.player_id = i+1
 		player.appearance = SessaoJogador.appearance_for(i+1)
-		player.position = Vector2(520+i*112,530)
+		player.position = Vector2(520+i*112,514)
 		player.topdown_view = true
 		player.enabled = false
 		player.reduced_effects = store.options.reduced
@@ -552,7 +563,13 @@ func _flush_requests() -> void:
 		match target.kind:
 			"source": round_state.collect(id,target.index)
 			"table": round_state.deposit(id,target.index)
-			"delivery": round_state.deliver(id,target.index)
+			"delivery":
+				var had_item:bool=not round_state.hands[id].is_empty()
+				var has_student:bool=not round_state.queues[target.index].is_empty()
+				if not round_state.deliver(id,target.index):
+					delivery_visuals[target.index].reject()
+					if not had_item:_event("error","Leve um kit pronto até a esteira.")
+					elif not has_student:_event("error","Aguarde um aluno neste ponto de entrega.")
 			"rival":
 				if rival_away <= 0 and rival_target >= 0 and player.position.distance_to(rival.position) <= 96:
 					rival_away = float(round_state.phase.rival_away)
@@ -641,6 +658,9 @@ func _physics_process(delta: float) -> void:
 					players[i].held_item = round_state.hands[i]
 			feedback_time = maxf(0,feedback_time-delta)
 			sound.intensity = clampf(float(round_state.students.size()) / round_state.phase.cap,0,1)
+	for delivery in delivery_visuals:
+		if screen=="playing" and not get_tree().paused:delivery.advance(delta)
+		delivery.queue_redraw()
 	for visual in table_visuals:
 		visual.queue_redraw()
 	for stock in stock_visuals:
@@ -942,3 +962,13 @@ func phase_scope_label(index: int) -> String:
 	var title:String="Todos os perfis" if names.size()==5 else " / ".join(names)
 	scope_labels[index]="%s · %d materiais"%[title,catalog.components_for_recipes(catalog.recipes_for_phase(data)).size()]
 	return scope_labels[index]
+
+func _delivery_accepted(queue: int, kit: String) -> void:
+	if queue>=0 and queue<delivery_visuals.size():delivery_visuals[queue].accept(kit)
+
+func source_focuses() -> Dictionary:
+	var result:Dictionary={}
+	for i in players.size():
+		var target:=_nearest_target(players[i])
+		if target.get("kind","")=="source":result[i]=target.index
+	return result

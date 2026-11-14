@@ -1,5 +1,6 @@
 extends RefCounted
 signal event(kind: String, message: String)
+signal delivery_accepted(queue: int, kit: String)
 signal ended
 const Catalog = preload("res://scripts/jogo/catalogo.gd")
 const Heap = preload("res://scripts/jogo/min_heap.gd")
@@ -223,6 +224,7 @@ func deliver(player: int, queue: int) -> bool:
 	max_combo = maxi(max_combo, combo)
 	served += 1
 	event.emit("correct", "+%d pontos! Colega atendido." % earned)
+	delivery_accepted.emit(queue,student.kit)
 	check_goal()
 	return true
 

@@ -1,6 +1,6 @@
 extends SceneTree
 var game:Node2D
-const OUTPUT="res://docs/features/F02-F04/capturas/compatibilidade/"
+const OUTPUT="res://docs/features/F05-F06/capturas/compatibilidade/"
 # A08: amostragem ajustada à nova superfície superior de F01; preserva evidências históricas.
 func _initialize():call_deferred("run")
 func capture(name:String)->Image:

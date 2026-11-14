@@ -27,7 +27,7 @@ func run():
 			configure_player_nav()
 			for ingredient in recipe.ingredients:
 				var source:int=state.sources.find(ingredient)
-				check(await move_to(game.source_position(source)-Vector2(0,48)),"caminha até material %d/%s/%s"%[phase,coop,ingredient])
+				check(await move_to(game.source_position(source)-Vector2(0,52)),"caminha até material %d/%s/%s"%[phase,coop,ingredient])
 				await tap()
 				check(state.hands[0]==ingredient,"coleta da bancada %d/%s/%s"%[phase,coop,ingredient])
 				check(await move_to(game.table_position(0)+Vector2(0,52)),"caminha até montagem %d/%s"%[phase,coop])
@@ -41,11 +41,11 @@ func run():
 			# Testa coleta do conteúdo atual após uma troca e mãos ocupadas.
 			var previous:Array=state.sources.duplicate()
 			state.swap_sources(0,1)
-			check(await move_to(game.source_position(0)-Vector2(0,48)),"aproximação após troca")
+			check(await move_to(game.source_position(0)-Vector2(0,52)),"aproximação após troca %d/%s"%[phase,coop])
 			await tap()
-			check(state.hands[0]==previous[1],"coleta lê o material atual da bancada após troca")
+			check(state.hands[0]==previous[1],"coleta lê o material atual da bancada após troca %d/%s"%[phase,coop])
 			await tap()
-			check(state.hands[0]==previous[1],"mãos ocupadas preservam o material carregado")
+			check(state.hands[0]==previous[1],"mãos ocupadas preservam o material carregado %d/%s"%[phase,coop])
 	var report={"checks":checks.size(),"failures":failures,"status":"passed" if failures.is_empty() else "failed","engine":Engine.get_version_info().string,"human_approval":"pending","note":"Normal, quatro mapas, individual/coop; NPC sem ansiedade, eventos/chegadas seguintes suspensos por fixture; sem teletransporte de P1 no ciclo"}
-	FileAccess.open("res://tests/features/f02_movimento_resultado.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open("res://tests/features/f02_movimento_revalidacao_f06.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

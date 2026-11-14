@@ -1,6 +1,6 @@
 # F05 — Esteira de entrega e leitura do despacho
 
-Status: **especificada para revisão** em 14/11/2026. Implementação, novos assets e validação visual pendentes. Este documento não declara a feature implementada.
+Status: **implementada para teste humano** em 14/11/2026, após a autorização “faça”. Novos assets, render e verificações disponíveis em [validação e fotos](../../docs/features/F05-F06/README.md). Aceite visual humano pendente.
 
 ## Pedido e problema observado
 
@@ -10,13 +10,13 @@ Na versão `dc8875f`, `scripts/jogo/tabuleiro.gd` desenha balcões como retângu
 
 Domínios: SPEC-02 (entrega), SPEC-04 (fila/prontidão), SPEC-05 (geometria), SPEC-08 (feedback/acessibilidade), SPEC-09 (arte). Relacionadas: F01, F03 e F06. [Issue de feature #15](https://github.com/zMarcio/Sprits-cd/issues/15).
 
-## Proposta de solução
+## Solução implementada
 
 Criar um **balcão de despacho com três módulos de esteira**, um para cada ponto de atendimento. Cada módulo tem boca de entrada voltada ao jogador, superfície com movimento em direção ao aluno, bordas/roletes e identificação 01/02/03. A divisória passa a ser um móvel com volume legível na planta, sem uma linha fina atravessando sua frente.
 
 A referência é a clareza de uma estação de serviço em Overcooked. O visual permanece 2D, com câmera e sprites antigos preservados. A esteira não transporta kits entre filas nem empurra personagens.
 
-**Escolha proposta nesta spec:** validar a entrega na interação, conforme a regra atual, e mostrar o transporte como efeito visual posterior. O usuário pediu a esteira; não definiu um novo tempo de processamento, buffer de kits ou despacho automático. Esta proposta preserva a regra de atendimento enquanto melhora sua apresentação. Arte final e duração do efeito continuam sujeitas à revisão.
+A entrega é validada na interação, conforme a regra atual, e o transporte é um efeito visual posterior de 0,4 s. Não há buffer, despacho automático ou espera adicional. O consumo e a pontuação são feitos pelo modelo; o novo sinal de aceitação inicia o efeito. A composição final segue para avaliação humana.
 
 ## Requisitos
 
@@ -46,15 +46,15 @@ A referência é a clareza de uma estação de serviço em Overcooked. O visual 
 | Kit incorreto, mãos vazias ou fora do alcance | Feedback contextual existente, sem animação de sucesso | Preserva o estado conforme as regras vigentes |
 | Aluno crítico elegível a acolhimento | Sinal específico e comando de acolher separado | Não representar acolhimento como entrega de kit |
 
-## Assets e integração previstos
+## Assets e integração
 
 - Módulo de esteira em PNG RGBA: base/roletes, faixa animável e foco visual em camadas separadas; kit continua sendo o ícone existente do catálogo.
-- Faixa com animação curta em loop e direção inequívoca. Sugestão inicial para o kit: cerca de 0,4 s de percurso **cosmético**, ajustável após render; não é uma nova regra de tempo do jogo.
-- Organizar novos arquivos em `assets/gameplay/entrega/`; preservar os PNGs originais. Usar referências próprias de arte, sem copiar sprites de Overcooked.
-- Integrar a apresentação à confirmação efetiva de `rodada.deliver`, à planta de `campus_layout.gd` e ao HUD. Não inferir sucesso por uma tentativa de input ou pelo conteúdo das mãos antes da validação.
-- Atualizar as capturas e a documentação do incremento quando implementado; as imagens de F01/F02–F04 permanecem históricas.
+- Faixa com animação curta em loop e direção inequívoca. O kit usa 0,4 s de percurso **cosmético**; não é uma nova regra de tempo do jogo.
+- Novos arquivos em `assets/gameplay/entrega/`, com PNGs originais preservados e arte própria gerada, sem copiar sprites de Overcooked.
+- A apresentação está ligada ao sinal de confirmação de `rodada.deliver`, à planta de `campus_layout.gd` e ao HUD. Sucesso não é inferido pela tentativa de input ou pelo conteúdo das mãos antes da validação.
+- Capturas e documentação do incremento em `docs/features/F05-F06/`; as imagens de F01/F02–F04 permanecem históricas.
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | ID | Cenário | Resultado esperado |
 | --- | --- | --- |
@@ -71,3 +71,7 @@ A referência é a clareza de uma estação de serviço em Overcooked. O visual 
 ## Definição de conclusão
 
 Implementar e renderizar os quatro mapas; executar os cenários afetados e regressões de entrega, FIFO, concorrência, pausa e colisão; apresentar capturas/trecho animado para avaliação humana. A existência desta spec não constitui aceite da arte nem resultado de teste do jogo.
+
+## Evidências da implementação
+
+Base PNG RGBA e AtlasTexture em `assets/gameplay/entrega/`; frisos/setas e kit em `entrega_visual.gd`. Sinal `delivery_accepted` emitido após a entrega válida, antes de concluir a rodada. Balcão com corpo visível e recibos no mundo. [Relatório, capturas e vídeo](../../docs/features/F05-F06/README.md). O render e os testes são evidência técnica, sem substituir o aceite visual do usuário.

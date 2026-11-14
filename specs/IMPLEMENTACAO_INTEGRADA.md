@@ -57,6 +57,10 @@ Música e efeitos são sintetizados originais (`audio/ORIGEM.md`). O canal de fa
 
 Materiais aparecem sobre bancadas usando o PNG original de fornecimento; as mesas de montagem continuam separadas. Cada local usa seu background original na moldura/panorama e piso/decoração relacionados na área jogável. [Specs e evidências](../docs/features/F02-F04/README.md). As listas cumulativas anteriores de DEC-50 foram substituídas; os demais parâmetros da campanha e os saves permanecem.
 
+## Incremento F05/F06
+
+Esteiras de despacho mostram o kit após o sinal de entrega aceita. A animação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos, vídeo e testes](../docs/features/F05-F06/README.md), DEC-71. Implementação para avaliação humana.
+
 ## Algoritmos e pendências acadêmicas
 
 - FIFO por ponto, min-heap de urgência, hash de receitas, A* e BFS têm uso real no código.
