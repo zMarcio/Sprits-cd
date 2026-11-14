@@ -5,7 +5,7 @@ func run():
 	game.start_phase(0);game.begin_round();var state=game.round_state
 	assert(game.board.table_hints(0,0)[0]=="Mesa vazia")
 	state.collect(0,state.sources.find("bolsa_reutilizavel"))
-	assert(game.board.table_hints(0,0)[0]=="Toque: depositar")
+	assert(game.board.table_hints(0,0)[0]=="Toque: colocar")
 	assert(state.deposit(0,0))
 	assert(game.board.table_hints(0,0)[1]=="Segure: retirar")
 	state.collect(0,state.sources.find("vade_mecum"))

@@ -196,4 +196,4 @@ func table_hints(player_index: int, table: int) -> Array:
 	proposed.append(held)
 	if state.catalog.candidates(proposed,state.phase.profiles).is_empty():
 		return ["Incompatível","Item na mão"]
-	return ["Toque: depositar","Componente"]
+	return ["Toque: colocar","Componente"]
