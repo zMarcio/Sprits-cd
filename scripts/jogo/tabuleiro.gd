@@ -45,10 +45,6 @@ func _draw() -> void:
 		image(self,game.round_state.sources[i],Rect2(at-Vector2(18,25),Vector2(36,36)))
 	for i in game.round_state.tables.size():
 		var at: Vector2 = game.table_position(i)
-		image(self,"res://assets/gameplay/montagem/bancada_montagem_0%d.png" % (i+1),Rect2(at-Vector2(64,64),Vector2(128,86)))
-		var items: Array = game.round_state.table_items(i)
-		for j in items.size():
-			image(self,items[j],Rect2(at+Vector2(-40+j*28,-47),Vector2(32,32)))
 		text(self,"MESA %d" % (i+1),at+Vector2(-33,40),12,INK)
 	if game.wind_elapsed >= 0 and not game.store.options.reduced:
 		var direction: Vector2 = game.wind_direction
@@ -127,30 +123,44 @@ func direction_name(direction: Vector2) -> String:
 	if direction==Vector2.UP:return "CIMA"
 	return "BAIXO"
 
+func order_rect(queue: int) -> Rect2:
+	return Rect2(game.SPOTS[queue].x-224,94,184,184)
+
+func fit_label(value: String, size: int, width: float) -> String:
+	var pixels := roundi(size * float(game.store.options.scale))
+	if font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x <= width:
+		return value
+	var shortened := value
+	while not shortened.is_empty() and font.get_string_size(shortened+"…",HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x > width:
+		shortened = shortened.left(shortened.length()-1)
+	return shortened+"…"
+
 func _draw_order(canvas: CanvasItem, queue: int) -> void:
-	var x: float = game.SPOTS[queue].x-106
-	var rect := Rect2(x,100,212,87)
+	var rect := order_rect(queue)
+	var x := rect.position.x
 	canvas.draw_rect(rect,Color("153d48"))
 	var state = game.round_state
-	text(canvas,"PONTO %d · fila %d/5" % [queue+1,state.queues[queue].size()],Vector2(x+8,119),11)
+	text(canvas,"PONTO %d · fila %d/5" % [queue+1,state.queues[queue].size()],Vector2(x+6,114),10)
 	if state.queues[queue].is_empty():
-		text(canvas,"Aguardando colegas",Vector2(x+8,151),12)
+		text(canvas,fit_label("Aguardando colegas",10,172),Vector2(x+6,138),10)
 		return
 	var student: Dictionary = state.students[state.queues[queue][0]]
 	var recipe: Dictionary = state.catalog.recipe_for(student.kit)
-	image(canvas,student.kit,Rect2(x+8,125,38,38))
-	text(canvas,recipe.name.replace("Preparação ENADE","ENADE").left(20),Vector2(x+50,139),11)
+	text(canvas,fit_label(recipe.name.replace("Preparação ENADE","ENADE"),11,172),Vector2(x+6,138),11)
+	image(canvas,student.kit,Rect2(x+6,148,34,34))
 	for i in recipe.ingredients.size():
-		image(canvas,recipe.ingredients[i],Rect2(x+54+i*34,144,30,30))
+		image(canvas,recipe.ingredients[i],Rect2(x+48+i*32,148,30,30))
+	var waiting_text := "a caminho"
+	if student.waiting:
+		waiting_text = "%.0f s" % ceil(student.patience/state.rate(student))
+		if not student.get("ready_for_delivery",false):
+			waiting_text += " · avançando"
+	text(canvas,fit_label(waiting_text,10,172),Vector2(x+6,202),10)
 	if student.anxious:
-		text(canvas,"!",Vector2(x+194,140),14,Color("ffd166"))
-		text(canvas,"Ansioso",Vector2(x+150,180),9,Color("ffd166"))
-	if not student.waiting:
-		text(canvas,"a caminho",Vector2(x+8,180),10)
-	else:
-		text(canvas,"%.0f s" % ceil(student.patience/state.rate(student)),Vector2(x+8,180),10)
-		if state.phase.id>=1 and student.patience/state.phase.patience<=state.critical_fraction:
-			text(canvas,"+ Acolher: Espaço / Ctrl dir.",Vector2(x+48,180),9,Color("ffd166"))
+		text(canvas,fit_label("! Ansioso · 1,25×",10,172),Vector2(x+6,226),10,Color("ffd166"))
+	if student.waiting and student.get("ready_for_delivery",false) and state.health_enabled and state.phase.id>=1 and student.patience/state.phase.patience<=state.critical_fraction:
+		text(canvas,"+ Acolher",Vector2(x+6,248),10,Color("ffd166"))
+		text(canvas,fit_label(game.action_hint("encaminhar"),9,172),Vector2(x+6,268),9,Color("ffd166"))
 
 func _draw_table_panel(canvas: CanvasItem, player_index: int, table: int) -> void:
 	var content: Array = game.round_state.table_items(table)
@@ -166,8 +176,24 @@ func _draw_table_panel(canvas: CanvasItem, player_index: int, table: int) -> voi
 				canvas.draw_rect(Rect2(at+Vector2(4,32+i*42),Vector2(109,40)),Color("3c737b"))
 			image(canvas,content[i],Rect2(at+Vector2(10,35+i*42),Vector2(34,34)))
 			text(canvas,"◀" if i==selected else "",at+Vector2(58,59+i*42),12)
-	text(canvas,"Toque: próximo",at+Vector2(4,181),9)
-	text(canvas,"Segure: retirar",at+Vector2(4,201),9)
+	var hints := table_hints(player_index,table)
+	text(canvas,fit_label(hints[0],9,109),at+Vector2(4,181),9)
+	text(canvas,fit_label(hints[1],9,109),at+Vector2(4,201),9)
 	if game.holding.has(player_index):
 		var fraction: float = clampf(game.holding[player_index].elapsed/float(game.tuning.table_hold_seconds),0,1)
 		canvas.draw_rect(Rect2(at+Vector2(4,210),Vector2(109*fraction,5)),Color("ffd166"))
+
+func table_hints(player_index: int, table: int) -> Array:
+	var state = game.round_state
+	var held: String = state.hands[player_index]
+	if held.is_empty():
+		return ["Mesa vazia","Traga componente"] if state.table_items(table).is_empty() else ["Toque: próximo","Segure: retirar"]
+	if state.catalog.items[held].kind == "kit":
+		return ["Kit nas mãos","Leve ao balcão"]
+	if not state.tables[table].result.is_empty():
+		return ["Mesa com kit","Libere as mãos"]
+	var proposed: Array = state.tables[table].items.duplicate()
+	proposed.append(held)
+	if state.catalog.candidates(proposed,state.phase.profiles).is_empty():
+		return ["Incompatível","Item na mão"]
+	return ["Toque: colocar","Componente"]

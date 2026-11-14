@@ -1,0 +1,60 @@
+{
+  "engine": "Godot 4.6.3",
+  "platform": "Linux",
+  "suites": [
+    {
+      "script": "tests/spec_01_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/integracao/modelos_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/integracao/cena_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/integracao/opcoes_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/correcoes/a01_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/correcoes/a02_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/correcoes/a03_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/correcoes/a05_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/correcoes/a06_test.gd",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "script": "tests/correcoes/a07_test.gd",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "baseline_checks": 102,
+  "windows": "not tested",
+  "physical_gamepads": "not tested",
+  "human_approval": "pending"
+}

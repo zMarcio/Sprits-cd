@@ -1,8 +1,8 @@
 # A01 — Rejeitar save incompleto e confirmar gravação real
 
-Status: aprovado pelo usuário para especificação e registro de issue; **correção pendente de autorização**. Nenhum código de produção foi corrigido por esta spec.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#1](https://github.com/zMarcio/Sprits-cd/issues/1) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -37,7 +37,7 @@ Código a investigar: `scripts/jogo/progresso.gd`, `valid()`, `load_save()` e `c
 | A01-REQ-04 | A tela de resultado deve distinguir conquista da sessão de gravação em disco. “Progresso salvo” exige sucesso real; erro deve oferecer a nova tentativa prevista, sem falsa liberação visual desacoplada do progresso em memória. |
 | A01-REQ-05 | Preservar separação entre Normal/Tranquilo, pins já conquistados e maior pontuação. Um erro de save não autoriza zerar a campanha nem substituir recorde por pontuação inferior. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | ID | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -58,4 +58,8 @@ Código a investigar: `scripts/jogo/progresso.gd`, `valid()`, `load_save()` e `c
 
 A implementação poderá alterar validação, tratamento de erro e sincronização do resultado. Não muda metas, pontuação ou formato de campanha e não autoriza reset destrutivo de saves.
 
-Esta entrega documenta o defeito e o contrato de correção. **Os cenários A01-AC ainda não foram executados contra uma correção**, que não foi implementada. A reprodução original não equivale a teste de regressão aprovado. Depois da autorização, verificar modelo e cena, usando apenas saves artificiais e registrar ambiente, resultados e limites; Windows permanece não testado nesta auditoria.
+O caso original foi coberto por regressão e render com save artificial recuperado. Consulte o relatório de execução; Windows e aceite humano permanecem pendentes.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

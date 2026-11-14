@@ -6,6 +6,10 @@ O usuário aprovou **registrar as specs de correção e abrir as issues de A01 a
 
 Consulte [o índice das specs de correção](../../../specs/correcoes/README.md). Capturas e logs desta pasta são evidências de reprodução, não de correção concluída.
 
+## Atualização de 14/11/2026
+
+A implementação foi autorizada posteriormente pelo usuário. Issues #1–#8 criadas; veja [a execução das correções](../../correcoes/2026-11-14/README.md). O texto da avaliação abaixo permanece histórico.
+
 ## Resultado da avaliação
 
 - As quatro suítes existentes passaram, totalizando 102 verificações. Os novos casos abaixo não eram cobertos por elas.

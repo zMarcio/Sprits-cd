@@ -1,0 +1,50 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS REC: catálogo válido com sete receitas
+PASS REC: ordem independente medicina
+PASS REC: ordem independente direito
+PASS REC: ordem independente energia
+PASS REC: ordem independente antiestresse
+PASS REC: ordem independente cordel
+PASS REC: ordem independente forro
+PASS REC: ordem independente enade
+PASS REC: componente incompatível recusado
+PASS REC: chave e filtro preservam multiplicidade
+PASS REC: Kahn valida dependências sem intermediários
+PASS REC: catálogo ambíguo impedido antes da rodada
+PASS INV: um item, sem substituição
+PASS INV: depósito incompatível preserva mão e mesa
+PASS INV: ambos contribuem e autocraft gera um kit
+PASS INV: retirada concorrente não duplica kit
+PASS INV: seleção obsoleta não retira outro item
+PASS REC: ENADE com três componentes ["bolsa_reutilizavel", "bloco_anotacoes", "guia_preparacao_enade"]
+PASS REC: ENADE com três componentes ["guia_preparacao_enade", "bolsa_reutilizavel", "bloco_anotacoes"]
+PASS REC: ENADE com três componentes ["bloco_anotacoes", "guia_preparacao_enade", "bolsa_reutilizavel"]
+PASS ALU: caminhada não consome paciência
+PASS ALU: espera consome taxa normal
+PASS INV: entrega errada −10/combo zero/kit preservado
+PASS CAM: entrega correta pontua e remove uma vez
+PASS CAM: entrega repetida não duplica pontos
+PASS ALU: urgência não reordena FIFO
+PASS ALU: abandono aplica −20/−5/combo uma vez
+PASS ALU: avançar fila não reinicia paciência
+PASS ALU: teto de cinco reservas por fila
+PASS ALU: teto global de seis, sem multiplicar por fila
+PASS ALU: perfil não pede kit fora do escopo
+PASS EVT: ansiedade tranquila consome 0,625×
+PASS EVT: ansiedade normal consome 1,25×
+PASS EVT: acolhimento crítico sem abandono
+PASS CAM: bônus limitado a 15% e paciência proporcional
+PASS CAM: aprovação memorizada até terminar pelo relógio
+PASS INV: estado encerrado rejeita ações tardias
+PASS CAM: tranquilo encerra por meta
+PASS ALU: heap própria mantém ordem
+PASS NAV: A* próprio tem custo igual ao oráculo
+PASS NAV: cache evita busca repetida
+PASS NAV: diagonal não corta cantos
+PASS SAVE: gravação automática válida
+PASS SAVE: falha posterior não apaga pin ou recorde
+PASS CAM: BFS e modos separados
+PASS SAVE: corrupção recupera backup válido
+PASS SAVE: falha de escrita mantém progresso em memória
+{"checks":47,"engine":"4.6.3-stable (official)","failures":[],"human_approval":"pending","status":"passed"}

@@ -6,6 +6,7 @@ const StudentVisual = preload("res://scripts/jogo/aluno_visual.gd")
 const Player = preload("res://scripts/jogador/calouro.gd")
 const Controls = preload("res://scripts/jogador/controles.gd")
 const Sound = preload("res://scripts/jogo/audio.gd")
+const TableVisual = preload("res://scripts/jogo/mesa_visual.gd")
 const Board = preload("res://scripts/jogo/tabuleiro.gd")
 const WORK := Rect2(144, 296, 864, 312)
 const SPOTS := [Vector2(320,328), Vector2(576,328), Vector2(832,328)]
@@ -23,6 +24,7 @@ var ui: CanvasLayer
 var menus: Control
 var hud: Control
 var players: Array[CharacterBody2D] = []
+var table_visuals: Array[Node2D] = []
 var actors: Dictionary = {}
 var actor_pool: Array[Node2D] = []
 var exiting: Array[Node2D] = []
@@ -44,6 +46,7 @@ var holding: Dictionary = {}
 var requests: Array[Dictionary] = []
 var request_serial := 0
 var capture_binding := ""
+var input_error := ""
 var binding_notice: Label
 var feedback := ""
 var feedback_time := 0.0
@@ -141,6 +144,7 @@ func _page(title: String, subtitle: String = "") -> VBoxContainer:
 	panel.add_theme_stylebox_override("panel", style)
 	menus.add_child(panel)
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(752, 552) / scale_factor
 	panel.add_child(scroll)
@@ -222,6 +226,10 @@ func show_setup() -> void:
 			feedback = "Use gamepads diferentes para os dois jogadores."
 			column.add_child(_label(feedback,16))
 			return
+		var conflicts := Controls.conflicts(store.options.bindings,devices,menu_coop.button_pressed)
+		if not conflicts.is_empty():
+			column.add_child(_label("\n".join(conflicts)+" Ajuste as teclas nas opções antes de escolher a fase.",16))
+			return
 		mode = "tranquilo" if menu_mode.selected == 1 else "normal"
 		SessaoJogador.cooperative = menu_coop.button_pressed
 		SessaoJogador.devices = devices
@@ -229,6 +237,7 @@ func show_setup() -> void:
 		if SessaoJogador.save_appearance() != OK:
 			store.notice = "A aparência ficará salva apenas nesta sessão."
 		show_map()))
+	column.add_child(_button("Ajustar teclas nas opções",func():_open_screen("options")))
 	column.add_child(_button("Voltar", show_menu))
 	_focus_first(column)
 
@@ -269,6 +278,7 @@ func _clear_world() -> void:
 		world.remove_child(child)
 		child.queue_free()
 	players.clear()
+	table_visuals.clear()
 	actors.clear()
 	actor_pool.clear()
 	exiting.clear()
@@ -291,6 +301,12 @@ func _solid(rect: Rect2) -> void:
 func start_phase(index: int) -> void:
 	if index not in store.unlocked(mode):
 		return
+	if not _apply_bindings():
+		var error_page := _page("Revise os controles",input_error)
+		error_page.add_child(_button("Ajustar teclas",func():_open_screen("options")))
+		error_page.add_child(_button("Voltar à seleção",show_setup))
+		_focus_first(error_page)
+		return
 	selected_phase = index
 	get_tree().paused = false
 	_clear_world()
@@ -308,6 +324,12 @@ func start_phase(index: int) -> void:
 		_solid(rect)
 	for i in round_state.tables.size():
 		_solid(Rect2(table_position(i)-Vector2(43,22),Vector2(86,28)))
+		var visual := TableVisual.new()
+		visual.game = self
+		visual.table_index = i
+		visual.position = table_position(i)
+		world.add_child(visual)
+		table_visuals.append(visual)
 	for i in round_state.sources.size():
 		_solid(Rect2(source_position(i)-Vector2(22,8),Vector2(44,28)))
 	for i in (2 if SessaoJogador.cooperative else 1):
@@ -352,6 +374,8 @@ func start_phase(index: int) -> void:
 	_focus_first(column)
 
 func begin_round() -> void:
+	if not _apply_bindings():
+		return
 	sound.stop_speech()
 	_clear_menu()
 	screen = "playing"
@@ -588,6 +612,8 @@ func _physics_process(delta: float) -> void:
 					players[i].held_item = round_state.hands[i]
 			feedback_time = maxf(0,feedback_time-delta)
 			sound.intensity = clampf(float(round_state.students.size()) / round_state.phase.cap,0,1)
+	for visual in table_visuals:
+		visual.queue_redraw()
 	board.queue_redraw()
 	hud.queue_redraw()
 
@@ -609,18 +635,13 @@ func _input(event: InputEvent) -> void:
 			capture_binding = ""
 			binding_notice.text = "Alteração cancelada."
 			return
-		var parts := capture_binding.split(":")
-		var id := int(parts[0])
-		var verb: String = parts[1]
-		for p in [1,2]:
-			for other_verb in Controls.ACTIONS:
-				if p==id and other_verb==verb:
-					continue
-				for assigned in InputMap.action_get_events(Controls.action(p,other_verb)):
-					if assigned is InputEventKey and assigned.physical_keycode==event.physical_keycode and assigned.location==event.location:
-						binding_notice.text = "Conflito: tecla já usada por P%d / %s. Escolha outra ou Esc." % [p,other_verb]
-						return
-		store.options.bindings[capture_binding] = {"key":int(event.physical_keycode),"location":int(event.location)}
+		var candidate: Dictionary = store.options.bindings.duplicate(true)
+		candidate[capture_binding] = {"key":int(event.physical_keycode),"location":int(event.location)}
+		var conflicts := Controls.conflicts(candidate,SessaoJogador.devices,SessaoJogador.cooperative)
+		if not conflicts.is_empty():
+			binding_notice.text = "\n".join(conflicts)+" Escolha outra tecla ou Esc."
+			return
+		store.options.bindings = candidate
 		capture_binding = ""
 		_apply_bindings()
 		_save_options()
@@ -844,20 +865,40 @@ func show_options() -> void:
 	column.add_child(_button("Voltar",_back))
 	_focus_first(column)
 
-func _apply_bindings() -> void:
-	for key in store.options.bindings:
-		var parts: PackedStringArray = str(key).split(":")
-		if parts.size()!=2 or int(parts[0]) not in [1,2] or parts[1] not in Controls.ACTIONS:
-			continue
-		var player := int(parts[0])
+func _apply_bindings() -> bool:
+	var previous_error := input_error
+	var conflicts := Controls.conflicts(store.options.bindings,SessaoJogador.devices,SessaoJogador.cooperative)
+	input_error = "\n".join(conflicts)
+	if not conflicts.is_empty():
+		store.notice = input_error + " Ajuste as teclas nas opções."
+		return false
+	if not previous_error.is_empty() and store.notice.begins_with(previous_error):
+		store.notice = ""
+	var keys := Controls.keyboard_map(store.options.bindings)
+	for player in [1,2]:
+		Controls.configure(player,SessaoJogador.devices[player-1])
 		if SessaoJogador.devices[player-1] >= 0:
 			continue
-		var data = store.options.bindings[key]
-		if not data is Dictionary or not data.has("key"):
-			continue
-		var action: String = Controls.action(player,parts[1])
-		InputMap.action_erase_events(action)
-		var event := InputEventKey.new()
-		event.physical_keycode = int(data.key)
-		event.location = int(data.get("location",0))
-		InputMap.action_add_event(action,event)
+		for verb in Controls.ACTIONS:
+			var data: Dictionary = keys["%d:%s" % [player,verb]]
+			var action: String = Controls.action(player,verb)
+			InputMap.action_erase_events(action)
+			var event := InputEventKey.new()
+			event.physical_keycode = data.key
+			event.location = data.location
+			InputMap.action_add_event(action,event)
+	return true
+
+func action_hint(verb: String) -> String:
+	var labels: Array[String] = []
+	var keys := Controls.keyboard_map(store.options.bindings)
+	for i in (2 if SessaoJogador.cooperative else 1):
+		if SessaoJogador.devices[i] >= 0:
+			labels.append({"interagir":"A","descartar":"X","encaminhar":"Y"}.get(verb,""))
+		else:
+			var entry: Dictionary = keys["%d:%s" % [i+1,verb]]
+			var label := OS.get_keycode_string(entry.key).replace("Space","Espaço")
+			if entry.location == KEY_LOCATION_RIGHT:
+				label += " dir."
+			labels.append(label)
+	return " / ".join(labels)

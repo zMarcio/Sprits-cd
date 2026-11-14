@@ -7,6 +7,9 @@ var notice := ""
 var pending := false
 const VERSION := 1
 
+func valid_record(record: Variant) -> bool:
+	return record is Dictionary and record.has_all(["passed", "best"]) and record.passed is bool and record.best is int and record.best >= 0
+
 func valid(config: ConfigFile) -> bool:
 	if config.get_value("meta", "version", 0) != VERSION:
 		return false
@@ -15,9 +18,9 @@ func valid(config: ConfigFile) -> bool:
 		if not result is Dictionary:
 			return false
 		for key in result:
-			if str(key) not in ["0","1","2","3"] or not result[key] is Dictionary:
+			if not key is String or key not in ["0","1","2","3"] or not result[key] is Dictionary:
 				return false
-			if not result[key].get("passed", false) is bool or not result[key].get("best", 0) is int or result[key].get("best", 0) < 0:
+			if not valid_record(result[key]):
 				return false
 	return true
 
@@ -50,11 +53,18 @@ func save() -> Error:
 	for mode in progress:
 		config.set_value("progress", mode, progress[mode])
 	config.set_value("options", "all", options)
+	if not valid(config):
+		pending = true
+		return ERR_INVALID_DATA
 	var temp := path + ".tmp"
 	var error := config.save(temp)
 	if error != OK:
 		pending = true
 		return error
+	var verification := ConfigFile.new()
+	if verification.load(temp) != OK or not valid(verification):
+		pending = true
+		return ERR_FILE_CORRUPT
 	# Atualizar backup só a partir de conteúdo validado.
 	var old := ConfigFile.new()
 	if FileAccess.file_exists(path) and (old.load(path) != OK or not valid(old)):
@@ -76,9 +86,19 @@ func save() -> Error:
 	return error
 
 func complete(mode: String, phase: int, points: int, passed: bool) -> Error:
+	if mode not in ["normal", "tranquilo"] or phase < 0 or phase > 3:
+		pending = true
+		return ERR_INVALID_PARAMETER
 	var key := str(phase)
-	var previous: Dictionary = progress[mode].get(key, {"best":0, "passed":false})
-	progress[mode][key] = {"best":maxi(points, previous.best), "passed":passed or previous.passed}
+	var previous = progress[mode].get(key, {})
+	var best := 0
+	var already_passed := false
+	if previous is Dictionary:
+		if previous.get("best") is int:
+			best = maxi(0, previous.best)
+		if previous.get("passed") is bool:
+			already_passed = previous.passed
+	progress[mode][key] = {"best":maxi(maxi(0,points),best), "passed":passed or already_passed}
 	return save()
 
 func unlocked(mode: String) -> Array[int]:

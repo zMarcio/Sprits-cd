@@ -1,8 +1,8 @@
 # A08 — Oclusão do personagem atrás da mesa
 
-Status: documentação da correção e abertura de issue aprovadas pelo usuário para o lote A01–A08. Implementação não autorizada nesta etapa; correção e validação pós-correção pendentes.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#8](https://github.com/zMarcio/Sprits-cd/issues/8) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -37,7 +37,7 @@ Em Godot 4.6.3/Linux, Compatibility/Mesa llvmpipe, 1152×720, o personagem numa 
 | A08-REQ-04 | Manter componentes, kit pronto e indicadores essenciais legíveis, com associação correta à mesa/jogador, sem duplicar visualmente o mesmo item. |
 | A08-REQ-05 | Aplicar comportamento consistente à mesa individual e às duas mesas compartilhadas do cooperativo, preservando os assets originais. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | Caso | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -48,9 +48,13 @@ Em Godot 4.6.3/Linux, Compatibility/Mesa llvmpipe, 1152×720, o personagem numa 
 
 ## Escopo e validação
 
-A implementação pode usar ordenação por profundidade ou separar as camadas necessárias; esta spec não impõe uma arquitetura específica. Não produzir novas vistas do personagem ou alterar fundos/arte original como requisito desta correção. Validar o resultado em render real; teste headless de colisão sozinho não demonstra oclusão correta. Nenhuma correção ou aceite pós-correção foi executado nesta etapa.
+A implementação pode usar ordenação por profundidade ou separar as camadas necessárias; esta spec não impõe uma arquitetura específica. Não produzir novas vistas do personagem ou alterar fundos/arte original como requisito desta correção. Validar o resultado em render real; teste headless de colisão sozinho não demonstra oclusão correta. O resultado técnico da implementação está registrado no relatório abaixo; aceite humano pendente.
 
 ## Evidências da auditoria
 
 - [Personagem ao norte da mesa](../../docs/auditorias/2026-11-13/capturas/mesa_personagem_atras.png).
 - Código investigado: `scripts/jogo/tabuleiro.gd`, `_draw()`; `scripts/jogo/jogo.gd`, criação e ordenação de `board`/`world`.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

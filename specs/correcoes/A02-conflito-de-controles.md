@@ -1,8 +1,8 @@
 # A02 — Preservar isolamento de controles ao trocar dispositivos
 
-Status: aprovado pelo usuário para especificação e registro de issue; **correção pendente de autorização**. Nenhum código de produção foi corrigido por esta spec.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#2](https://github.com/zMarcio/Sprits-cd/issues/2) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -37,7 +37,7 @@ Código a investigar: `scripts/jogo/jogo.gd`, captura em `_input()`, aplicação
 | A02-REQ-04 | Continuar permitindo teclado compartilhado com teclas distintas, teclado com gamepad e gamepads distintos. Não retirar suporte aprovado para contornar o defeito. |
 | A02-REQ-05 | Remapeamentos válidos persistem e podem ser reaplicados após reinício. A resolução do conflito deve ser explícita; não sobrescrever silenciosamente a tecla personalizada ou padrão de outro jogador. Preservar confirmar/cancelar e a distinção de modificadores esquerdo/direito quando pertinente. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | ID | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -58,4 +58,8 @@ Código a investigar: `scripts/jogo/jogo.gd`, captura em `_input()`, aplicação
 
 O escopo cobre a coerência da configuração de entrada e seu feedback. Não muda ações de gameplay, prioridade de disputa de itens ou regra de seleção complementar de protagonistas. A09, sobre desconexão de dispositivo inativo, é outro achado e não está incluído nesta spec.
 
-**Os cenários A02-AC ainda não foram executados contra uma correção.** Após autorização, reproduzir com eventos controlados e verificar teclado real e combinações de controles físicos quando disponíveis; registrar separadamente o que foi simulado e o que foi validado em hardware. Não declarar sucesso físico a partir de eventos simulados.
+A regressão usa eventos/dispositivos simulados. Verificações com hardware físico e Windows permanecem pendentes; consulte o relatório de execução.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

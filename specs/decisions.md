@@ -294,3 +294,7 @@ O usuário pediu “Implemente todas as specs, daí eu testo”. Substitui DEC-6
 ## DEC-66 — Registro do lote A01 a A08
 
 Após revisar a auditoria, o usuário autorizou criar as specs de correção e issues dos achados A01 a A08. Não autoriza implementar correções nesta etapa. A09 fica fora deste lote. Consulte `correcoes/README.md` para requisitos, aceites futuros, evidências e estado real das issues. A API do GitHub está bloqueada por rede (CONNECT 403), por isso não há números de issues atribuídos até a abertura efetiva.
+
+## DEC-67 — Implementar A01–A08 e criar issues
+
+O usuário autorizou “coloque as issues no github e comece a fazer”. Issues #1 a #8 criadas e implementação realizada em branch de correção, com verificação técnica e revisão humana pendente. Substitui a pendência de autorização de implementação de DEC-66. A09 continua excluído. Ver `correcoes/README.md`.

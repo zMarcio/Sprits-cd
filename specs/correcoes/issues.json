@@ -5,10 +5,11 @@
     "title": "[BUG][SPEC-07] Save incompleto anuncia sucesso sem conceder progresso",
     "spec_path": "specs/correcoes/A01-save-incompleto.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A01.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-07%5D+Save+incompleto+anuncia+sucesso+sem+conceder+progresso"
+    "number": 1,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/1",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-07%5D+Save+incompleto+anuncia+sucesso+sem+conceder+progresso",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A02",
@@ -16,10 +17,11 @@
     "title": "[BUG][SPEC-08] Troca de gamepad para teclado permite Enter acionar P1 e P2",
     "spec_path": "specs/correcoes/A02-conflito-de-controles.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A02.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Troca+de+gamepad+para+teclado+permite+Enter+acionar+P1+e+P2"
+    "number": 2,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/2",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Troca+de+gamepad+para+teclado+permite+Enter+acionar+P1+e+P2",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A03",
@@ -27,10 +29,11 @@
     "title": "[BUG][SPEC-08] Opções não acompanham o foco e deixam controles fora da tela",
     "spec_path": "specs/correcoes/A03-foco-opcoes.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A03.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Op%C3%A7%C3%B5es+n%C3%A3o+acompanham+o+foco+e+deixam+controles+fora+da+tela"
+    "number": 3,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/3",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Op%C3%A7%C3%B5es+n%C3%A3o+acompanham+o+foco+e+deixam+controles+fora+da+tela",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A04",
@@ -38,10 +41,11 @@
     "title": "[BUG][SPEC-08] Avisos de ansiedade e acolhimento se sobrepõem no cartão",
     "spec_path": "specs/correcoes/A04-avisos-sobrepostos.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A04.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Avisos+de+ansiedade+e+acolhimento+se+sobrep%C3%B5em+no+cart%C3%A3o"
+    "number": 4,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/4",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Avisos+de+ansiedade+e+acolhimento+se+sobrep%C3%B5em+no+cart%C3%A3o",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A05",
@@ -49,10 +53,11 @@
     "title": "[BUG][SPEC-08] Cartão de pedido oculta o quinto aluno da fila",
     "spec_path": "specs/correcoes/A05-fila-oculta.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A05.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Cart%C3%A3o+de+pedido+oculta+o+quinto+aluno+da+fila"
+    "number": 5,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/5",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Cart%C3%A3o+de+pedido+oculta+o+quinto+aluno+da+fila",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A06",
@@ -60,10 +65,11 @@
     "title": "[BUG][SPEC-02] Sucessor é atendido antes de chegar à frente da fila",
     "spec_path": "specs/correcoes/A06-prontidao-no-balcao.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A06.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-02%5D+Sucessor+%C3%A9+atendido+antes+de+chegar+%C3%A0+frente+da+fila"
+    "number": 6,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/6",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-02%5D+Sucessor+%C3%A9+atendido+antes+de+chegar+%C3%A0+frente+da+fila",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A07",
@@ -71,10 +77,11 @@
     "title": "[BUG][SPEC-08] Dicas da mesa anunciam retirada quando a ação é depósito",
     "spec_path": "specs/correcoes/A07-dicas-contextuais-mesa.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A07.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Dicas+da+mesa+anunciam+retirada+quando+a+a%C3%A7%C3%A3o+%C3%A9+dep%C3%B3sito"
+    "number": 7,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/7",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Dicas+da+mesa+anunciam+retirada+quando+a+a%C3%A7%C3%A3o+%C3%A9+dep%C3%B3sito",
+    "implementation": "implemented_pending_review"
   },
   {
     "id": "A08",
@@ -82,9 +89,10 @@
     "title": "[BUG][SPEC-09] Personagem atrás da mesa é desenhado sobre o tampo",
     "spec_path": "specs/correcoes/A08-oclusao-mesa.md",
     "body_path": "docs/auditorias/2026-11-13/relatos/A08.md",
-    "number": null,
-    "url": null,
-    "state": "not_created_network_blocked",
-    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-09%5D+Personagem+atr%C3%A1s+da+mesa+%C3%A9+desenhado+sobre+o+tampo"
+    "number": 8,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/8",
+    "state": "open",
+    "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-09%5D+Personagem+atr%C3%A1s+da+mesa+%C3%A9+desenhado+sobre+o+tampo",
+    "implementation": "implemented_pending_review"
   }
 ]

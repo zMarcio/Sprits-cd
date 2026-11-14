@@ -1,8 +1,8 @@
 # A07 — Dicas contextuais da mesa de montagem
 
-Status: documentação da correção e abertura de issue aprovadas pelo usuário para o lote A01–A08. Implementação não autorizada nesta etapa; correção e validação pós-correção pendentes.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#7](https://github.com/zMarcio/Sprits-cd/issues/7) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -37,7 +37,7 @@ O painel da mesa sempre mostra “Toque: próximo / Segure: retirar”. Quando o
 | A07-REQ-04 | Atualizar a dica ao mudar mão, conteúdo da mesa ou seleção de jogador/mesa, inclusive quando o parceiro altera uma mesa compartilhada. |
 | A07-REQ-05 | Manter os comandos, alcance, transporte unitário, filtro de receitas, autocraft e garantias de não duplicação já aprovados; esta correção modifica orientação/feedback, não as regras. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | Caso | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -55,3 +55,7 @@ A redação final pode ser ajustada durante implementação, respeitando ações
 
 - [Painel com componente nas mãos](../../docs/auditorias/2026-11-13/capturas/mesa_mao_ocupada_dica_incorreta.png).
 - Código investigado: `scripts/jogo/tabuleiro.gd`, `_draw_table_panel()`; `scripts/jogo/jogo.gd`, `_action_pressed()` e `_flush_requests()`.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.
