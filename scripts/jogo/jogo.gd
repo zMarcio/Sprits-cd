@@ -6,6 +6,7 @@ const StudentVisual = preload("res://scripts/jogo/aluno_visual.gd")
 const Player = preload("res://scripts/jogador/calouro.gd")
 const Controls = preload("res://scripts/jogador/controles.gd")
 const Sound = preload("res://scripts/jogo/audio.gd")
+const TableVisual = preload("res://scripts/jogo/mesa_visual.gd")
 const Board = preload("res://scripts/jogo/tabuleiro.gd")
 const WORK := Rect2(144, 296, 864, 312)
 const SPOTS := [Vector2(320,328), Vector2(576,328), Vector2(832,328)]
@@ -23,6 +24,7 @@ var ui: CanvasLayer
 var menus: Control
 var hud: Control
 var players: Array[CharacterBody2D] = []
+var table_visuals: Array[Node2D] = []
 var actors: Dictionary = {}
 var actor_pool: Array[Node2D] = []
 var exiting: Array[Node2D] = []
@@ -276,6 +278,7 @@ func _clear_world() -> void:
 		world.remove_child(child)
 		child.queue_free()
 	players.clear()
+	table_visuals.clear()
 	actors.clear()
 	actor_pool.clear()
 	exiting.clear()
@@ -321,6 +324,12 @@ func start_phase(index: int) -> void:
 		_solid(rect)
 	for i in round_state.tables.size():
 		_solid(Rect2(table_position(i)-Vector2(43,22),Vector2(86,28)))
+		var visual := TableVisual.new()
+		visual.game = self
+		visual.table_index = i
+		visual.position = table_position(i)
+		world.add_child(visual)
+		table_visuals.append(visual)
 	for i in round_state.sources.size():
 		_solid(Rect2(source_position(i)-Vector2(22,8),Vector2(44,28)))
 	for i in (2 if SessaoJogador.cooperative else 1):
@@ -603,6 +612,8 @@ func _physics_process(delta: float) -> void:
 					players[i].held_item = round_state.hands[i]
 			feedback_time = maxf(0,feedback_time-delta)
 			sound.intensity = clampf(float(round_state.students.size()) / round_state.phase.cap,0,1)
+	for visual in table_visuals:
+		visual.queue_redraw()
 	board.queue_redraw()
 	hud.queue_redraw()
 

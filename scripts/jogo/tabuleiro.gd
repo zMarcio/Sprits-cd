@@ -45,10 +45,6 @@ func _draw() -> void:
 		image(self,game.round_state.sources[i],Rect2(at-Vector2(18,25),Vector2(36,36)))
 	for i in game.round_state.tables.size():
 		var at: Vector2 = game.table_position(i)
-		image(self,"res://assets/gameplay/montagem/bancada_montagem_0%d.png" % (i+1),Rect2(at-Vector2(64,64),Vector2(128,86)))
-		var items: Array = game.round_state.table_items(i)
-		for j in items.size():
-			image(self,items[j],Rect2(at+Vector2(-40+j*28,-47),Vector2(32,32)))
 		text(self,"MESA %d" % (i+1),at+Vector2(-33,40),12,INK)
 	if game.wind_elapsed >= 0 and not game.store.options.reduced:
 		var direction: Vector2 = game.wind_direction
