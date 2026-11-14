@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS empty modes valid
+PASS reject incomplete/invalid record {  }
+PASS reject incomplete/invalid record { "passed": true }
+PASS reject incomplete/invalid record { "best": 4 }
+PASS reject incomplete/invalid record { "passed": 1, "best": 4 }
+PASS reject incomplete/invalid record { "passed": true, "best": -1 }
+PASS reject incomplete/invalid record { "passed": false, "best": "5" }
+PASS recover valid backup
+PASS complete after recovery
+PASS preserve record and unlock
+PASS reopen persisted pin
+PASS invalid in-memory record never throws
+PASS failed write keeps session progress and reports error
+{"checks":13,"failures":[]}

@@ -1,0 +1,11 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS UI: conflito de tecla é recusado
+PASS UI: nova tecla é aplicada e salva
+PASS UI: Esc cancela captura sem sair das opções
+PASS UI: escala 150% aplicada ao painel
+PASS UI: pilha retorna das opções ao menu
+PASS UI: Esc volta das receitas sem retomar gameplay
+PASS EVT: trocas não alteram mãos ou mesas
+PASS CAM: sair exige confirmação
+{"checks":8,"engine":"4.6.3-stable (official)","failures":[],"status":"passed"}

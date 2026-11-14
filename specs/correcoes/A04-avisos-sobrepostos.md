@@ -1,8 +1,8 @@
 # A04 — Avisos de ansiedade e acolhimento legíveis
 
-Status: documentação da correção e abertura de issue aprovadas pelo usuário para o lote A01–A08. Implementação não autorizada nesta etapa; correção e validação pós-correção pendentes.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#4](https://github.com/zMarcio/Sprits-cd/issues/4) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -36,7 +36,7 @@ Em Godot 4.6.3/Linux, renderer Compatibility/Mesa llvmpipe, resolução 1152×72
 | A04-REQ-03 | Preservar a distinção entre ansiedade e urgência; não resolver a colisão escondendo uma condição ativa nem dependendo apenas de cor. |
 | A04-REQ-04 | A apresentação acompanha a elegibilidade real, sem alterar comandos, paciência, multiplicador de ansiedade, pontuação ou regras de acolhimento. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | Caso | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -54,3 +54,7 @@ Corrigir somente composição/atualização dos avisos. A estratégia de layout 
 - [Captura em 100%](../../docs/auditorias/2026-11-13/capturas/fila_cinco_e_ansioso_100.png).
 - [Captura em 150%](../../docs/auditorias/2026-11-13/capturas/fila_cinco_e_ansioso_150.png).
 - Código investigado: `scripts/jogo/tabuleiro.gd`, função `_draw_order()`.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

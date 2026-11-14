@@ -1,0 +1,46 @@
+[
+	{
+		"active": false,
+		"attempts": 5,
+		"elapsed": 52.816666666665,
+		"lost": 0,
+		"passed": true,
+		"phase": 1,
+		"points": 595,
+		"screen": "result",
+		"served": 5
+	},
+	{
+		"active": false,
+		"attempts": 6,
+		"elapsed": 54.8666666666648,
+		"lost": 0,
+		"passed": true,
+		"phase": 2,
+		"points": 700,
+		"screen": "result",
+		"served": 6
+	},
+	{
+		"active": false,
+		"attempts": 10,
+		"elapsed": 91.2666666666628,
+		"lost": 3,
+		"passed": true,
+		"phase": 3,
+		"points": 976,
+		"screen": "result",
+		"served": 9
+	},
+	{
+		"active": false,
+		"attempts": 15,
+		"elapsed": 129.016666666661,
+		"lost": 9,
+		"passed": true,
+		"phase": 4,
+		"points": 1280,
+		"screen": "result",
+		"served": 13
+	}
+]

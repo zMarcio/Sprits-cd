@@ -1,8 +1,8 @@
 # A05 — Fila visível sem oclusão pelo cartão de pedido
 
-Status: documentação da correção e abertura de issue aprovadas pelo usuário para o lote A01–A08. Implementação não autorizada nesta etapa; correção e validação pós-correção pendentes.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#5](https://github.com/zMarcio/Sprits-cd/issues/5) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -35,7 +35,7 @@ Em Godot 4.6.3/Linux, Compatibility/Mesa llvmpipe, 1152×720, uma fila com cinco
 | A05-REQ-03 | Preservar a leitura do pedido da frente e da contagem da fila nas escalas 100%, 125% e 150%, inclusive com as três filas ocupadas dentro do teto global. |
 | A05-REQ-04 | Preservar três pontos, capacidade de cinco por fila, teto global por fase, FIFO, reservas e início/continuidade da paciência. Se o layout exigir reposicionar destinos visuais, manter geometria, rota e apresentação coerentes. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | Caso | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -46,10 +46,14 @@ Em Godot 4.6.3/Linux, Compatibility/Mesa llvmpipe, 1152×720, uma fila com cinco
 
 ## Escopo e validação
 
-A correção trata do layout/ordenação visual. Não inclui aumentar limites, mudar política de spawn, redistribuir alunos por menor fila ou exibir novos pedidos por regra não aprovada. A solução visual será detalhada na implementação. Validar render real e integração com avanço da fila. Nenhuma correção foi aplicada e os aceites acima ainda não foram executados.
+A correção trata do layout/ordenação visual. Não inclui aumentar limites, mudar política de spawn, redistribuir alunos por menor fila ou exibir novos pedidos por regra não aprovada. A solução visual será detalhada na implementação. Validar render real e integração com avanço da fila. Consulte o registro de verificação abaixo; não declarar aceite humano automaticamente.
 
 ## Evidências da auditoria
 
 - [Fila com cinco em 100%](../../docs/auditorias/2026-11-13/capturas/fila_cinco_e_ansioso_100.png).
 - [Fila com cinco em 150%](../../docs/auditorias/2026-11-13/capturas/fila_cinco_e_ansioso_150.png).
 - Código investigado: `scripts/jogo/tabuleiro.gd`, `_draw_order()` e `draw_hud()`; `scripts/jogo/jogo.gd`, `queue_position()`.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

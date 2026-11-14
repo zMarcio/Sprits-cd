@@ -18,5 +18,5 @@ func run():
 	state.arrive(second)
 	assert(state.students[second].patience<patience)
 	assert(state.deliver(1,0) and state.served==2)
-	print("PASS A06: 7 assertions; successor waits for front, keeps patience and held kit")
+	print("PASS A06: successor waits for front, keeps patience and held kit")
 	quit()

@@ -1,0 +1,29 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS UI: menu inicial abre
+PASS UI: seleção permite dois dispositivos
+PASS CAM: introdução e dupla antes de iniciar
+PASS CAM: introdução não consome tempo
+PASS NAV: aluno spawna e ganha ator
+PASS NAV: aluno chega ao spot e inicia espera
+PASS E2E: fonte coleta bolsa_reutilizavel
+PASS E2E: fonte coleta bloco_anotacoes
+PASS E2E: fonte coleta guia_preparacao_enade
+PASS E2E: mesa produz kit pedido
+PASS E2E: segurar interação retira kit único
+PASS E2E: kit entregue ao primeiro aluno
+PASS UI: pausa integrada congela rodada
+PASS UI: sair das opções não retoma partida
+PASS EVT: vento soma empurrão ao jogador
+PASS EVT: vento muda de direção após três segundos
+PASS EVT: vento encerra em seis segundos
+PASS EVT: rival usa rota externa aos pontos de coleta
+PASS CAM: resultado salva pin da fase 1
+PASS CAM: resultado salva pin da fase 2
+PASS CAM: resultado salva pin da fase 3
+PASS CAM: resultado salva pin da fase 4
+PASS CAM: quatro fases liberadas por conclusões
+PASS NAR: álbum abre com quatro pins
+PASS UI: pilha de telas retorna à origem
+PASS CAM: meta encerra Tranquilo e salva separado
+{"checks":26,"engine":"4.6.3-stable (official)","failures":[],"human_approval":"pending","status":"passed"}

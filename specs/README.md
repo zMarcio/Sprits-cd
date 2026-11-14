@@ -1,6 +1,6 @@
 # Especificações — implementação integrada
 
-[Lote A01–A08: specs de correção, relatos e estado das issues](correcoes/README.md). Implementação aguardando autorização.
+[Lote A01–A08: specs de correção, relatos e estado das issues](correcoes/README.md). Correções implementadas em branch; revisão/aceite humano pendentes.
 
 A pedido do usuário, as specs foram implementadas em conjunto para validação posterior, substituindo a espera por OK entre incrementos. Abra o projeto no Godot 4.6.3 e pressione F5.
 

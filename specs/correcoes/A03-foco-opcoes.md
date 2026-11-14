@@ -1,8 +1,8 @@
 # A03 — Manter o controle focado visível nas opções
 
-Status: aprovado pelo usuário para especificação e registro de issue; **correção pendente de autorização**. Nenhum código de produção foi corrigido por esta spec.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
-Issue GitHub: **pendente de criação** — `api.github.com` bloqueado pela rede do ambiente (CONNECT 403).
+Issue GitHub: [#3](https://github.com/zMarcio/Sprits-cd/issues/3) — aberta, aguardando revisão/merge da correção.
 
 ## Rastreabilidade
 
@@ -36,7 +36,7 @@ Código a investigar: construção do `ScrollContainer` em `scripts/jogo/jogo.gd
 | A03-REQ-04 | Preservar rolagem e interação por mouse, navegação de confirmar/cancelar e regras de pausa. Voltar das opções abertas na pausa continua na pausa, sem retomar gameplay automaticamente. |
 | A03-REQ-05 | A indicação visual deve corresponder ao controle que receberá a entrada. Não corrigir o defeito ocultando o foco, bloqueando controles inferiores ou retirando escalas aprovadas. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | ID | Dado / quando | Resultado esperado |
 | --- | --- | --- |
@@ -57,4 +57,8 @@ Código a investigar: construção do `ScrollContainer` em `scripts/jogo/jogo.gd
 
 Corrigir visibilidade/navegação do painel. Não alterar comandos de gameplay, escala aprovada, layout dos cartões de fila ou regras de pausa; os demais problemas de UI possuem achados próprios.
 
-**Os cenários A03-AC ainda não foram executados contra uma correção.** Após autorização, usar teste de geometria/foco e repetir a navegação no render real nas três escalas, registrando resolução, imagens e limites. Teste headless de posição não substitui inspeção da indicação visual; hardware de gamepad e Windows continuam não verificados pela auditoria original.
+Foco foi verificado automaticamente nas três escalas e inspecionado no render em 150%. Hardware de gamepad, Windows e aceite humano continuam pendentes.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

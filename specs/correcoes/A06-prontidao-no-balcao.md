@@ -1,6 +1,6 @@
 # A06 — Prontidão física do próximo aluno no balcão
 
-Status: registro de spec e issue autorizado pelo usuário. **Implementação não autorizada neste lote.** Issue GitHub: pendente de criação; o domínio da API está bloqueado no ambiente.
+Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
 
 ## Rastreabilidade
 
@@ -31,7 +31,7 @@ Evidência: [log da reprodução](../../docs/auditorias/2026-11-13/evidencias/A0
 | A06-REQ-05 | Preservar o orçamento de paciência e a taxa de consumo ao avançar; não reiniciar o prazo nem alterar os limites das filas. |
 | A06-REQ-06 | A regra deve funcionar independentemente em cada um dos três pontos e para ambos os jogadores. |
 
-## Cenários de aceite futuros
+## Cenários de aceite
 
 | ID | Cenário | Resultado esperado |
 | --- | --- | --- |
@@ -45,4 +45,8 @@ Evidência: [log da reprodução](../../docs/auditorias/2026-11-13/evidencias/A0
 
 Não acrescentar espera artificial de fabricação, turno global entre pontos ou regra de prioridade fixa de P1. Não interpretar este achado como autorização para atender fora da FIFO. Revisar `rodada.gd`/`jogo.gd` e o contrato de navegação ao implementar.
 
-Validação futura: reprodução de concorrência com posição controlada, seguida de sessão gráfica para observar o avanço real; executar testes relevantes de inventário, filas e navegação. **Os cenários acima ainda não passaram: a correção não foi feita.**
+Validação futura: reprodução de concorrência com posição controlada, seguida de sessão gráfica para observar o avanço real; executar testes relevantes de inventário, filas e navegação. O caso de concorrência foi exercitado após a correção; consulte o relatório técnico. Aceite humano pendente.
+
+## Implementação e evidência pós-correção
+
+Implementação autorizada pelo usuário em 14/11/2026. Verificações executadas, capturas e limitações: [relatório do lote A01–A08](../../docs/correcoes/2026-11-14/README.md). A reprodução histórica acima permanece para rastreabilidade; não representa o estado atual da branch. A09 não foi incluído.

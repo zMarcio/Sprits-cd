@@ -1,0 +1,24 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS JOG-03: coop cria exatamente dois jogadores
+PASS JOG-08: aparências complementares
+PASS JOG-07: introdução bloqueia movimento e relógio
+PASS JOG-03/04: entrada P1 não move P2
+PASS JOG-01: diagonal tem mesma velocidade (tolerância 4 px)
+PASS JOG-04: entrada P2 não move P1
+PASS JOG-02: parede bloqueia movimento e contribuição externa
+PASS JOG-02/07: jogadores não atravessam um ao outro
+PASS JOG-07: pausa congela posição e relógio
+PASS JOG-05: segurar/repetição de tecla não duplica intenção
+PASS JOG-04: E não interage em nome de P2
+PASS JOG-06: primeiro timestamp vence, mesmo P2 submetido depois
+PASS JOG-06: intenção antiga fora do alcance não reserva item
+PASS JOG-06: empate exato usa ordem dos eventos, sem preferência P1
+PASS JOG-08: reabrir sala preserva seleção e dupla complementar
+PASS JOG-08: orientação reconhece dupla
+PASS JOG-03: individual cria exatamente um jogador
+PASS JOG-08: preferência visual gravada separada da campanha
+PASS JOG-04: gamepad associado só aciona seu jogador
+PASS JOG-04: Shift esquerdo não substitui Shift direito
+PASS JOG-04: Shift direito emite descarte P2
+{"checks":21,"engine":"4.6.3-stable (official)","failures":[],"human_approval":"pending","physical_gamepads":"not tested","status":"passed"}

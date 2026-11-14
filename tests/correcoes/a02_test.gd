@@ -20,5 +20,5 @@ func run():
 	assert(Controls.conflicts({},[-1,-1],true).is_empty())
 	assert(Controls.conflicts({},[0,1],true).is_empty())
 	assert(not Controls.conflicts({"1:interagir":{"key":KEY_Q}},[-1,0],true).is_empty())
-	print("PASS A02: 9 assertions; conflicts rejected transactionally; valid mixed/keyboard/gamepad mappings preserved")
+	print("PASS A02: conflicts rejected transactionally; valid mixed/keyboard/gamepad mappings preserved")
 	quit()
