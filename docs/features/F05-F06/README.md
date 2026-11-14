@@ -1,5 +1,7 @@
 # F05/F06 — Esteiras e bancadas de coleta implementadas
 
+**Registro histórico da versão com esteiras.** A entrega atual foi substituída por [janelas de cozinha, DEC-72](../F05-janela/README.md).
+
 [Esteira / #15](https://github.com/zMarcio/Sprits-cd/issues/15) · [Bancadas / #16](https://github.com/zMarcio/Sprits-cd/issues/16) · [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11). Implementação autorizada pelo usuário com “faça”, após a criação das specs. Aceite visual humano pendente.
 
 ## Resultado

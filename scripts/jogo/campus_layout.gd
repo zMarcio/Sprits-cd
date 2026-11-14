@@ -76,4 +76,4 @@ static func dispatch_counter() -> Rect2:
 static func delivery_position(queue:int) -> Vector2:
 	return Vector2(SPOTS[queue].x,330)
 static func delivery_rect(queue:int) -> Rect2:
-	return Rect2(delivery_position(queue)-Vector2(42,36),Vector2(84,64))
+	return Rect2(delivery_position(queue)-Vector2(56,36),Vector2(112,64))

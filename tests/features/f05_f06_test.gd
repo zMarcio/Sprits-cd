@@ -27,8 +27,9 @@ func run():
 	for i in 3:game.store.progress.normal[str(i)]={"passed":true,"best":1200}
 	root.get_node("SessaoJogador").cooperative=true
 	await setup()
-	check(game.delivery_visuals.size()==3,"três módulos de esteira")
-	check(game.icon("res://assets/gameplay/entrega/esteira_base.tres")!=null,"asset de esteira importável")
+	check(game.delivery_visuals.size()==3,"três janelas de entrega")
+	for q in 3:check(not game.Layout.delivery_rect(q).intersects(game.board.order_rect(q)),"recibo não cobre a abertura da janela "+str(q))
+	check(game.icon("res://assets/gameplay/entrega/janela_base.tres")!=null,"asset de janela importável")
 	check(game.icon("res://assets/gameplay/mobiliario/topdown/bancada_base.tres")!=null,"asset de bancada top-down importável")
 	var state=game.round_state
 	var first:int=student(0);var second:int=student(0)
@@ -41,7 +42,7 @@ func run():
 	check(game.delivery_visuals[0].display_state()=="ENTREGUE ✓","recusa concorrente não oculta confirmação da entrega aceita")
 	var points:int=state.points
 	game.delivery_visuals[0].advance(.2)
-	check(game.delivery_visuals[0].effects.size()==1,"kit visível durante transporte")
+	check(game.delivery_visuals[0].effects.size()==1,"kit visível no peitoril durante confirmação")
 	game.delivery_visuals[0].advance(.8)
 	check(game.delivery_visuals[0].effects.is_empty() and state.points==points and state.served==1,"fim da animação não recompensa novamente")
 	check(not state.students[second].ready_for_delivery,"efeito não libera sucessor antes da chegada")
@@ -71,15 +72,15 @@ func run():
 	# Pausa real da cena e retomada: relógio visual e efeito seguem o mundo pausável.
 	game.set_physics_process(true)
 	game.show_pause()
-	var clock:float=game.delivery_visuals[0].clock
+	var kit_at:Vector2=game.delivery_visuals[0].kit_position()
 	var elapsed:float=game.delivery_visuals[0].effects[0].elapsed
 	await frames(8)
-	check(game.delivery_visuals[0].clock==clock and game.delivery_visuals[0].effects[0].elapsed==elapsed,"pausa congela faixa e kit")
+	check(game.delivery_visuals[0].kit_position()==kit_at and game.delivery_visuals[0].effects[0].elapsed==elapsed,"pausa congela a confirmação na janela")
 	game.resume_round();await frames(4)
-	check(game.delivery_visuals[0].clock>clock and state.served==2,"retoma movimento sem pontuar de novo")
+	check(game.delivery_visuals[0].effects[0].elapsed>elapsed and state.served==2,"retoma confirmação sem pontuar de novo")
 	game.store.options.reduced=true
-	clock=game.delivery_visuals[0].clock;await frames(6)
-	check(game.delivery_visuals[0].clock==clock,"redução de efeitos elimina movimento contínuo")
+	kit_at=game.delivery_visuals[0].kit_position();await frames(6)
+	check(game.delivery_visuals[0].kit_position()==kit_at,"janela mantém o kit parado no peitoril, também com efeitos reduzidos")
 	game.store.options.reduced=false
 	await setup(1)
 	check(game.delivery_visuals.all(func(v):return v.effects.is_empty() and v.accepted_flash==0 and v.rejected_flash==0),"troca de fase limpa efeitos e confirmações")
@@ -126,5 +127,5 @@ func run():
 	game._action_pressed(game.players[0],"interagir",30);game._flush_requests()
 	check(state.hands[0]==state.sources[0],"coleta real funciona na bancada de um lugar")
 	var report={"checks":checks.size(),"failures":failures,"status":"passed" if failures.is_empty() else "failed","engine":Engine.get_version_info().string,"human_approval":"pending"}
-	FileAccess.open("res://tests/features/f05_f06_resultado.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open("res://tests/features/f05_janela_resultado.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

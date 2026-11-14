@@ -123,7 +123,7 @@ func _draw_student(canvas:CanvasItem,student:Dictionary,actor:Node2D) -> void:
 		canvas.draw_rect(r.grow(1),color,false,2)
 		text(canvas,"!",r.position+Vector2(36,51),8,INK)
 func order_rect(q:int) -> Rect2:
-	return Rect2(Layout.SPOTS[q].x+54,296,220,56)
+	return Rect2(Layout.SPOTS[q].x+68,296,184,56)
 func _draw_queue_header(canvas:CanvasItem,q:int) -> void:
 	var x:float=Layout.SPOTS[q].x
 	Decor.box(canvas,Rect2(x-32,124,288,28),Color("173c47"),7)
@@ -138,10 +138,10 @@ func _draw_receipt(canvas:CanvasItem,q:int) -> void:
 		var student:Dictionary=state.students[state.queues[q][0]]
 		recipe=state.catalog.recipe_for(student.kit)
 		title="%02d · %s"%[q+1,recipe.name.replace("Kit de Preparação ENADE","Kit ENADE")]
-	text(canvas,fit_label(title,10,204),r.position+Vector2(8,18),10)
+	text(canvas,fit_label(title,10,168),r.position+Vector2(8,18),10)
 	var status:String=game.delivery_visuals[q].display_state() if game.delivery_visuals.size()>q else "SEM ALUNOS"
-	text(canvas,fit_label(status,9,122),r.position+Vector2(8,43),9,Color("edc56a"))
-	for i in recipe.get("ingredients",[]).size():image(canvas,recipe.ingredients[i],Rect2(r.position+Vector2(134+i*26,25),Vector2(24,24)))
+	text(canvas,fit_label(status,9,88),r.position+Vector2(8,43),9,Color("edc56a"))
+	for i in recipe.get("ingredients",[]).size():image(canvas,recipe.ingredients[i],Rect2(r.position+Vector2(100+i*26,25),Vector2(24,24)))
 func source_context(player_index:int,source:int) -> Array[String]:
 	var state=game.round_state
 	var label:String=state.catalog.name_of(state.sources[source])
@@ -176,7 +176,7 @@ func _draw_player_panel(canvas:CanvasItem,i:int) -> void:
 			var context:=source_context(i,target.index)
 			line1=context[0];line2=context[1]
 		elif target.kind=="delivery":
-			line1=game.action_hint("interagir",i)+": esteira %02d · primeiro da fila"%(target.index+1)
+			line1=game.action_hint("interagir",i)+": janela %02d · primeiro da fila"%(target.index+1)
 			line2=game.action_hint("encaminhar",i)+": acolher quando indicado"
 	text(canvas,fit_label(line1,10,440),Vector2(x+94,690),10)
 	text(canvas,fit_label(line2,10,440),Vector2(x+94,713),10,Color("b9d4cc"))

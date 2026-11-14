@@ -28,9 +28,9 @@ Materiais ficam sobre bancadas de estoque. Pegue um componente, leve à mesa de 
 
 Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Specs, fotos e validação](docs/features/F02-F04/README.md).
 
-## Esteiras e bancadas vistas de cima (F05–F06)
+## Janelas de entrega e bancadas vistas de cima (F05–F06)
 
-Três esteiras mostram o despacho dos kits após a entrega aceita. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos, vídeo e testes](docs/features/F05-F06/README.md). Implementadas para avaliação humana.
+Três janelas de cozinha mostram os kits apoiados no passa-pratos após a entrega aceita. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-janela/README.md). Implementadas para avaliação humana.
 
 ## Jogar a campanha integrada
 

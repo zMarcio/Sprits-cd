@@ -568,7 +568,7 @@ func _flush_requests() -> void:
 				var has_student:bool=not round_state.queues[target.index].is_empty()
 				if not round_state.deliver(id,target.index):
 					delivery_visuals[target.index].reject()
-					if not had_item:_event("error","Leve um kit pronto até a esteira.")
+					if not had_item:_event("error","Leve um kit pronto até a janela de entrega.")
 					elif not has_student:_event("error","Aguarde um aluno neste ponto de entrega.")
 			"rival":
 				if rival_away <= 0 and rival_target >= 0 and player.position.distance_to(rival.position) <= 96:

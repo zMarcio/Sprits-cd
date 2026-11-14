@@ -86,9 +86,9 @@ Campanha integrada implementada para testes, com 102 verificações automatizada
 - [F03 — Fundos e ambientação](features/F03-fundos-e-ambientacao.md): issue #13; background original e elementos do local.
 - [F04 — Escopo por mapa](features/F04-escopo-de-alunos-e-materiais.md): issue #14; distribuição temática aprovada em DEC-69. [Validação do conjunto](../docs/features/F02-F04/README.md).
 
-## Esteiras e coleta — F05/F06 implementadas para teste
+## Entrega e coleta — F05/F06 implementadas para teste
 
-- [F05 — Esteira de entrega](features/F05-esteira-de-entrega.md): issue #15; substituir a faixa/linha por balcão de despacho com três módulos, direção visível e feedback de entrega.
+- [F05 — Janela de entrega](features/F05-esteira-de-entrega.md): issue #15; passa-pratos com moldura, abertura, peitoril e confirmação do kit; DEC-72 substitui a esteira.
 - [F06 — Bancadas de coleta vistas de cima](features/F06-bancadas-de-coleta-topdown.md): issue #16; tampo amplo, lugares separados e foco fiel ao material coletado.
 
-As duas features foram implementadas após a autorização “faça”. [Assets, capturas, vídeo e verificação](../docs/features/F05-F06/README.md); avaliação visual humana pendente.
+As duas features foram implementadas após a autorização “faça”. [Capturas e verificação atuais](../docs/features/F05-janela/README.md); avaliação visual humana pendente.

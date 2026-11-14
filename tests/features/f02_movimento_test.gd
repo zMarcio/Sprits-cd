@@ -47,5 +47,5 @@ func run():
 			await tap()
 			check(state.hands[0]==previous[1],"mãos ocupadas preservam o material carregado %d/%s"%[phase,coop])
 	var report={"checks":checks.size(),"failures":failures,"status":"passed" if failures.is_empty() else "failed","engine":Engine.get_version_info().string,"human_approval":"pending","note":"Normal, quatro mapas, individual/coop; NPC sem ansiedade, eventos/chegadas seguintes suspensos por fixture; sem teletransporte de P1 no ciclo"}
-	FileAccess.open("res://tests/features/f02_movimento_revalidacao_f06.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open("res://tests/features/f02_movimento_revalidacao_janela.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

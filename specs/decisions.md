@@ -324,3 +324,9 @@ F05 propõe um balcão com três módulos de esteira e feedback cosmético após
 Após esclarecer que F05/F06 estavam apenas especificadas, o usuário autorizou “faça”. Implementadas as esteiras e a variante de bancada vista de cima, com novos PNGs e preservação dos sprites originais. A entrega aceita inicia um efeito cosmético de 0,4 s, sem buffer, atraso na validação, consumo ou pontuação adicionais. Pausa congela os efeitos; redução de efeitos mantém estado estático e confirmação.
 
 O tampo de coleta usa base em 128×64, área útil 112×48 e corpo 120×56, com ícones 32×32 separados por quatro pixels. Foco e coleta usam o mesmo lugar; mãos ocupadas recebem instrução própria. Balcão e bancadas usam geometria compartilhada; os rótulos dos jogadores foram ajustados. Escopos, metas, prazos e saves permanecem. [Evidências](../docs/features/F05-F06/README.md). Aceite visual humano pendente, sem merge automático no main.
+
+## DEC-72 — Entrega em janela de cozinha
+
+O usuário pediu “Para a entrega faça como uma janela de cozinha”. A F05 passa a usar três passa-pratos com moldura, abertura e peitoril, substituindo a esteira aprovada na etapa anterior. Removidos roletes, setas e movimento mecânico da apresentação. O kit aparece fixo no peitoril após a entrega aceita; confirmação e consumo/pontuação únicos permanecem. Bancadas de coleta, sprites antigos, escopos, alcance, colisão e regras da rodada preservados.
+
+Novo PNG e capturas em [F05 — janela](../docs/features/F05-janela/README.md). A versão com esteira é histórica, preservada na branch de backup anterior à janela. Implementação para avaliação visual humana, sem merge automático no main.
