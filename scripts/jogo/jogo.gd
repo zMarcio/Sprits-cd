@@ -142,6 +142,7 @@ func _page(title: String, subtitle: String = "") -> VBoxContainer:
 	panel.add_theme_stylebox_override("panel", style)
 	menus.add_child(panel)
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(752, 552) / scale_factor
 	panel.add_child(scroll)
