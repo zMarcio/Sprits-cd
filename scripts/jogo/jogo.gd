@@ -877,3 +877,17 @@ func _apply_bindings() -> bool:
 			event.location = data.location
 			InputMap.action_add_event(action,event)
 	return true
+
+func action_hint(verb: String) -> String:
+	var labels: Array[String] = []
+	var keys := Controls.keyboard_map(store.options.bindings)
+	for i in (2 if SessaoJogador.cooperative else 1):
+		if SessaoJogador.devices[i] >= 0:
+			labels.append({"interagir":"A","descartar":"X","encaminhar":"Y"}.get(verb,""))
+		else:
+			var entry: Dictionary = keys["%d:%s" % [i+1,verb]]
+			var label := OS.get_keycode_string(entry.key).replace("Space","Espaço")
+			if entry.location == KEY_LOCATION_RIGHT:
+				label += " dir."
+			labels.append(label)
+	return " / ".join(labels)
