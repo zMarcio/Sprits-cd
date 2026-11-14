@@ -120,7 +120,7 @@ func spawn(queue: int, profile: String = "", kit: String = "") -> int:
 		return -1
 	var id := next_id
 	next_id += 1
-	students[id] = {"id":id, "profile":profile, "kit":kit, "queue":queue, "waiting":false, "patience":float(phase.patience), "anxious":profile == "padrao" and rng.randf() < float(phase.anxiety)}
+	students[id] = {"id":id, "profile":profile, "kit":kit, "queue":queue, "waiting":false, "ready_for_delivery":false, "patience":float(phase.patience), "anxious":profile == "padrao" and rng.randf() < float(phase.anxiety)}
 	queues[queue].append(id)
 	arrival_due = rng.randf_range(phase.arrival[0], phase.arrival[1])
 	return id
@@ -128,11 +128,16 @@ func spawn(queue: int, profile: String = "", kit: String = "") -> int:
 func arrive(id: int) -> void:
 	if active and students.has(id):
 		students[id].waiting = true
+		students[id].ready_for_delivery = queues[students[id].queue][0] == id
 
 func remove_student(id: int) -> void:
 	if not students.has(id):
 		return
-	queues[students[id].queue].erase(id)
+	var queue: Array = queues[students[id].queue]
+	var was_head: bool = queue[0] == id
+	queue.erase(id)
+	if was_head and not queue.is_empty():
+		students[queue[0]].ready_for_delivery = false
 	students.erase(id)
 	refresh_urgency()
 
@@ -195,7 +200,7 @@ func deliver(player: int, queue: int) -> bool:
 	if not active or queue < 0 or queue > 2 or queues[queue].is_empty() or hands[player].is_empty():
 		return false
 	var student: Dictionary = students[queues[queue][0]]
-	if not student.waiting or student.patience <= 0:
+	if not student.waiting or not student.get("ready_for_delivery",false) or student.patience <= 0:
 		event.emit("error", "Aguarde o primeiro aluno chegar ao atendimento.")
 		return false
 	if hands[player] != student.kit:
@@ -218,7 +223,7 @@ func refer(queue: int) -> bool:
 	if not active or not health_enabled or int(phase.id) < 1 or queues[queue].is_empty():
 		return false
 	var student: Dictionary = students[queues[queue][0]]
-	if not student.waiting or student.patience <= 0 or student.patience / phase.patience > critical_fraction:
+	if not student.waiting or not student.get("ready_for_delivery",false) or student.patience <= 0 or student.patience / phase.patience > critical_fraction:
 		event.emit("error", "Encaminhamento disponível apenas no primeiro aluno em estado crítico.")
 		return false
 	remove_student(student.id)
