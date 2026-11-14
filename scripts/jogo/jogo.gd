@@ -44,6 +44,7 @@ var holding: Dictionary = {}
 var requests: Array[Dictionary] = []
 var request_serial := 0
 var capture_binding := ""
+var input_error := ""
 var binding_notice: Label
 var feedback := ""
 var feedback_time := 0.0
@@ -222,6 +223,10 @@ func show_setup() -> void:
 			feedback = "Use gamepads diferentes para os dois jogadores."
 			column.add_child(_label(feedback,16))
 			return
+		var conflicts := Controls.conflicts(store.options.bindings,devices,menu_coop.button_pressed)
+		if not conflicts.is_empty():
+			column.add_child(_label("\n".join(conflicts)+" Ajuste as teclas nas opções antes de escolher a fase.",16))
+			return
 		mode = "tranquilo" if menu_mode.selected == 1 else "normal"
 		SessaoJogador.cooperative = menu_coop.button_pressed
 		SessaoJogador.devices = devices
@@ -229,6 +234,7 @@ func show_setup() -> void:
 		if SessaoJogador.save_appearance() != OK:
 			store.notice = "A aparência ficará salva apenas nesta sessão."
 		show_map()))
+	column.add_child(_button("Ajustar teclas nas opções",func():_open_screen("options")))
 	column.add_child(_button("Voltar", show_menu))
 	_focus_first(column)
 
@@ -291,6 +297,12 @@ func _solid(rect: Rect2) -> void:
 func start_phase(index: int) -> void:
 	if index not in store.unlocked(mode):
 		return
+	if not _apply_bindings():
+		var error_page := _page("Revise os controles",input_error)
+		error_page.add_child(_button("Ajustar teclas",func():_open_screen("options")))
+		error_page.add_child(_button("Voltar à seleção",show_setup))
+		_focus_first(error_page)
+		return
 	selected_phase = index
 	get_tree().paused = false
 	_clear_world()
@@ -352,6 +364,8 @@ func start_phase(index: int) -> void:
 	_focus_first(column)
 
 func begin_round() -> void:
+	if not _apply_bindings():
+		return
 	sound.stop_speech()
 	_clear_menu()
 	screen = "playing"
@@ -612,15 +626,13 @@ func _input(event: InputEvent) -> void:
 		var parts := capture_binding.split(":")
 		var id := int(parts[0])
 		var verb: String = parts[1]
-		for p in [1,2]:
-			for other_verb in Controls.ACTIONS:
-				if p==id and other_verb==verb:
-					continue
-				for assigned in InputMap.action_get_events(Controls.action(p,other_verb)):
-					if assigned is InputEventKey and assigned.physical_keycode==event.physical_keycode and assigned.location==event.location:
-						binding_notice.text = "Conflito: tecla já usada por P%d / %s. Escolha outra ou Esc." % [p,other_verb]
-						return
-		store.options.bindings[capture_binding] = {"key":int(event.physical_keycode),"location":int(event.location)}
+		var candidate: Dictionary = store.options.bindings.duplicate(true)
+		candidate[capture_binding] = {"key":int(event.physical_keycode),"location":int(event.location)}
+		var conflicts := Controls.conflicts(candidate,SessaoJogador.devices,SessaoJogador.cooperative)
+		if not conflicts.is_empty():
+			binding_notice.text = "\n".join(conflicts)+" Escolha outra tecla ou Esc."
+			return
+		store.options.bindings = candidate
 		capture_binding = ""
 		_apply_bindings()
 		_save_options()
@@ -844,20 +856,23 @@ func show_options() -> void:
 	column.add_child(_button("Voltar",_back))
 	_focus_first(column)
 
-func _apply_bindings() -> void:
-	for key in store.options.bindings:
-		var parts: PackedStringArray = str(key).split(":")
-		if parts.size()!=2 or int(parts[0]) not in [1,2] or parts[1] not in Controls.ACTIONS:
-			continue
-		var player := int(parts[0])
+func _apply_bindings() -> bool:
+	var conflicts := Controls.conflicts(store.options.bindings,SessaoJogador.devices,SessaoJogador.cooperative)
+	input_error = "\n".join(conflicts)
+	if not conflicts.is_empty():
+		store.notice = input_error + " Ajuste as teclas nas opções."
+		return false
+	var keys := Controls.keyboard_map(store.options.bindings)
+	for player in [1,2]:
+		Controls.configure(player,SessaoJogador.devices[player-1])
 		if SessaoJogador.devices[player-1] >= 0:
 			continue
-		var data = store.options.bindings[key]
-		if not data is Dictionary or not data.has("key"):
-			continue
-		var action: String = Controls.action(player,parts[1])
-		InputMap.action_erase_events(action)
-		var event := InputEventKey.new()
-		event.physical_keycode = int(data.key)
-		event.location = int(data.get("location",0))
-		InputMap.action_add_event(action,event)
+		for verb in Controls.ACTIONS:
+			var data: Dictionary = keys["%d:%s" % [player,verb]]
+			var action: String = Controls.action(player,verb)
+			InputMap.action_erase_events(action)
+			var event := InputEventKey.new()
+			event.physical_keycode = data.key
+			event.location = data.location
+			InputMap.action_add_event(action,event)
+	return true
