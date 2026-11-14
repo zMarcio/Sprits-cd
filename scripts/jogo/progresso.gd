@@ -18,7 +18,7 @@ func valid(config: ConfigFile) -> bool:
 		if not result is Dictionary:
 			return false
 		for key in result:
-			if str(key) not in ["0","1","2","3"] or not result[key] is Dictionary:
+			if not key is String or key not in ["0","1","2","3"] or not result[key] is Dictionary:
 				return false
 			if not valid_record(result[key]):
 				return false
