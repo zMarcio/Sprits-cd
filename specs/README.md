@@ -77,3 +77,7 @@ Spec 1: implementada para validação humana, com 21 verificações automatizada
 ## Estado vigente — DEC-65
 
 Campanha integrada implementada para testes, com 102 verificações automatizadas aprovadas. O usuário avaliará o conjunto. Windows, gamepads físicos, revisão editorial e aceite acadêmico de pilha/DAG continuam pendentes, conforme `IMPLEMENTACAO_INTEGRADA.md`.
+
+## Features posteriores
+
+- [F01 — Visão top-down, atendimento e mapas temáticos](features/F01-topdown-atendimento-mapas.md): issue #10; layout aprovado, sprites originais mantidos conforme DEC-68. [Validação e capturas](../docs/features/F01/README.md).

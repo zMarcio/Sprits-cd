@@ -11,6 +11,10 @@ Protótipo integrado com campanha de quatro fases e pacote de 16 personagens, ca
 
 Bugs usam o título **`[BUG][SPEC-XX] descrição`**, por exemplo `[BUG][SPEC-02] Kit duplica ao retirar da mesa`. O formulário pede spec, versão, reprodução, esperado/observado e evidências; ao enviá-lo no GitHub, a issue é criada. Se não souber a spec, use TRIAGEM conforme o guia. Cada correção deve vincular a issue, o requisito e sua validação.
 
+## Novo layout de atendimento (F01)
+
+A campanha tem câmera fixa sobre a planta, três filas com pedidos individuais e decoração temática na área de trabalho. Os sprites originais dos personagens foram mantidos por decisão do usuário. Veja a [spec da feature #10](specs/features/F01-topdown-atendimento-mapas.md) e as [capturas e validação](docs/features/F01/README.md).
+
 ## Jogar a campanha integrada
 
 Requer **Godot 4.6.3**. Importe `project.godot`, aguarde as imagens e pressione **F5**.

@@ -298,3 +298,9 @@ Após revisar a auditoria, o usuário autorizou criar as specs de correção e i
 ## DEC-67 — Implementar A01–A08 e criar issues
 
 O usuário autorizou “coloque as issues no github e comece a fazer”. Issues #1 a #8 criadas e implementação realizada em branch de correção, com verificação técnica e revisão humana pendente. Substitui a pendência de autorização de implementação de DEC-66. A09 continua excluído. Ver `correcoes/README.md`.
+
+## DEC-68 — F01: planta superior, atendimento visível e mapas temáticos
+
+O usuário autorizou criar a spec e issue de feature e implementar os três pontos: enquadramento top-down, presença/legibilidade dos alunos nas filas e elementos próprios de cada mapa dentro da área do jogador. Rastreabilidade: [F01](features/F01-topdown-atendimento-mapas.md), [issue #10](https://github.com/zMarcio/Sprits-cd/issues/10), SPEC-01/05/08/09. Base: PR #9 integrado ao main. Preservar regras e balanceamento. A09 permanece fora deste trabalho.
+
+Durante a implementação o usuário disse “gostei desse novo layout, mas gostaria que usássemos os sprites antigos que já criamos”. Manter a planta aprovada e os sprites originais de frente/costas na campanha, com tamanho, animações e balões ajustados ao enquadramento. Essa decisão substitui a proposta inicial de novos avatares em planta. Não altera os PNGs originais nem introduz poses inexistentes. A composição final segue para teste humano no PR; não publicar automaticamente no main.
