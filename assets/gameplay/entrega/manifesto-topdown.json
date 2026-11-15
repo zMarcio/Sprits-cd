@@ -1,0 +1,27 @@
+{
+  "feature": "F05",
+  "decision": "DEC-73",
+  "source": "/workspace/generated_images/exec-ba0eced0-5c4e-422a-bf84-482ea03f1cbe.png",
+  "file": "assets/gameplay/entrega/passa_pratos_topdown.png",
+  "generator": "imagegen",
+  "original_dimensions": [
+    1683,
+    935
+  ],
+  "alpha_threshold": 64,
+  "visible_bbox": [
+    47,
+    228,
+    1636,
+    754
+  ],
+  "atlas_region": [
+    47,
+    228,
+    1589,
+    526
+  ],
+  "sha256": "b1a6232fc095abab38394b72467d945e098cd117393b69cabcd1590e3ad3fd28",
+  "method": "PNG original copiado sem edicao de pixels; recorte virtual AtlasTexture.",
+  "view": "planta superior ortogonal; tampo horizontal com abertura entre segmentos curtos de parede"
+}

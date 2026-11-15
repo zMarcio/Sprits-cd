@@ -1,8 +1,14 @@
-# Entrega por janela de cozinha — F05 / DEC-72
+# Passa-pratos visto de cima — F05 / DEC-73
 
-`janela_base.png` é o asset atual: janela passa-pratos com moldura clara, portinhola azul levantada e peitoril de madeira. PNG RGBA gerado com imagegen, copiado sem edição de pixels. `janela_base.tres` usa região virtual AtlasTexture definida pelo alfa ≥64. [Origem e hash](manifesto-janela.json).
+`passa_pratos_topdown.png` é o asset atual: tampo horizontal de madeira e abertura entre segmentos de parede, vistos em planta superior. PNG RGBA gerado com imagegen e copiado sem edição de pixels. `passa_pratos_topdown.tres` delimita a região visível por AtlasTexture, usando alfa ≥64. [Origem e hash](manifesto-topdown.json).
 
-Render em 112×64. A abertura tem fundo escuro em camada separada. O kit aparece fixo no peitoril por 0,4 s após `delivery_accepted`, sem transporte. Recibos ficam ao lado, sem sobrepor a janela; regras da rodada e estados de confirmação permanecem.
+Render em 112×64. Não há moldura frontal, portinhola elevada nem camada de fundo escuro. O kit aparece fixo sobre o tampo por 0,4 s após `delivery_accepted`; recibos ficam ao lado. Confirmação, interação e regras da rodada permanecem. [Capturas no jogo](../../../docs/features/F05-topdown/README.md).
+
+## Asset anterior preservado — janela frontal
+
+`janela_base.png` foi o asset de DEC-72: janela passa-pratos com moldura clara, portinhola azul levantada e peitoril de madeira. PNG RGBA gerado com imagegen, copiado sem edição de pixels. `janela_base.tres` usa região virtual AtlasTexture definida pelo alfa ≥64. [Origem e hash](manifesto-janela.json).
+
+Na revisão frontal, o render usava 112×64 com fundo escuro em camada separada. O kit aparecia fixo no peitoril por 0,4 s. Essa composição está preservada no backup anterior a DEC-73.
 
 ## Asset anterior preservado — esteira
 

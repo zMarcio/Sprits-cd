@@ -88,7 +88,7 @@ Campanha integrada implementada para testes, com 102 verificações automatizada
 
 ## Entrega e coleta — F05/F06 implementadas para teste
 
-- [F05 — Janela de entrega](features/F05-esteira-de-entrega.md): issue #15; passa-pratos com moldura, abertura, peitoril e confirmação do kit; DEC-72 substitui a esteira.
+- [F05 — Passa-pratos visto de cima](features/F05-esteira-de-entrega.md): issue #15; tampo superior, abertura e confirmação do kit; DEC-73 substitui a apresentação frontal.
 - [F06 — Bancadas de coleta vistas de cima](features/F06-bancadas-de-coleta-topdown.md): issue #16; tampo amplo, lugares separados e foco fiel ao material coletado.
 
-As duas features foram implementadas após a autorização “faça”. [Capturas e verificação atuais](../docs/features/F05-janela/README.md); avaliação visual humana pendente.
+As duas features foram implementadas após a autorização “faça”. [Capturas e verificação atuais](../docs/features/F05-topdown/README.md); avaliação visual humana pendente.

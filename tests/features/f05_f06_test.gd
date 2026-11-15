@@ -29,7 +29,7 @@ func run():
 	await setup()
 	check(game.delivery_visuals.size()==3,"três janelas de entrega")
 	for q in 3:check(not game.Layout.delivery_rect(q).intersects(game.board.order_rect(q)),"recibo não cobre a abertura da janela "+str(q))
-	check(game.icon("res://assets/gameplay/entrega/janela_base.tres")!=null,"asset de janela importável")
+	check(game.icon("res://assets/gameplay/entrega/passa_pratos_topdown.tres")!=null,"asset do passa-pratos superior importável")
 	check(game.icon("res://assets/gameplay/mobiliario/topdown/bancada_base.tres")!=null,"asset de bancada top-down importável")
 	var state=game.round_state
 	var first:int=student(0);var second:int=student(0)
@@ -127,5 +127,5 @@ func run():
 	game._action_pressed(game.players[0],"interagir",30);game._flush_requests()
 	check(state.hands[0]==state.sources[0],"coleta real funciona na bancada de um lugar")
 	var report={"checks":checks.size(),"failures":failures,"status":"passed" if failures.is_empty() else "failed","engine":Engine.get_version_info().string,"human_approval":"pending"}
-	FileAccess.open("res://tests/features/f05_janela_resultado.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open("res://tests/features/f05_topdown_resultado.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

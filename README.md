@@ -30,7 +30,7 @@ Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Sp
 
 ## Janelas de entrega e bancadas vistas de cima (F05–F06)
 
-Três janelas de cozinha mostram os kits apoiados no passa-pratos após a entrega aceita. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-janela/README.md). Implementadas para avaliação humana.
+Três passa-pratos de cozinha vistos de cima mostram os kits apoiados no tampo após a entrega aceita. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-topdown/README.md). Implementadas para avaliação humana.
 
 ## Jogar a campanha integrada
 

@@ -59,7 +59,7 @@ Materiais aparecem sobre bancadas usando o PNG original de fornecimento; as mesa
 
 ## Incremento F05/F06
 
-Janelas de cozinha mostram o kit no peitoril após o sinal de entrega aceita. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-janela/README.md), DEC-72. Implementação para avaliação humana.
+Passa-pratos de cozinha vistos de cima mostram o kit no tampo após o sinal de entrega aceita. DEC-73 substitui a janela frontal por uma abertura em planta superior. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-topdown/README.md). Implementação para avaliação humana.
 
 ## Algoritmos e pendências acadêmicas
 

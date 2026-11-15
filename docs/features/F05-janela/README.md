@@ -1,5 +1,7 @@
 # Entrega por janela de cozinha — F05 / DEC-72
 
+**Histórico da apresentação frontal.** O usuário solicitou a visão de cima em DEC-73; veja a [versão atual do passa-pratos](../F05-topdown/README.md). Capturas e relatórios abaixo permanecem como registro desta etapa.
+
 O usuário pediu “Para a entrega faça como uma janela de cozinha”. A janela substitui a esteira da versão `2e4dd2a`; as bancadas de coleta e os sprites antigos permanecem.
 
 Cada ponto tem uma moldura com abertura e peitoril de madeira. O recibo foi reposicionado ao lado. Após a entrega válida, o kit aparece parado no peitoril por 0,4 s, com confirmação; não há transporte mecânico ou espera de processamento. Pontos, consumo, FIFO, alcance, pausa, perfis e receitas continuam com as regras anteriores.

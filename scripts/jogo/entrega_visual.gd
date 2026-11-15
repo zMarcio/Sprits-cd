@@ -1,6 +1,5 @@
 extends Node2D
-## Janela passa-pratos. Efeitos são cosméticos; pontuação/consumo pertencem à rodada.
-const Decor=preload("res://scripts/jogo/campus_decor.gd")
+## Passa-pratos visto de cima. Efeitos são cosméticos; pontuação/consumo pertencem à rodada.
 const Layout=preload("res://scripts/jogo/campus_layout.gd")
 const KIT_SECONDS:=0.4
 var game
@@ -34,8 +33,7 @@ func display_state() -> String:
 func _draw() -> void:
 	if game==null or game.round_state==null:return
 	var r:Rect2=Layout.delivery_rect(queue_index)
-	Decor.box(self,Rect2(-48,-28,96,48),Color("16363c"),3)
-	game.board.image(self,"res://assets/gameplay/entrega/janela_base.tres",Rect2(r.position-position,r.size))
+	game.board.image(self,"res://assets/gameplay/entrega/passa_pratos_topdown.tres",Rect2(r.position-position,r.size))
 	var tint:=Color("7ebaaa")
 	if accepted_flash>0:tint=Color("83cbb8")
 	if rejected_flash>0 and accepted_flash<=0:tint=Color("e797d9") if game.store.options.colorblind else Color("e99b7e")
@@ -54,4 +52,4 @@ func _draw() -> void:
 		game.board.image(self,effect.kit,Rect2(at-Vector2(13,13),Vector2(26,26)))
 
 func kit_position() -> Vector2:
-	return Vector2(0,15) # O kit aparece no peitoril, sem transporte mecânico.
+	return Vector2(0,9) # O kit aparece no peitoril, sem transporte mecânico.

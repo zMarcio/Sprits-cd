@@ -330,3 +330,9 @@ O tampo de coleta usa base em 128×64, área útil 112×48 e corpo 120×56, com 
 O usuário pediu “Para a entrega faça como uma janela de cozinha”. A F05 passa a usar três passa-pratos com moldura, abertura e peitoril, substituindo a esteira aprovada na etapa anterior. Removidos roletes, setas e movimento mecânico da apresentação. O kit aparece fixo no peitoril após a entrega aceita; confirmação e consumo/pontuação únicos permanecem. Bancadas de coleta, sprites antigos, escopos, alcance, colisão e regras da rodada preservados.
 
 Novo PNG e capturas em [F05 — janela](../docs/features/F05-janela/README.md). A versão com esteira é histórica, preservada na branch de backup anterior à janela. Implementação para avaliação visual humana, sem merge automático no main.
+
+## DEC-73 — Passa-pratos visto de cima
+
+Em 14/11/2026 o usuário pediu “Não gostei, pode ser a visão de cima dela”. A F05 mantém a entrega por passa-pratos, agora em planta superior: tampo horizontal de madeira e abertura entre segmentos curtos de parede. A arte frontal, portinhola elevada e camada escura deixam de compor o cenário atual. O kit continua parado sobre o tampo por 0,4 s após a entrega aceita.
+
+Esta revisão altera apresentação e posição cosmética do marcador do kit. Geometria, colisão, três pontos, recibos, modelo de entrega, receitas, NPCs, bancadas de coleta e sprites originais permanecem. Novo PNG preserva o arquivo gerado integralmente; AtlasTexture faz o recorte virtual. [Capturas atuais e verificação](../docs/features/F05-topdown/README.md). A janela frontal permanece em `backup/pre-entrega-topdown-2026-11-14`, commit `9f8d82d6bd2c0b4684e6d64e4c5246594b9ad405`. A revisão segue para avaliação humana no PR #11, sem merge automático.
