@@ -22,6 +22,8 @@ Nenhum erro de script, parse, compilação ou assertion foi encontrado nessas ex
 
 DEC-75 autoriza publicar as specs e a implementação correspondente no GitHub e encerrar features já implementadas. A01–A08 estão integradas no main pelo PR #9 e suas issues #1–#8 já estavam concluídas. As features F01–F06 correspondem às issues #10 e #12–#16; a conclusão é de implementação na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11), que permanece aberto para teste/revisão humana. Fechar essas issues não integra o PR ao main.
 
+Confirmado por nova leitura da API após a atualização: **#10, #12, #13, #14, #15 e #16 estão `closed/completed`**; #1–#8 continuam concluídas. O PR #11 está aberto e não integrado. [Registro estruturado das features](../../../specs/features/issues.json); [registro das correções](../../../specs/correcoes/issues.json). Specs, parede e evidências publicadas no commit `6b6841f` da branch do PR.
+
 Não foram criadas specs ou issues de bugs novos, pois não houve defeito novo confirmado. A09 continua fora do lote autorizado.
 
 ## Limites práticos
