@@ -1,6 +1,8 @@
 # F03 — Fundo do lugar e elementos correspondentes
 
-Status: solicitada e implementação autorizada em 14/11/2026. Base: F01/PR #11.
+**Status atual — Done (implementação), DEC-75.** Código, assets e verificações disponíveis na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11). [Auditoria final de 15/11/2026](../../docs/auditorias/2026-11-15/README.md). PR aberto para revisão; fechamento da issue não significa merge ou aceite humano completo.
+
+Autorização/implementação inicial: solicitada e implementação autorizada em 14/11/2026. Base: F01/PR #11.
 
 Implementada para teste humano. [Validação e fotos](../../docs/features/F02-F04/README.md).
 

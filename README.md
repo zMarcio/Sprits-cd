@@ -30,7 +30,7 @@ Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Sp
 
 ## Janelas de entrega e bancadas vistas de cima (F05–F06)
 
-Três passa-pratos de cozinha vistos de cima mostram os kits apoiados no tampo após a entrega aceita. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-topdown/README.md). Implementadas para avaliação humana.
+Três passa-pratos de cozinha vistos de cima mostram os kits apoiados no tampo após a entrega aceita. Parede e balcão acompanham o asset com azulejos claros, acabamento azul e madeira. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-paredes/README.md). Implementação disponível na branch do PR #11, para avaliação humana. [Verificação final das quatro fases](docs/auditorias/2026-11-15/README.md).
 
 ## Jogar a campanha integrada
 

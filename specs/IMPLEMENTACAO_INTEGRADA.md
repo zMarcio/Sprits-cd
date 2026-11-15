@@ -1,6 +1,6 @@
 # Implementação integrada para validação
 
-A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. Nenhum commit/push foi autorizado nesta etapa.
+A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. A ausência de autorização de publicação pertencia àquela etapa histórica. DEC-75 autoriza atualizar o GitHub e concluir as issues implementadas, mantendo o PR #11 aberto e sem publicar o ambiente.
 
 ## Abrir e jogar
 
@@ -59,7 +59,11 @@ Materiais aparecem sobre bancadas usando o PNG original de fornecimento; as mesa
 
 ## Incremento F05/F06
 
-Passa-pratos de cozinha vistos de cima mostram o kit no tampo após o sinal de entrega aceita. DEC-73 substitui a janela frontal por uma abertura em planta superior. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-topdown/README.md). Implementação para avaliação humana.
+Passa-pratos de cozinha vistos de cima mostram o kit no tampo após o sinal de entrega aceita. DEC-73 substitui a janela frontal por uma abertura em planta superior. DEC-74 integra o revestimento do balcão e do perímetro com azulejos claros, borda azul e madeira da mesma textura, preservando as colisões. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-paredes/README.md). DEC-75 autoriza publicar essa implementação na branch do PR #11; aceite humano e integração ao main continuam pendentes.
+
+## Verificação final — 15/11/2026
+
+[Relatório consolidado](../docs/auditorias/2026-11-15/README.md): 3.484 verificações automatizadas contadas, mais duas suítes aprovadas sem contagem estruturada, e 26 capturas renderizadas/inspecionadas. Quatro fases, movimento real individual/coop, escopos, entrega/coleta, eventos, campanha/save, opções e regressões passaram. Nenhum bug novo foi confirmado nos cenários executados. Fixtures controladas não certificam balanceamento sob todos os eventos; Windows, gamepads físicos e aceite humano completo permanecem pendentes.
 
 ## Algoritmos e pendências acadêmicas
 

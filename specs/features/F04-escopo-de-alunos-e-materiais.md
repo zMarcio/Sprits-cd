@@ -1,6 +1,8 @@
 # F04 — Escopo de alunos, receitas e materiais por mapa
 
-Status: restrição solicitada e implementação autorizada em 14/11/2026. Distribuição temática abaixo aprovada pelo usuário em resposta à pergunta: “Divisão temática, com todos no Festival”.
+**Status atual — Done (implementação), DEC-75.** Código, assets e verificações disponíveis na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11). [Auditoria final de 15/11/2026](../../docs/auditorias/2026-11-15/README.md). PR aberto para revisão; fechamento da issue não significa merge ou aceite humano completo.
+
+Autorização/implementação inicial: restrição solicitada e implementação autorizada em 14/11/2026. Distribuição temática abaixo aprovada pelo usuário em resposta à pergunta: “Divisão temática, com todos no Festival”.
 
 Implementada para teste humano. [Validação e fotos](../../docs/features/F02-F04/README.md).
 

@@ -1,5 +1,7 @@
 # Bancadas, fundos e escopos temáticos — F02/F03/F04
 
+**Evidência histórica de F02–F04.** A variante frontal das bancadas descrita abaixo foi substituída pela [visão superior de F06](../../../specs/features/F06-bancadas-de-coleta-topdown.md). A [auditoria final](../../auditorias/2026-11-15/README.md) registra o estado atual.
+
 Incremento sobre [F01/PR #11](https://github.com/zMarcio/Sprits-cd/pull/11), com os sprites originais. As três features foram solicitadas pelo usuário, e a distribuição foi confirmada com “Divisão temática, com todos no Festival”. DEC-69 prevalece sobre a antiga ampliação cumulativa de DEC-50.
 
 | Feature | Spec | Issue |

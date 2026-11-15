@@ -2,6 +2,7 @@ extends Node2D
 var game
 const Layout=preload("res://scripts/jogo/campus_layout.gd")
 const Decor=preload("res://scripts/jogo/campus_decor.gd")
+const Wall=preload("res://scripts/jogo/campus_parede.gd")
 const CREAM:=Color("f0edd6")
 const INK:=Color("153540")
 var font:Font
@@ -38,14 +39,8 @@ func _draw() -> void:
 	Decor.box(self,Layout.WORK,Color(theme.floor),8)
 	Decor.floor_pattern(self,Rect2(60,332,1032,276),theme,game.selected_phase)
 	for prop in Layout.props(game.selected_phase):Decor.draw_prop(self,prop,theme)
-	for wall_index in Layout.walls().size():
-		if wall_index==0:continue
-		var wall:Rect2=Layout.walls()[wall_index]
-		draw_rect(wall,Color(theme.wall))
-		draw_line(wall.position,Vector2(wall.end.x,wall.position.y),accent,2)
-	# Balcão de despacho tem corpo visível; substitui a linha da parede anterior.
-	Decor.box(self,Layout.dispatch_counter(),Color(theme.wall),7,Color("233e4b"))
-	Decor.box(self,Rect2(52,300,1048,42),Color("e2dfc6"),5)
+	# Parede revestida e balcão compartilham a arte do passa-pratos visto de cima.
+	Wall.draw(self,game.icon(Wall.TEXTURE))
 	for q in 3:_draw_receipt(self,q)
 	Decor.box(self,Rect2(408,626,336,25),Color("173c47"),8)
 	text(self,"MATERIAIS · UM ITEM POR VIAGEM",Vector2(422,644),10)

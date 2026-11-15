@@ -1,0 +1,52 @@
+{
+  "base_commit": "b5f2c4d5748fc4b3d911951f47aafdff054cb343",
+  "working_tree_increment": "DEC-74: parede integrada ao passa-pratos",
+  "engine": "4.6.3-stable official",
+  "renderer": "Compatibility/OpenGL Mesa llvmpipe",
+  "platform": "Linux",
+  "resolution": [
+    1152,
+    720
+  ],
+  "rendered_captures": 26,
+  "inspected_captures": 26,
+  "phases": [
+    "Biblioteca Central",
+    "Parque Esportivo / Praça",
+    "Espaço Cultural",
+    "Festival"
+  ],
+  "hud_scales": [
+    1,
+    1.25,
+    1.5
+  ],
+  "extra_scenes": [
+    "kit entregue",
+    "fila de cinco",
+    "pausa",
+    "receitas festival",
+    "opcoes",
+    "selecao",
+    "mapa",
+    "album",
+    "menu"
+  ],
+  "scroll_end_verified": [
+    "receitas",
+    "opcoes",
+    "selecao",
+    "mapa",
+    "album"
+  ],
+  "confirmed_bugs": [],
+  "script_errors": [],
+  "status": "passed_for_rendered_scenarios",
+  "human_approval": "pending",
+  "limitations": [
+    "Fixtures controladas; nao comprovam campanha vencida ou balanceamento sob todos os eventos.",
+    "Verificacao visual nao substitui testes de movimento/colisao.",
+    "Windows e gamepads fisicos nao testados.",
+    "Navegacao por hardware nao validada nesta auditoria; telas e conteudo rolavel inspecionados."
+  ]
+}

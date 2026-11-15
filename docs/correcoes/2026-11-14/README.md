@@ -1,5 +1,7 @@
 # Correções A01–A08 — 14/11/2026
 
+**Registro histórico da implementação antes do merge.** O [PR #9](https://github.com/zMarcio/Sprits-cd/pull/9) já foi integrado ao main e as issues #1–#8 estão concluídas. Estado confirmado em 15/11/2026; [revalidação final](../../auditorias/2026-11-15/README.md). Os resultados e instruções abaixo retratam aquela etapa.
+
 Issues reais: [#1](https://github.com/zMarcio/Sprits-cd/issues/1) a [#8](https://github.com/zMarcio/Sprits-cd/issues/8). Implementação autorizada pelo usuário nesta etapa. Branch: `fix/1-spec-07-lote-a01-a08`.
 
 **Código corrigido na branch; revisão/aceite humano pendentes. Sem merge automático ou encerramento antecipado das issues. A09 não foi incluído.**

@@ -1,8 +1,8 @@
 # A07 — Dicas contextuais da mesa de montagem
 
-Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
+Status: **concluída e integrada ao main pelo PR #9** (`06f2105`). Issue encerrada como `completed`, confirmado em 15/11/2026. Verificação técnica registrada; isso não certifica Windows, gamepads físicos ou aceite humano completo.
 
-Issue GitHub: [#7](https://github.com/zMarcio/Sprits-cd/issues/7) — aberta, aguardando revisão/merge da correção.
+Issue GitHub: [#7](https://github.com/zMarcio/Sprits-cd/issues/7) — encerrada como concluída pelo PR #9.
 
 ## Rastreabilidade
 
@@ -49,7 +49,7 @@ O painel da mesa sempre mostra “Toque: próximo / Segure: retirar”. Quando o
 
 ## Escopo e validação
 
-A redação final pode ser ajustada durante implementação, respeitando ações existentes e controle associado. Não criar tecla, espera de fabricação ou nova etapa de receita. Validar texto em render real e conferir sua correspondência com a ação executada nos estados acima. Correção não implementada; todos os aceites pós-correção estão pendentes.
+A redação final pode ser ajustada durante implementação, respeitando ações existentes e controle associado. Não criar tecla, espera de fabricação ou nova etapa de receita. Validar texto em render real e conferir sua correspondência com a ação executada nos estados acima. Correção implementada e integrada no PR #9; resultados técnicos no relatório de execução. Aceite humano completo permanece separado da verificação automatizada.
 
 ## Evidências da auditoria
 

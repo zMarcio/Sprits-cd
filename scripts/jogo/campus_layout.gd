@@ -72,7 +72,17 @@ static func stock_top(index:int,count:int) -> Rect2:
 static func source_slot_rect(index:int,groups:Array) -> Rect2:
 	return Rect2(source_position(index,groups)-Vector2(17,20),Vector2(34,40))
 static func dispatch_counter() -> Rect2:
-	return Rect2(48,296,1056,58)
+	return Rect2(48,294,1056,64)
+static func dispatch_wall_segments() -> Array[Rect2]:
+	var counter:Rect2=dispatch_counter()
+	var segments:Array[Rect2]=[]
+	var start:float=counter.position.x
+	for q in SPOTS.size():
+		var opening:Rect2=delivery_rect(q)
+		segments.append(Rect2(start,counter.position.y,opening.position.x-start,counter.size.y))
+		start=opening.end.x
+	segments.append(Rect2(start,counter.position.y,counter.end.x-start,counter.size.y))
+	return segments
 static func delivery_position(queue:int) -> Vector2:
 	return Vector2(SPOTS[queue].x,330)
 static func delivery_rect(queue:int) -> Rect2:

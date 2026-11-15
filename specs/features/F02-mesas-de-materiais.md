@@ -1,6 +1,8 @@
 # F02 — Mesas de materiais
 
-Status: solicitada e implementação autorizada em 14/11/2026. Base: F01/PR #11; sprites originais preservados.
+**Status atual — Done (implementação), DEC-75.** Código, assets e verificações disponíveis na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11). [Auditoria final de 15/11/2026](../../docs/auditorias/2026-11-15/README.md). PR aberto para revisão; fechamento da issue não significa merge ou aceite humano completo.
+
+Autorização/implementação inicial: solicitada e implementação autorizada em 14/11/2026. Base: F01/PR #11; sprites originais preservados.
 
 Implementada para teste humano. [Validação e fotos](../../docs/features/F02-F04/README.md).
 
@@ -12,7 +14,7 @@ Domínios: SPEC-02/05/08/09. [Issue de feature #12](https://github.com/zMarcio/S
 
 ## Requisitos
 
-- F02-REQ-01: usar a bancada original `assets/gameplay/mobiliario/fonte_materiais.png` como móvel independente, com os componentes desenhados separadamente sobre o tampo. Uma bancada comporta até três componentes; criar mais bancadas conforme as receitas da fase. A bancada com três componentes fica no centro para reduzir travessias.
+- F02-REQ-01: usar a variante vista de cima de F06 (`assets/gameplay/mobiliario/topdown/bancada_base.tres`) como móvel independente, com os componentes desenhados separadamente sobre o tampo. Preservar `assets/gameplay/mobiliario/fonte_materiais.png` como asset histórico. Uma bancada comporta até três componentes; criar mais bancadas conforme as receitas da fase. A bancada com três componentes fica no centro para reduzir travessias.
 - F02-REQ-02: cada lugar oferece um componente por interação, exige mãos livres e respeita alcance e ordem dos inputs. Estoque se repõe automaticamente como as fontes anteriores. O limite de F04 é de tipos permitidos, não de unidades de consumo.
 - F02-REQ-03: distinguir as bancadas de estoque das mesas de montagem/retirada e dos pontos de entrega. Aproximação informa o nome do material e a tecla real do jogador.
 - F02-REQ-04: retângulos dos móveis, posições dos componentes e pontos de interação vêm da mesma planta. Nenhum componente ou balcão fica inacessível; manter duas mesas de montagem no coop.

@@ -1,6 +1,8 @@
 # F01 — Visão top-down, atendimento legível e cenários temáticos
 
-Status: implementação autorizada em 14/11/2026. [Feature #10](https://github.com/zMarcio/Sprits-cd/issues/10). O usuário aprovou o novo layout durante a implementação e pediu manter os sprites originais. A composição final com esses sprites ainda aguarda teste humano.
+**Status atual — Done (implementação), DEC-75.** Código, assets e verificações disponíveis na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11). [Auditoria final de 15/11/2026](../../docs/auditorias/2026-11-15/README.md). PR aberto para revisão; fechamento da issue não significa merge ou aceite humano completo.
+
+Autorização/implementação inicial: implementação autorizada em 14/11/2026. [Feature #10](https://github.com/zMarcio/Sprits-cd/issues/10). O usuário aprovou o novo layout durante a implementação e pediu manter os sprites originais. A composição final com esses sprites ainda aguarda teste humano.
 
 ## Referências e intenção
 
@@ -28,6 +30,7 @@ Domínios: SPEC-05 (geometria/rotas), SPEC-08 (HUD/legibilidade), SPEC-09 (dire�
 | F01-REQ-08 | HUD e informação de atendimento permanecem legíveis em 100/125/150%, sem ocultar alunos ou áreas de interação. |
 | F01-REQ-09 | Layout e geometria são dados reutilizados pelo desenho, colisão e navegação. Validar alcance das fontes/mesas/balcões e rotas de entrada/saída. |
 | F01-REQ-10 | Preservar sete receitas, um item por jogador, duas mesas compartilhadas no coop, três pontos, limites globais, prazos, metas, save e modos aprovados. Mudança é apresentação/layout, sem balanceamento novo. |
+| F01-REQ-11 | Conforme F05/DEC-74, o perímetro e o balcão compartilham azulejos claros, acabamento azul e madeira do passa-pratos visto de cima. O revestimento acompanha a geometria existente e preserva os pisos e objetos que identificam cada mapa. |
 
 ## Aceites
 
@@ -38,6 +41,7 @@ Domínios: SPEC-05 (geometria/rotas), SPEC-08 (HUD/legibilidade), SPEC-09 (dire�
 - F01-AC-05: dois jogadores simultâneos visíveis, bloqueando um ao outro e os móveis, sem interação fora do alcance.
 - F01-AC-06: mais de um perfil/pedido presente; cada balão acompanha seu aluno e a cabeça mantém ordem/prontidão correta ao avançar.
 - F01-AC-07: regressões de receitas, pontuação, ansiedade, save e controles continuam passando; testes históricos de coordenadas fixas devem refletir o novo layout sem eliminar sua verificação de comportamento.
+- F01-AC-08: nos quatro mapas, verificar continuidade do revestimento nos cantos e junto aos três passa-pratos, preservação da circulação e leitura dos pedidos. [Evidências locais de DEC-74](../../docs/features/F05-paredes/README.md).
 
 ## Entrega
 

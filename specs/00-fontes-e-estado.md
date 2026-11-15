@@ -2,6 +2,8 @@
 
 Status: inventário documental e de código. Esta página não atesta que requisitos planejados estão funcionando.
 
+**Registro histórico da investigação inicial.** O checkout descrito abaixo antecede DEC-65 e a campanha integrada. Consulte [a cobertura vigente](IMPLEMENTACAO_INTEGRADA.md) e [a auditoria de 15/11/2026](../docs/auditorias/2026-11-15/README.md) para o estado implementado; o inventário original foi preservado.
+
 ## Documentos recebidos
 
 | Fonte | Identificação | Uso nesta organização |

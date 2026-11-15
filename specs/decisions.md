@@ -336,3 +336,19 @@ Novo PNG e capturas em [F05 — janela](../docs/features/F05-janela/README.md). 
 Em 14/11/2026 o usuário pediu “Não gostei, pode ser a visão de cima dela”. A F05 mantém a entrega por passa-pratos, agora em planta superior: tampo horizontal de madeira e abertura entre segmentos curtos de parede. A arte frontal, portinhola elevada e camada escura deixam de compor o cenário atual. O kit continua parado sobre o tampo por 0,4 s após a entrega aceita.
 
 Esta revisão altera apresentação e posição cosmética do marcador do kit. Geometria, colisão, três pontos, recibos, modelo de entrega, receitas, NPCs, bancadas de coleta e sprites originais permanecem. Novo PNG preserva o arquivo gerado integralmente; AtlasTexture faz o recorte virtual. [Capturas atuais e verificação](../docs/features/F05-topdown/README.md). A janela frontal permanece em `backup/pre-entrega-topdown-2026-11-14`, commit `9f8d82d6bd2c0b4684e6d64e4c5246594b9ad405`. A revisão segue para avaliação humana no PR #11, sem merge automático.
+
+## DEC-74 — Parede integrada ao passa-pratos
+
+Em 15/11/2026 o usuário pediu “Faça o layout da parede combinar com esse asset” e, após reconectar o ambiente, “continue o que estávamos fazendo e atualize as specs”. Implementar o revestimento em planta superior com azulejos claros, acabamento azul, tampo de madeira contínuo e arremates nos cantos. Regiões do PNG existente são reutilizadas no desenho, sem alterar os pixels originais.
+
+O balcão visual passa a 1056×64 em (48,294), alinhado aos três módulos. Os trechos de parede param nas aberturas; colisões, alcance, NPCs, filas, receitas, regras e sprites permanecem. As laterais e a base recebem o mesmo acabamento, mantendo pisos e decoração de cada local. Rastreabilidade: F05-REQ-13/14, F05-AC-10, F01-REQ-11 e F01-AC-08.
+
+[Capturas e verificação locais](../docs/features/F05-paredes/README.md): 173 verificações passaram e quatro mapas foram renderizados nas três escalas. A instrução vigente é manter este trabalho no rascunho: sem push, alteração de issue/PR, merge ou publicação do ambiente. Base anterior `b5f2c4d`; arquivos envolvidos copiados para backup local e capturas anteriores preservadas. Aceite visual humano pendente.
+
+## DEC-75 — Sincronizar GitHub, concluir issues implementadas e verificar quatro fases
+
+Em 15/11/2026 o usuário autorizou “atualize as specs do github, o que tiver em done, mas com status open, coloque para done, faça uma última verificação de todas as fases e me reporte em caso de bug”. A autorização supera a restrição de envio ao GitHub de DEC-74: publicar código/documentação e evidências que tornam as specs revisáveis na branch do PR #11, atualizar as issues correspondentes e encerrar como `completed` as implementações concluídas. Não implica merge no main, publicação do ambiente ou aceite humano do produto.
+
+A01–A08 já estavam encerradas e integradas pelo PR #9; a documentação local foi sincronizada com esse estado confirmado. F01–F06 têm código/assets implementados e evidências técnicas; #10 e #12–#16 são concluídas por implementação, com PR #11 aberto para revisão. Requisitos, fontes originais e limitações de plataforma permanecem explícitos.
+
+[Verificação final](../docs/auditorias/2026-11-15/README.md): 3.484 verificações contadas, duas suítes adicionais aprovadas sem contagem estruturada e 26 capturas renderizadas/inspecionadas nas quatro fases. Nenhum bug novo confirmado nos cenários executados. Relatar um defeito antes de corrigir; não criar spec/issue de bug nem implementar correção sem aprovação do usuário. Balanceamento sob todos os eventos, aceite humano completo, Windows e gamepads físicos permanecem pendentes.

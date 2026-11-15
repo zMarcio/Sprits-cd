@@ -1,5 +1,7 @@
 # Passa-pratos visto de cima — F05 / DEC-73
 
+Estas capturas registram o passa-pratos antes da integração do revestimento da parede. Veja a [revisão local atual — DEC-74](../F05-paredes/README.md); as imagens abaixo foram preservadas.
+
 O usuário solicitou a visão de cima da janela de entrega. Os três pontos agora usam um tampo horizontal de madeira com abertura entre segmentos curtos de parede, em planta superior. O kit aparece sobre o tampo por 0,4 s após a entrega aceita. A versão frontal permanece preservada.
 
 [Spec F05](../../../specs/features/F05-esteira-de-entrega.md) · [Issue #15](https://github.com/zMarcio/Sprits-cd/issues/15) · [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11).
