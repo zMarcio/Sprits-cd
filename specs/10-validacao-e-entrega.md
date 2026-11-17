@@ -33,7 +33,7 @@ Fontes: GDD-P124–P155, P162–P168; diretrizes narrativas§7. Metas de hardwar
 | Interface e acesso | Teclado/gamepad P1/P2, remapeamento, paleta/símbolos, texto 100/125/150%, pausa/opções e tranquilo sem cronômetro | I4 |
 | Performance/export | Sessão de carga e relatórios por alvo; inicialização/rodada/save/reabertura nas builds Windows/Linux | I5 |
 
-Fixtures numéricas das specs são dados de teste; não substituem balanceamento revisado das 10 fases. A demonstração manual não substitui invariantes algorítmicos, e testes unitários não substituem uma fase jogada.
+Fixtures numéricas das specs são dados de teste; não substituem balanceamento revisado das quatro fases da campanha atual (DEC-50/69). A referência original a dez fases é histórica. A demonstração manual não substitui invariantes algorítmicos, e testes unitários não substituem uma fase jogada.
 
 A atualização DEC-18 deve ser verificada no ciclo completo: transportar A → depositar A → transportar B → depositar B → obter kit na mesa → recolher kit → entregar ao aluno. Nenhum componente pode aparecer simultaneamente nas mãos e na mesa, nem um kit ser recolhido/entregue duas vezes. DEC-22/24 aprovaram autocraft, capacidade para receita completa e duas mesas compartilhadas no cooperativo. O teste deve observar esses contratos; depósito incompatível e detalhes residuais seguem DEC-25.
 
@@ -54,4 +54,4 @@ Foram criadas specs e transcrições rastreáveis. Não foi implementado nenhum 
 
 O usuário definiu implementar e validar uma spec por vez. Após cada incremento, apresentar uma versão jogável para sua validação. Somente seu OK autoriza passar à próxima spec; se não aprovar, corrigir e ajustar o mesmo incremento. Testes automatizados não substituem esse aceite. O usuário autorizou iniciar a implementação pela Spec 1.
 
-Estado atual: Spec 1 implementada em cena de validação, com 21 verificações automatizadas aprovadas e capturas do render real. Aceite humano pendente, portanto Spec 2 não iniciada. A seção “Estado desta entrega documental” acima descreve a etapa histórica de documentação, anterior a este incremento.
+Estado histórico de DEC-64: a Spec 1 estava implementada em cena de validação, com 21 verificações automatizadas aprovadas e capturas do render real; a Spec 2 ainda não havia sido iniciada. DEC-65 substituiu essa espera pela implementação integrada. O estado vigente está em [IMPLEMENTACAO_INTEGRADA.md](IMPLEMENTACAO_INTEGRADA.md) e na [verificação final de 15/11/2026](../docs/auditorias/2026-11-15/README.md). As seções de entrega documental e DEC-64 permanecem como histórico, não como bloqueio atual.

@@ -298,3 +298,57 @@ Após revisar a auditoria, o usuário autorizou criar as specs de correção e i
 ## DEC-67 — Implementar A01–A08 e criar issues
 
 O usuário autorizou “coloque as issues no github e comece a fazer”. Issues #1 a #8 criadas e implementação realizada em branch de correção, com verificação técnica e revisão humana pendente. Substitui a pendência de autorização de implementação de DEC-66. A09 continua excluído. Ver `correcoes/README.md`.
+
+## DEC-68 — F01: planta superior, atendimento visível e mapas temáticos
+
+O usuário autorizou criar a spec e issue de feature e implementar os três pontos: enquadramento top-down, presença/legibilidade dos alunos nas filas e elementos próprios de cada mapa dentro da área do jogador. Rastreabilidade: [F01](features/F01-topdown-atendimento-mapas.md), [issue #10](https://github.com/zMarcio/Sprits-cd/issues/10), SPEC-01/05/08/09. Base: PR #9 integrado ao main. Preservar regras e balanceamento. A09 permanece fora deste trabalho.
+
+Durante a implementação o usuário disse “gostei desse novo layout, mas gostaria que usássemos os sprites antigos que já criamos”. Manter a planta aprovada e os sprites originais de frente/costas na campanha, com tamanho, animações e balões ajustados ao enquadramento. Essa decisão substitui a proposta inicial de novos avatares em planta. Não altera os PNGs originais nem introduz poses inexistentes. A composição final segue para teste humano no PR; não publicar automaticamente no main.
+
+## DEC-69 — Mesas de estoque, fundos e escopos temáticos (F02–F04)
+
+O usuário solicitou três evoluções: materiais sobre mesas como em Overcooked, fundo do lugar com elementos correspondentes dentro do cenário e restrição de alunos/itens por mapa. [F02](features/F02-mesas-de-materiais.md) / [#12](https://github.com/zMarcio/Sprits-cd/issues/12), [F03](features/F03-fundos-e-ambientacao.md) / [#13](https://github.com/zMarcio/Sprits-cd/issues/13), [F04](features/F04-escopo-de-alunos-e-materiais.md) / [#14](https://github.com/zMarcio/Sprits-cd/issues/14). Incremento sobre F01, preservando os sprites originais.
+
+O usuário confirmou “Divisão temática, com todos no Festival”: Biblioteca = Medicina/Direito (2 receitas, 4 materiais); Parque/Praça = Educação Física/Padrão ENADE (3 receitas, 7 materiais); Cultural = Artes/Design/Padrão ENADE (3 receitas, 7 materiais); Festival = todos (7 receitas, 15 materiais). Substitui a distribuição cumulativa de DEC-50. IDs da campanha, metas, prazos, limites, ansiedade e regras de save não mudam.
+
+As receitas são listas explícitas por fase; pedidos, componentes, montagem e pausa usam o mesmo escopo. Componentes ficam sobre bancadas de estoque, com reposição automática como nas fontes existentes; a restrição é de variedade, sem introduzir estoque finito. Os fundos originais compõem a moldura/panorama do lugar, enquanto a planta e as colisões continuam independentes. Mesas de estoque, montagem e entrega são papéis distintos. Implementação e capturas seguem para teste humano, sem merge automático no main.
+
+## DEC-70 — Especificar esteira de entrega e leitura 2D do estoque
+
+Em 14/11/2026 o usuário solicitou novas specs para substituir a linha na entrega por uma esteira inspirada em Overcooked e melhorar a visualização 2D das mesas de coleta. Foram criadas [F05](features/F05-esteira-de-entrega.md) / [#15](https://github.com/zMarcio/Sprits-cd/issues/15) e [F06](features/F06-bancadas-de-coleta-topdown.md) / [#16](https://github.com/zMarcio/Sprits-cd/issues/16). Este registro confirma o pedido de especificação; não declara implementação nem aceite de novos assets.
+
+F05 propõe um balcão com três módulos de esteira e feedback cosmético após a entrega válida, mantendo FIFO, prontidão, prazo e consumo único. O usuário não definiu transporte com atraso de gameplay ou buffer; essas regras não foram introduzidas. F06 propõe uma variante nova de bancada vista de cima, preservando a arte anterior e os sprites antigos do elenco. A escala final, os assets e o tempo visual do transporte são propostas para revisão. A distribuição temática de DEC-69 e as regras existentes permanecem vigentes.
+
+## DEC-71 — Implementar F05/F06 e mostrar imagens
+
+Após esclarecer que F05/F06 estavam apenas especificadas, o usuário autorizou “faça”. Implementadas as esteiras e a variante de bancada vista de cima, com novos PNGs e preservação dos sprites originais. A entrega aceita inicia um efeito cosmético de 0,4 s, sem buffer, atraso na validação, consumo ou pontuação adicionais. Pausa congela os efeitos; redução de efeitos mantém estado estático e confirmação.
+
+O tampo de coleta usa base em 128×64, área útil 112×48 e corpo 120×56, com ícones 32×32 separados por quatro pixels. Foco e coleta usam o mesmo lugar; mãos ocupadas recebem instrução própria. Balcão e bancadas usam geometria compartilhada; os rótulos dos jogadores foram ajustados. Escopos, metas, prazos e saves permanecem. [Evidências](../docs/features/F05-F06/README.md). Aceite visual humano pendente, sem merge automático no main.
+
+## DEC-72 — Entrega em janela de cozinha
+
+O usuário pediu “Para a entrega faça como uma janela de cozinha”. A F05 passa a usar três passa-pratos com moldura, abertura e peitoril, substituindo a esteira aprovada na etapa anterior. Removidos roletes, setas e movimento mecânico da apresentação. O kit aparece fixo no peitoril após a entrega aceita; confirmação e consumo/pontuação únicos permanecem. Bancadas de coleta, sprites antigos, escopos, alcance, colisão e regras da rodada preservados.
+
+Novo PNG e capturas em [F05 — janela](../docs/features/F05-janela/README.md). A versão com esteira é histórica, preservada na branch de backup anterior à janela. Implementação para avaliação visual humana, sem merge automático no main.
+
+## DEC-73 — Passa-pratos visto de cima
+
+Em 14/11/2026 o usuário pediu “Não gostei, pode ser a visão de cima dela”. A F05 mantém a entrega por passa-pratos, agora em planta superior: tampo horizontal de madeira e abertura entre segmentos curtos de parede. A arte frontal, portinhola elevada e camada escura deixam de compor o cenário atual. O kit continua parado sobre o tampo por 0,4 s após a entrega aceita.
+
+Esta revisão altera apresentação e posição cosmética do marcador do kit. Geometria, colisão, três pontos, recibos, modelo de entrega, receitas, NPCs, bancadas de coleta e sprites originais permanecem. Novo PNG preserva o arquivo gerado integralmente; AtlasTexture faz o recorte virtual. [Capturas atuais e verificação](../docs/features/F05-topdown/README.md). A janela frontal permanece em `backup/pre-entrega-topdown-2026-11-14`, commit `9f8d82d6bd2c0b4684e6d64e4c5246594b9ad405`. A revisão segue para avaliação humana no PR #11, sem merge automático.
+
+## DEC-74 — Parede integrada ao passa-pratos
+
+Em 15/11/2026 o usuário pediu “Faça o layout da parede combinar com esse asset” e, após reconectar o ambiente, “continue o que estávamos fazendo e atualize as specs”. Implementar o revestimento em planta superior com azulejos claros, acabamento azul, tampo de madeira contínuo e arremates nos cantos. Regiões do PNG existente são reutilizadas no desenho, sem alterar os pixels originais.
+
+O balcão visual passa a 1056×64 em (48,294), alinhado aos três módulos. Os trechos de parede param nas aberturas; colisões, alcance, NPCs, filas, receitas, regras e sprites permanecem. As laterais e a base recebem o mesmo acabamento, mantendo pisos e decoração de cada local. Rastreabilidade: F05-REQ-13/14, F05-AC-10, F01-REQ-11 e F01-AC-08.
+
+[Capturas e verificação locais](../docs/features/F05-paredes/README.md): 173 verificações passaram e quatro mapas foram renderizados nas três escalas. A instrução vigente é manter este trabalho no rascunho: sem push, alteração de issue/PR, merge ou publicação do ambiente. Base anterior `b5f2c4d`; arquivos envolvidos copiados para backup local e capturas anteriores preservadas. Aceite visual humano pendente.
+
+## DEC-75 — Sincronizar GitHub, concluir issues implementadas e verificar quatro fases
+
+Em 15/11/2026 o usuário autorizou “atualize as specs do github, o que tiver em done, mas com status open, coloque para done, faça uma última verificação de todas as fases e me reporte em caso de bug”. A autorização supera a restrição de envio ao GitHub de DEC-74: publicar código/documentação e evidências que tornam as specs revisáveis na branch do PR #11, atualizar as issues correspondentes e encerrar como `completed` as implementações concluídas. Não implica merge no main, publicação do ambiente ou aceite humano do produto.
+
+A01–A08 já estavam encerradas e integradas pelo PR #9; a documentação local foi sincronizada com esse estado confirmado. F01–F06 têm código/assets implementados e evidências técnicas; #10 e #12–#16 são concluídas por implementação, com PR #11 aberto para revisão. Requisitos, fontes originais e limitações de plataforma permanecem explícitos.
+
+[Verificação final](../docs/auditorias/2026-11-15/README.md): 3.484 verificações contadas, duas suítes adicionais aprovadas sem contagem estruturada e 26 capturas renderizadas/inspecionadas nas quatro fases. Nenhum bug novo confirmado nos cenários executados. Relatar um defeito antes de corrigir; não criar spec/issue de bug nem implementar correção sem aprovação do usuário. Balanceamento sob todos os eventos, aceite humano completo, Windows e gamepads físicos permanecem pendentes.

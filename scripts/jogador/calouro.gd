@@ -16,6 +16,7 @@ var held_item: String = ""
 var simulated_motion := Vector2.ZERO
 var simulate_input := false
 var _held_actions: Dictionary = {}
+var topdown_view := false
 var action_tween: Tween
 var sprite: AnimatedSprite2D
 
@@ -33,7 +34,8 @@ func _ready() -> void:
 	set_appearance(appearance)
 	var tag := Label.new()
 	tag.text = "P%d" % player_id
-	tag.position = Vector2(-14, -89)
+	if topdown_view:tag.add_theme_font_size_override("font_size",12)
+	tag.position = Vector2(-24,-16) if topdown_view else Vector2(-14,-89)
 	tag.add_theme_color_override("font_color", Color("65d9ea") if player_id == 1 else Color("ffc86b"))
 	add_child(tag)
 
@@ -43,7 +45,7 @@ func set_appearance(value: String) -> void:
 		return
 	var folder := "01_calouro" if value == "menino" else "02_caloura"
 	sprite.sprite_frames = load("res://personagens/%s/animacoes.tres" % folder)
-	sprite.scale = Vector2.ONE * 0.15
+	sprite.scale = Vector2.ONE * (0.12 if topdown_view else 0.15)
 	sprite.offset.y = -230.0
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.play("idle_" + facing)
@@ -91,7 +93,8 @@ func animate_interaction() -> void:
 		return
 	if action_tween != null and action_tween.is_running():
 		action_tween.kill()
-	sprite.scale = Vector2.ONE * 0.15
+	sprite.scale = Vector2.ONE * (0.12 if topdown_view else 0.15)
 	action_tween = create_tween()
-	action_tween.tween_property(sprite,"scale",Vector2(0.162,0.138),0.07)
-	action_tween.tween_property(sprite,"scale",Vector2.ONE * 0.15,0.10)
+	var base_scale := 0.12 if topdown_view else 0.15
+	action_tween.tween_property(sprite,"scale",Vector2(1.08,0.92)*base_scale,0.07)
+	action_tween.tween_property(sprite,"scale",Vector2.ONE * base_scale,0.10)

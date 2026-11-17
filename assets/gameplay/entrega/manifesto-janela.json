@@ -1,0 +1,16 @@
+{
+  "source": "/workspace/generated_images/exec-c7f6d5d6-9fd9-43ba-99b0-2fcf25b45288.png",
+  "png": "assets/gameplay/entrega/janela_base.png",
+  "dimensions": [
+    1683,
+    935
+  ],
+  "atlas_bbox_alpha_64": [
+    58,
+    66,
+    1625,
+    900
+  ],
+  "sha256": "7afdbbc71e01ebdf94a8491f8a117fbbd631f11331a64c32ef470d15e97db278",
+  "method": "imagegen; PNG copiado sem edição; AtlasTexture com região virtual"
+}

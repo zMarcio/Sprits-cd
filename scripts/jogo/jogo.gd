@@ -6,11 +6,14 @@ const StudentVisual = preload("res://scripts/jogo/aluno_visual.gd")
 const Player = preload("res://scripts/jogador/calouro.gd")
 const Controls = preload("res://scripts/jogador/controles.gd")
 const Sound = preload("res://scripts/jogo/audio.gd")
+const DeliveryVisual = preload("res://scripts/jogo/entrega_visual.gd")
+const StockVisual = preload("res://scripts/jogo/estoque_visual.gd")
 const TableVisual = preload("res://scripts/jogo/mesa_visual.gd")
 const Board = preload("res://scripts/jogo/tabuleiro.gd")
-const WORK := Rect2(144, 296, 864, 312)
-const SPOTS := [Vector2(320,328), Vector2(576,328), Vector2(832,328)]
-const SPAWNS := [Vector2(-64,160),Vector2(-64,224),Vector2(1216,160),Vector2(1216,224)]
+const Layout = preload("res://scripts/jogo/campus_layout.gd")
+const WORK := Layout.WORK
+const SPOTS := Layout.SPOTS
+const SPAWNS := Layout.SPAWNS
 var phases: Array = []
 var pins: Array = []
 var tuning: Dictionary = {}
@@ -20,11 +23,14 @@ var round_state
 var sound: Node
 var board: Node2D
 var world: Node2D
+var campus_camera: Camera2D
 var ui: CanvasLayer
 var menus: Control
 var hud: Control
 var players: Array[CharacterBody2D] = []
 var table_visuals: Array[Node2D] = []
+var stock_visuals: Array[Node2D] = []
+var delivery_visuals: Array[Node2D] = []
 var actors: Dictionary = {}
 var actor_pool: Array[Node2D] = []
 var exiting: Array[Node2D] = []
@@ -55,6 +61,7 @@ var menu_appearance: OptionButton
 var menu_coop: CheckButton
 var menu_devices: Array[OptionButton] = []
 var textures: Dictionary = {}
+var scope_labels: Dictionary = {}
 var frame_times: Array[float] = []
 var menus_paused := false
 var save_notice := ""
@@ -69,6 +76,10 @@ func _ready() -> void:
 	world = Node2D.new()
 	world.process_mode = Node.PROCESS_MODE_PAUSABLE
 	world.y_sort_enabled = true
+	campus_camera = Camera2D.new()
+	campus_camera.position = Vector2(576,360)
+	campus_camera.enabled = true
+	world.add_child(campus_camera)
 	add_child(world)
 	board = Board.new()
 	board.game = self
@@ -101,12 +112,13 @@ func icon(id: String) -> Texture2D:
 	return textures.get(id, null)
 
 func source_position(index: int) -> Vector2:
-	var count: int = round_state.sources.size()
-	return Vector2(212 + index * minf(52, 728.0 / max(1,count - 1)), 568)
+	return Layout.source_position(index,round_state.source_groups)
 func table_position(index: int) -> Vector2:
-	return Vector2(440 + index * 272, 462) if SessaoJogador.cooperative else Vector2(576,462)
+	return Layout.table_position(index,SessaoJogador.cooperative)
 func queue_position(queue: int, index: int) -> Vector2:
-	return Vector2(SPOTS[queue].x, 272 - index * 28)
+	return Layout.queue_position(queue,index)
+func player_solids() -> Array[Rect2]:
+	return Layout.solids(selected_phase,SessaoJogador.cooperative,round_state.source_groups)
 
 func _label(text: String, font_size: int = 18) -> Label:
 	var label := Label.new()
@@ -262,7 +274,8 @@ func show_map() -> void:
 		pin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(pin)
-		var button := _button("%d · %s%s\nRecorde: %d   ·   Meta: %d" % [i+1,phases[i].name,"  ✓" if passed else "",record,phases[i].goal], start_phase.bind(i))
+		var button := _button("%d · %s%s\n%s\nRecorde: %d   ·   Meta: %d" % [i+1,phases[i].name,"  ✓" if passed else "",phase_scope_label(i),record,phases[i].goal], start_phase.bind(i))
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.disabled = i not in store.unlocked(mode)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(button)
@@ -275,10 +288,14 @@ func show_map() -> void:
 
 func _clear_world() -> void:
 	for child in world.get_children():
+		if child == campus_camera:
+			continue
 		world.remove_child(child)
 		child.queue_free()
 	players.clear()
 	table_visuals.clear()
+	stock_visuals.clear()
+	delivery_visuals.clear()
 	actors.clear()
 	actor_pool.clear()
 	exiting.clear()
@@ -307,6 +324,7 @@ func start_phase(index: int) -> void:
 		error_page.add_child(_button("Voltar à seleção",show_setup))
 		_focus_first(error_page)
 		return
+	scope_labels.erase(index)
 	selected_phase = index
 	get_tree().paused = false
 	_clear_world()
@@ -314,30 +332,45 @@ func start_phase(index: int) -> void:
 	round_state = Round.new()
 	round_state.setup(phases[index],mode == "tranquilo",SessaoJogador.cooperative)
 	round_state.event.connect(_event)
+	round_state.delivery_accepted.connect(_delivery_accepted)
 	round_state.ended.connect(func(): call_deferred("show_result"))
 	if not round_state.catalog.errors.is_empty():
-		var column := _page("Catálogo inválido","\n".join(round_state.catalog.errors))
+		screen = "configuration_error"
+		world.hide()
+		var column := _page("Configuração inválida","\n".join(round_state.catalog.errors))
 		column.add_child(_button("Voltar",show_menu))
 		return
+	navigation.region = Rect2i(-5,-5,82,50)
 	navigation.configure([WORK])
-	for rect in [Rect2(144,296,864,12),Rect2(144,596,864,12),Rect2(144,296,12,312),Rect2(996,296,12,312)]:
-		_solid(rect)
+	for rect in player_solids():_solid(rect)
+	for queue in 3:
+		var delivery := DeliveryVisual.new()
+		delivery.game = self
+		delivery.queue_index = queue
+		delivery.position = Layout.delivery_position(queue)
+		world.add_child(delivery)
+		delivery_visuals.append(delivery)
+	for i in round_state.source_groups.size():
+		var stock := StockVisual.new()
+		stock.game = self
+		stock.stock_index = i
+		stock.position = Layout.stock_position(i,round_state.source_groups.size())
+		world.add_child(stock)
+		stock_visuals.append(stock)
 	for i in round_state.tables.size():
-		_solid(Rect2(table_position(i)-Vector2(43,22),Vector2(86,28)))
 		var visual := TableVisual.new()
 		visual.game = self
 		visual.table_index = i
 		visual.position = table_position(i)
 		world.add_child(visual)
 		table_visuals.append(visual)
-	for i in round_state.sources.size():
-		_solid(Rect2(source_position(i)-Vector2(22,8),Vector2(44,28)))
 	for i in (2 if SessaoJogador.cooperative else 1):
 		Controls.configure(i+1,SessaoJogador.devices[i])
 		var player := Player.new()
 		player.player_id = i+1
 		player.appearance = SessaoJogador.appearance_for(i+1)
 		player.position = Vector2(520+i*112,514)
+		player.topdown_view = true
 		player.enabled = false
 		player.reduced_effects = store.options.reduced
 		player.action_requested.connect(_action_pressed)
@@ -360,6 +393,7 @@ func start_phase(index: int) -> void:
 	var text := "O Chanceler lhe entrega uma missão: ajudar a organizar o Festival da Saúde e Cultura. Os Ventos do Aracati espalharam os materiais!\n\n" if index == 0 else ""
 	text += ("Vocês já podem ajudar os colegas. " if players.size()==2 else "Você pode ajudar os colegas. ") + phases[index].tip
 	var column := _page("Chanceler · " + phases[index].name,text)
+	column.add_child(_label("Neste mapa: "+phase_scope_label(index)+". Pegue os materiais nas bancadas de estoque e junte-os na mesa de montagem.",16))
 	var portrait := TextureRect.new()
 	portrait.texture = load("res://personagens/03_chanceler/frente_parado.tres")
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -382,7 +416,7 @@ func begin_round() -> void:
 	round_state.start()
 	for player in players:
 		player.enabled = true
-	feedback = "Veja os pedidos nos três pontos. Busque componentes nas fontes abaixo."
+	feedback = "Veja os pedidos. Pegue os componentes sobre as bancadas de estoque."
 	feedback_time = 8
 	_spawn_student()
 
@@ -395,10 +429,7 @@ func _new_actor() -> Node2D:
 		actor = actor_pool.pop_back()
 	return actor
 
-func _spawn_student() -> void:
-	if not round_state.can_spawn():
-		return
-	var spawn: Vector2 = SPAWNS[round_state.rng.randi_range(0,SPAWNS.size()-1)]
+func _queue_for_spawn(spawn: Vector2) -> int:
 	var candidates: Array = []
 	var shortest := INF
 	for i in 3:
@@ -414,9 +445,17 @@ func _spawn_student() -> void:
 		elif absf(length-shortest) < 0.01:
 			candidates.append(i)
 	if candidates.is_empty():
+		return -1
+	return candidates[round_state.rng.randi_range(0,candidates.size()-1)]
+
+func _spawn_student() -> void:
+	if not round_state.can_spawn():
+		return
+	var spawn: Vector2 = SPAWNS[round_state.rng.randi_range(0,SPAWNS.size()-1)]
+	var queue := _queue_for_spawn(spawn)
+	if queue < 0:
 		feedback = "Nenhuma rota livre para os pontos. Chegadas suspensas."
 		return
-	var queue: int = candidates[round_state.rng.randi_range(0,candidates.size()-1)]
 	var id: int = round_state.spawn(queue)
 	if id < 0:
 		return
@@ -433,7 +472,7 @@ func _sync_students(delta: float) -> void:
 		if not round_state.students.has(id):
 			actor.departing = true
 			actor.anxious = false
-			var exit := Vector2(-64,224) if actor.position.x < 576 else Vector2(1216,224)
+			var exit := Vector2(-64,144) if actor.position.x < 576 else Vector2(1216,144)
 			actor.path = navigation.path(actor.position,exit)
 			exiting.append(actor)
 			actors.erase(id)
@@ -456,7 +495,8 @@ func _sync_students(delta: float) -> void:
 func _nearest_target(player: CharacterBody2D) -> Dictionary:
 	var targets: Array = []
 	if is_instance_valid(rival) and rival_away <= 0 and rival_target >= 0 and player.position.distance_to(rival.position) <= 96:
-		return {"kind":"rival","index":0,"position":Vector2(rival.position.x,584)}
+		var proxy := Vector2(clampf(rival.position.x,WORK.position.x+32,WORK.end.x-32),clampf(rival.position.y,WORK.position.y+32,WORK.end.y-26))
+		return {"kind":"rival","index":0,"position":proxy}
 	for i in round_state.sources.size():
 		targets.append({"kind":"source","index":i,"position":source_position(i)})
 	for i in round_state.tables.size():
@@ -523,12 +563,18 @@ func _flush_requests() -> void:
 		match target.kind:
 			"source": round_state.collect(id,target.index)
 			"table": round_state.deposit(id,target.index)
-			"delivery": round_state.deliver(id,target.index)
+			"delivery":
+				var had_item:bool=not round_state.hands[id].is_empty()
+				var has_student:bool=not round_state.queues[target.index].is_empty()
+				if not round_state.deliver(id,target.index):
+					delivery_visuals[target.index].reject()
+					if not had_item:_event("error","Leve um kit pronto até a janela de entrega.")
+					elif not has_student:_event("error","Aguarde um aluno neste ponto de entrega.")
 			"rival":
 				if rival_away <= 0 and rival_target >= 0 and player.position.distance_to(rival.position) <= 96:
 					rival_away = float(round_state.phase.rival_away)
 					rival_target = -1
-					rival.path = navigation.path(rival.position,Vector2(-64,640))
+					rival.path = navigation.path(rival.position,Vector2(-64,648))
 					_event("rival","Veterano afastado por %d segundos!" % rival_away)
 	requests.clear()
 
@@ -575,7 +621,7 @@ func _update_rival(delta: float) -> void:
 		rival_due -= delta
 		if rival_due <= 0:
 			rival_target = round_state.rng.randi_range(0,round_state.sources.size()-1)
-			var destination := Vector2(source_position(rival_target).x,640)
+			var destination := Vector2(source_position(rival_target).x,648)
 			rival.path = navigation.path(rival.position,destination)
 			if rival.path.is_empty():
 				rival_target = -1
@@ -612,8 +658,13 @@ func _physics_process(delta: float) -> void:
 					players[i].held_item = round_state.hands[i]
 			feedback_time = maxf(0,feedback_time-delta)
 			sound.intensity = clampf(float(round_state.students.size()) / round_state.phase.cap,0,1)
+	for delivery in delivery_visuals:
+		if screen=="playing" and not get_tree().paused:delivery.advance(delta)
+		delivery.queue_redraw()
 	for visual in table_visuals:
 		visual.queue_redraw()
+	for stock in stock_visuals:
+		stock.queue_redraw()
 	board.queue_redraw()
 	hud.queue_redraw()
 
@@ -791,10 +842,8 @@ func show_album() -> void:
 
 func show_recipes() -> void:
 	screen = "recipes"
-	var column := _page("RECEITAS DOS KITS", "Qualquer ordem. Uma receita por mesa; sem etapas intermediárias. Toque para selecionar, segure para retirar.")
-	for recipe in round_state.catalog.recipes:
-		if recipe.profile not in round_state.phase.profiles:
-			continue
+	var column := _page("RECEITAS DESTE MAPA", phase_scope_label(selected_phase)+"\nQualquer ordem. Uma receita por mesa; sem etapas intermediárias. Toque para selecionar, segure para retirar.")
+	for recipe in round_state.available_recipes:
 		var ingredients: Array = []
 		for item in recipe.ingredients:
 			ingredients.append(round_state.catalog.name_of(item))
@@ -889,10 +938,10 @@ func _apply_bindings() -> bool:
 			InputMap.action_add_event(action,event)
 	return true
 
-func action_hint(verb: String) -> String:
+func action_hint(verb: String, player_index: int = -1) -> String:
 	var labels: Array[String] = []
 	var keys := Controls.keyboard_map(store.options.bindings)
-	for i in (2 if SessaoJogador.cooperative else 1):
+	for i in (range(2 if SessaoJogador.cooperative else 1) if player_index<0 else [player_index]):
 		if SessaoJogador.devices[i] >= 0:
 			labels.append({"interagir":"A","descartar":"X","encaminhar":"Y"}.get(verb,""))
 		else:
@@ -902,3 +951,24 @@ func action_hint(verb: String) -> String:
 				label += " dir."
 			labels.append(label)
 	return " / ".join(labels)
+
+func phase_scope_label(index: int) -> String:
+	if scope_labels.has(index):return scope_labels[index]
+	var catalog = Round.Catalog.new()
+	var data:Dictionary=phases[index]
+	if not catalog.validate_phase(data).is_empty():return "Revise o escopo desta fase"
+	var names:Array=[]
+	for profile in data.profiles:names.append(Round.Catalog.PROFILE_NAMES.get(profile,profile))
+	var title:String="Todos os perfis" if names.size()==5 else " / ".join(names)
+	scope_labels[index]="%s · %d materiais"%[title,catalog.components_for_recipes(catalog.recipes_for_phase(data)).size()]
+	return scope_labels[index]
+
+func _delivery_accepted(queue: int, kit: String) -> void:
+	if queue>=0 and queue<delivery_visuals.size():delivery_visuals[queue].accept(kit)
+
+func source_focuses() -> Dictionary:
+	var result:Dictionary={}
+	for i in players.size():
+		var target:=_nearest_target(players[i])
+		if target.get("kind","")=="source":result[i]=target.index
+	return result

@@ -1,6 +1,6 @@
 # Implementação integrada para validação
 
-A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. Nenhum commit/push foi autorizado nesta etapa.
+A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. A ausência de autorização de publicação pertencia àquela etapa histórica. DEC-75 autoriza atualizar o GitHub e concluir as issues implementadas, mantendo o PR #11 aberto e sem publicar o ambiente.
 
 ## Abrir e jogar
 
@@ -47,9 +47,23 @@ As regras aprovadas continuam em `decisions.md`. Foram necessários estes ajuste
 
 `data/catalogo.json`: 22 itens e sete receitas. `data/fases.json`: quatro fases e seus parâmetros aprovados. `data/pins.json`: conteúdo cultural e referências. `assets/ui/pins/`: quatro pins, cada um vazio/preenchido.
 
-Objetos jogáveis, mesas, componentes, balcões e colisões existem separados dos fundos. O layout das estações é de protótipo; as quatro áreas compartilham o arranjo de trabalho, com fundos/receitas/dificuldade distintos. Sprites atuais oferecem frente/costas, usados também em deslocamentos laterais. A animação de interação é uma transformação curta do sprite, não novas poses desenhadas. Não foram produzidas vistas laterais.
+A [feature F01](features/F01-topdown-atendimento-mapas.md) reorganiza a campanha em planta superior, com Camera2D fixa, filas horizontais e balões individuais. Cada local possui piso e decoração próprios dentro da área de trabalho. A geometria de paredes, fontes, mesas e decoração sólida é compartilhada entre desenho e colisões. Os fundos originais permanecem no pacote e nos menus. Conforme DEC-68, a campanha usa os sprites originais, com frente/costas e caminhada, inclusive nos deslocamentos laterais; não há novas poses laterais. A animação de interação é uma transformação curta do sprite. O usuário aprovou o layout; o conjunto final segue para teste humano. [Evidências e limites](../docs/features/F01/README.md).
 
 Música e efeitos são sintetizados originais (`audio/ORIGEM.md`). O canal de falas está pronto, mas os diálogos desta versão são em texto: **não há dublagem**. Nenhuma música comercial foi adicionada. As origens dos personagens e fundos permanecem nos READMEs do pacote original; revisão institucional e licenças finais continuam parte da entrega editorial.
+
+## Incremento F02–F04
+
+[DEC-69](decisions.md) especializa os alunos/receitas dos três primeiros mapas e reúne todos no Festival. `data/fases.json` declara perfis e receitas; o escopo resolvido alimenta sorteio, materiais, montagem e pausa. Biblioteca tem 4 tipos de materiais; Parque e Cultural, 7 cada; Festival, 15. O estoque se repõe como as fontes anteriores.
+
+Materiais aparecem sobre bancadas usando o PNG original de fornecimento; as mesas de montagem continuam separadas. Cada local usa seu background original na moldura/panorama e piso/decoração relacionados na área jogável. [Specs e evidências](../docs/features/F02-F04/README.md). As listas cumulativas anteriores de DEC-50 foram substituídas; os demais parâmetros da campanha e os saves permanecem.
+
+## Incremento F05/F06
+
+Passa-pratos de cozinha vistos de cima mostram o kit no tampo após o sinal de entrega aceita. DEC-73 substitui a janela frontal por uma abertura em planta superior. DEC-74 integra o revestimento do balcão e do perímetro com azulejos claros, borda azul e madeira da mesma textura, preservando as colisões. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-paredes/README.md). DEC-75 autoriza publicar essa implementação na branch do PR #11; aceite humano e integração ao main continuam pendentes.
+
+## Verificação final — 15/11/2026
+
+[Relatório consolidado](../docs/auditorias/2026-11-15/README.md): 3.484 verificações automatizadas contadas, mais duas suítes aprovadas sem contagem estruturada, e 26 capturas renderizadas/inspecionadas. Quatro fases, movimento real individual/coop, escopos, entrega/coleta, eventos, campanha/save, opções e regressões passaram. Nenhum bug novo foi confirmado nos cenários executados. Fixtures controladas não certificam balanceamento sob todos os eventos; Windows, gamepads físicos e aceite humano completo permanecem pendentes.
 
 ## Algoritmos e pendências acadêmicas
 

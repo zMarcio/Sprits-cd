@@ -1,0 +1,103 @@
+{
+  "engine": "4.6.3",
+  "platform": "Linux headless",
+  "reports": [
+    {
+      "suite": "opcoes",
+      "script": "tests/integracao/opcoes_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS UI: conflito de tecla é recusado",
+        "PASS UI: nova tecla é aplicada e salva",
+        "PASS UI: Esc cancela captura sem sair das opções",
+        "PASS UI: escala 150% aplicada ao painel",
+        "PASS UI: pilha retorna das opções ao menu",
+        "PASS UI: Esc volta das receitas sem retomar gameplay",
+        "PASS EVT: trocas não alteram mãos ou mesas",
+        "PASS CAM: sair exige confirmação",
+        "{\"checks\":8,\"engine\":\"4.6.3-stable (official)\",\"failures\":[],\"status\":\"passed\"}"
+      ]
+    },
+    {
+      "suite": "a01",
+      "script": "tests/correcoes/a01_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS empty modes valid",
+        "PASS reject incomplete/invalid record {  }",
+        "PASS reject incomplete/invalid record { \"passed\": true }",
+        "PASS reject incomplete/invalid record { \"best\": 4 }",
+        "PASS reject incomplete/invalid record { \"passed\": 1, \"best\": 4 }",
+        "PASS reject incomplete/invalid record { \"passed\": true, \"best\": -1 }",
+        "PASS reject incomplete/invalid record { \"passed\": false, \"best\": \"5\" }",
+        "PASS recover valid backup",
+        "PASS complete after recovery",
+        "PASS preserve record and unlock",
+        "PASS reopen persisted pin",
+        "PASS invalid in-memory record never throws",
+        "PASS failed write keeps session progress and reports error",
+        "{\"checks\":13,\"failures\":[]}"
+      ]
+    },
+    {
+      "suite": "a02",
+      "script": "tests/correcoes/a02_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS A02: conflicts rejected transactionally; valid mixed/keyboard/gamepad mappings preserved"
+      ]
+    },
+    {
+      "suite": "a03",
+      "script": "tests/correcoes/a03_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS A03: 144 focused controls visible at 100/125/150%, forwards/backwards"
+      ]
+    },
+    {
+      "suite": "a05",
+      "script": "tests/correcoes/a05_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS A05: 750 sprite frames/queue slots unobscured by all order cards"
+      ]
+    },
+    {
+      "suite": "a06",
+      "script": "tests/correcoes/a06_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS A06: successor waits for front, keeps patience and held kit"
+      ]
+    },
+    {
+      "suite": "a07",
+      "script": "tests/correcoes/a07_test.gd",
+      "exit_code": 0,
+      "status": "passed",
+      "errors": [],
+      "pass_lines": [
+        "PASS A07: 7 assertions; table hints match available deposit/select/withdraw actions"
+      ]
+    }
+  ],
+  "status": "passed",
+  "limits": [
+    "Sem Windows",
+    "Sem gamepads fisicos",
+    "Headless nao verifica render"
+  ]
+}

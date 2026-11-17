@@ -1,0 +1,8 @@
+{
+  "checks": 122,
+  "engine": "4.6.3-stable (official)",
+  "failures": [],
+  "human_approval": "pending",
+  "note": "Normal, quatro mapas, individual/coop; NPC sem ansiedade, eventos/chegadas seguintes suspensos por fixture; sem teletransporte de P1 no ciclo",
+  "status": "passed"
+}

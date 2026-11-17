@@ -1,4 +1,5 @@
 extends RefCounted
+const PROFILE_NAMES := {"medicina":"Medicina","direito":"Direito","educacao_fisica":"Ed. Física","padrao":"ENADE","artes_design":"Artes/Design"}
 var items: Dictionary = {}
 var recipes: Array = []
 var by_key: Dictionary = {}
@@ -97,3 +98,65 @@ func dependency_order() -> Array:
 			if degrees[neighbor] == 0:
 				queue.append(neighbor)
 	return ordered if ordered.size() == items.size() else []
+
+func recipes_for_phase(phase: Dictionary) -> Array:
+	# Perfis e receitas precisam ser declarados em cada mapa.
+	var enabled: Array = phase.get("recipes",[])
+	return recipes.filter(func(r):return r.profile in phase.get("profiles",[]) and r.id in enabled)
+
+func validate_phase(phase: Dictionary) -> Array[String]:
+	var issues: Array[String] = []
+	var context := "Fase %s: " % phase.get("name",phase.get("id","?"))
+	var profiles = phase.get("profiles")
+	if not profiles is Array or profiles.is_empty():
+		issues.append(context+"lista de perfis vazia ou inválida.")
+		return issues
+	var known: Array = recipes.map(func(r):return r.profile)
+	var seen: Array = []
+	for profile in profiles:
+		if profile not in known:issues.append(context+"perfil desconhecido: "+str(profile))
+		if profile in seen:issues.append(context+"perfil duplicado: "+str(profile))
+		seen.append(profile)
+	var enabled = phase.get("recipes")
+	if not enabled is Array or enabled.is_empty():
+		issues.append(context+"lista de receitas vazia ou inválida.")
+		return issues
+	seen.clear()
+	for id in enabled:
+		if id in seen:issues.append(context+"receita duplicada: "+str(id))
+		seen.append(id)
+		var matches: Array = recipes.filter(func(r):return r.id==id)
+		if matches.is_empty():issues.append(context+"receita desconhecida: "+str(id))
+		elif matches[0].profile not in profiles:issues.append(context+"receita %s fora dos perfis habilitados."%id)
+	for profile in profiles:
+		if recipes.filter(func(r):return r.profile==profile and r.id in enabled).is_empty():issues.append(context+"perfil %s sem receita habilitada."%str(profile))
+	return issues
+
+func components_for_recipes(enabled: Array) -> Array:
+	var available: Array = []
+	for recipe in enabled:
+		for ingredient in recipe.ingredients:
+			if ingredient not in available:available.append(ingredient)
+	return available
+
+func source_groups(enabled: Array, components: Array) -> Array:
+	# Componentes compartilhados não criam fontes duplicadas. Máximo três por móvel.
+	var groups: Array = []
+	var seen: Array = []
+	for recipe in enabled:
+		var group: Array = []
+		for ingredient in recipe.ingredients:
+			if ingredient in seen:continue
+			seen.append(ingredient)
+			group.append(components.find(ingredient))
+			if group.size()==3:groups.append(group);group=[]
+		if not group.is_empty():groups.append(group)
+	# A bancada de três componentes ocupa o centro, reduzindo travessias no ENADE.
+	if groups.size()>1:
+		var largest:=0
+		for i in groups.size():
+			if groups[i].size()>groups[largest].size():largest=i
+		if groups[largest].size()>2:
+			var central:Array=groups.pop_at(largest)
+			groups.insert(groups.size()/2,central)
+	return groups

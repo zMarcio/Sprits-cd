@@ -11,6 +11,27 @@ Protótipo integrado com campanha de quatro fases e pacote de 16 personagens, ca
 
 Bugs usam o título **`[BUG][SPEC-XX] descrição`**, por exemplo `[BUG][SPEC-02] Kit duplica ao retirar da mesa`. O formulário pede spec, versão, reprodução, esperado/observado e evidências; ao enviá-lo no GitHub, a issue é criada. Se não souber a spec, use TRIAGEM conforme o guia. Cada correção deve vincular a issue, o requisito e sua validação.
 
+## Novo layout de atendimento (F01)
+
+A campanha tem câmera fixa sobre a planta, três filas com pedidos individuais e decoração temática na área de trabalho. Os sprites originais dos personagens foram mantidos por decisão do usuário. Veja a [spec da feature #10](specs/features/F01-topdown-atendimento-mapas.md) e as [capturas e validação](docs/features/F01/README.md).
+
+## Bancadas, fundos e alunos por mapa (F02–F04)
+
+Materiais ficam sobre bancadas de estoque. Pegue um componente, leve à mesa de montagem e complete o kit. O fundo original do lugar aparece ao redor da planta, com móveis e piso correspondentes dentro da área do jogador. Os sprites originais continuam em uso.
+
+| Mapa | Alunos | Tipos de materiais |
+| --- | --- | --- |
+| Biblioteca | Medicina e Direito | 4 |
+| Parque/Praça | Educação Física e ENADE | 7 |
+| Cultural | Artes/Design e ENADE | 7 |
+| Festival | Todos os perfis | 15 |
+
+Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Specs, fotos e validação](docs/features/F02-F04/README.md).
+
+## Janelas de entrega e bancadas vistas de cima (F05–F06)
+
+Três passa-pratos de cozinha vistos de cima mostram os kits apoiados no tampo após a entrega aceita. Parede e balcão acompanham o asset com azulejos claros, acabamento azul e madeira. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-paredes/README.md). Implementação disponível na branch do PR #11, para avaliação humana. [Verificação final das quatro fases](docs/auditorias/2026-11-15/README.md).
+
 ## Jogar a campanha integrada
 
 Requer **Godot 4.6.3**. Importe `project.godot`, aguarde as imagens e pressione **F5**.

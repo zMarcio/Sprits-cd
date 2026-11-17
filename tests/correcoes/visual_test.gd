@@ -1,6 +1,7 @@
 extends SceneTree
 var game:Node2D
-const OUTPUT="res://docs/correcoes/2026-11-14/capturas/"
+const OUTPUT="res://docs/features/F05-F06/capturas/compatibilidade/"
+# A08: amostragem ajustada à nova superfície superior de F01; preserva evidências históricas.
 func _initialize():call_deferred("run")
 func capture(name:String)->Image:
 	game.board.queue_redraw();game.hud.queue_redraw()
@@ -37,7 +38,7 @@ func run():
 		await capture("hud_%d"%roundi(scale*100))
 	game.store.options.scale=1.0;game.round_state.hands[0]=""
 	var player=game.players[0]
-	player.position=game.table_position(0)-Vector2(0,36)
+	player.position=game.table_position(0)-Vector2(0,10)
 	player.show();var behind:Image=await capture("mesa_atras")
 	player.hide();var without_behind:Image=await capture("mesa_atras_sem_ator")
 	assert(differences(behind,without_behind,player.position)==0,"feet should be occluded")

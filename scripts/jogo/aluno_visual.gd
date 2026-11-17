@@ -9,6 +9,8 @@ var reduced := false
 var sprite: AnimatedSprite2D
 var facing := "down"
 var phase_time := 0.0
+var visual_folder := ""
+const VARIANTS := {"medicina":["05_medicina_livro","07_medicina_oculos"],"educacao_fisica":["08_esporte_bola","09_esporte_garrafa","10_esporte_toalha"],"padrao":["11_praca_maca","12_praca_cha","13_praca_cartilha"],"artes_design":["14_artes_pincel","15_design_cordel","16_cultura_sanfona"]}
 const PROFILES := {"medicina":"05_medicina_livro", "direito":"06_direito", "padrao":"13_praca_cartilha", "educacao_fisica":"09_esporte_garrafa", "artes_design":"15_design_cordel", "rival":"04_veterano"}
 
 func _ready() -> void:
@@ -25,7 +27,9 @@ func configure(id: int, profile: String, is_anxious: bool) -> void:
 	path.clear()
 	destination = Vector2(INF, INF)
 	visible = true
-	sprite.sprite_frames = load("res://personagens/%s/animacoes.tres" % PROFILES.get(profile, "13_praca_cartilha"))
+	var variants:Array=VARIANTS.get(profile,[PROFILES.get(profile,"13_praca_cartilha")])
+	visual_folder=variants[posmod(id-1,variants.size())]
+	sprite.sprite_frames = load("res://personagens/%s/animacoes.tres" % visual_folder)
 	sprite.play("idle_down")
 
 func advance(delta: float) -> bool:
@@ -53,7 +57,4 @@ func advance(delta: float) -> bool:
 	queue_redraw()
 	return path.is_empty()
 
-func _draw() -> void:
-	if anxious:
-		draw_circle(Vector2(20,-57), 10, Color("ffc857"))
-		draw_string(ThemeDB.fallback_font, Vector2(16,-52), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("172f3a"))
+# Ansiedade aparece no balão do pedido, sem cobrir o sprite original.

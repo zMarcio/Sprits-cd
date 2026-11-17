@@ -7,9 +7,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A01.md",
     "number": 1,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/1",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-07%5D+Save+incompleto+anuncia+sucesso+sem+conceder+progresso",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A02",
@@ -19,9 +23,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A02.md",
     "number": 2,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/2",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Troca+de+gamepad+para+teclado+permite+Enter+acionar+P1+e+P2",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A03",
@@ -31,9 +39,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A03.md",
     "number": 3,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/3",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Op%C3%A7%C3%B5es+n%C3%A3o+acompanham+o+foco+e+deixam+controles+fora+da+tela",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A04",
@@ -43,9 +55,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A04.md",
     "number": 4,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/4",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Avisos+de+ansiedade+e+acolhimento+se+sobrep%C3%B5em+no+cart%C3%A3o",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A05",
@@ -55,9 +71,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A05.md",
     "number": 5,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/5",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Cart%C3%A3o+de+pedido+oculta+o+quinto+aluno+da+fila",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A06",
@@ -67,9 +87,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A06.md",
     "number": 6,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/6",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-02%5D+Sucessor+%C3%A9+atendido+antes+de+chegar+%C3%A0+frente+da+fila",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A07",
@@ -79,9 +103,13 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A07.md",
     "number": 7,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/7",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-08%5D+Dicas+da+mesa+anunciam+retirada+quando+a+a%C3%A7%C3%A3o+%C3%A9+dep%C3%B3sito",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   },
   {
     "id": "A08",
@@ -91,8 +119,12 @@
     "body_path": "docs/auditorias/2026-11-13/relatos/A08.md",
     "number": 8,
     "url": "https://github.com/zMarcio/Sprits-cd/issues/8",
-    "state": "open",
+    "state": "closed",
     "form_url": "https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml&title=%5BBUG%5D%5BSPEC-09%5D+Personagem+atr%C3%A1s+da+mesa+%C3%A9+desenhado+sobre+o+tampo",
-    "implementation": "implemented_pending_review"
+    "implementation": "merged",
+    "state_reason": "completed",
+    "pull_request": 9,
+    "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
+    "last_verified": "2026-11-15"
   }
 ]

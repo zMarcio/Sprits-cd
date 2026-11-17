@@ -1,0 +1,68 @@
+{
+  "base_commit": "b5f2c4d5748fc4b3d911951f47aafdff054cb343",
+  "working_tree": "Inclui revisão local DEC-74 da parede",
+  "environment": "Godot 4.6.3/Linux/headless/60 fps fixos; XDG isolado por suíte",
+  "results": [
+    {
+      "suite": "movimento_4_fases",
+      "script": "tests/features/f02_movimento_test.gd",
+      "exit_code": 0,
+      "elapsed_seconds": 6.84,
+      "log": "movimento_4_fases.log",
+      "checks": 122,
+      "engine": "4.6.3-stable (official)",
+      "failures": [],
+      "human_approval": "pending",
+      "note": "Normal, quatro mapas, individual/coop; NPC sem ansiedade, eventos/chegadas seguintes suspensos por fixture; sem teletransporte de P1 no ciclo",
+      "status": "passed"
+    },
+    {
+      "suite": "escopos_4_fases",
+      "script": "tests/features/f02_f04_test.gd",
+      "exit_code": 0,
+      "elapsed_seconds": 1.17,
+      "log": "escopos_4_fases.log",
+      "checks": 2195,
+      "engine": "4.6.3-stable (official)",
+      "failures": [],
+      "human_approval": "pending",
+      "status": "passed"
+    },
+    {
+      "suite": "entrega_coleta",
+      "script": "tests/features/f05_f06_test.gd",
+      "exit_code": 0,
+      "elapsed_seconds": 1.12,
+      "log": "entrega_coleta.log",
+      "checks": 173,
+      "engine": "4.6.3-stable (official)",
+      "failures": [],
+      "human_approval": "pending",
+      "status": "passed"
+    },
+    {
+      "suite": "modelos",
+      "script": "tests/integracao/modelos_test.gd",
+      "exit_code": 0,
+      "elapsed_seconds": 0.27,
+      "log": "modelos.log",
+      "checks": 47,
+      "engine": "4.6.3-stable (official)",
+      "failures": [],
+      "human_approval": "pending",
+      "status": "passed"
+    },
+    {
+      "suite": "cena_integrada",
+      "script": "tests/integracao/cena_test.gd",
+      "exit_code": 0,
+      "elapsed_seconds": 1.67,
+      "log": "cena_integrada.log",
+      "checks": 25,
+      "engine": "4.6.3-stable (official)",
+      "failures": [],
+      "human_approval": "pending",
+      "status": "passed"
+    }
+  ]
+}

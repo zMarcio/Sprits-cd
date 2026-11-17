@@ -111,3 +111,7 @@ Esses itens são requisitos de produção, não declaração de que todas as ani
 O usuário aprovou português brasileiro, falas curtas e tom universitário acolhedor. O Chanceler orienta antes de cada fase, sem interromper a partida. O rival provoca de forma leve e cômica. A ansiedade é tratada com respeito e kits de bem-estar não são apresentados como cura. Os textos culturais dos pins utilizam fontes verificáveis. O tutorial ensina na prática, sem obrigar o jogador a cometer erros.
 
 Essas diretrizes orientam a produção e revisão dos textos; não significam que o banco completo de diálogos, os textos dos pins ou sua verificação de fontes já estejam concluídos. Permanecem válidas as variantes individual/cooperativa e as condições reais de sucesso/falha aprovadas anteriormente.
+
+## DEC-69 — Evolução temática e bancadas
+
+A [F03](features/F03-fundos-e-ambientacao.md) exibe o fundo original do lugar durante a partida, com cenário/móveis relacionados na planta jogável. Os sprites originais do elenco permanecem. Background é camada visual; não extrair colisões implícitas dos objetos pintados. A [F02](features/F02-mesas-de-materiais.md) reutiliza a bancada original de fornecimento, separando móveis e componentes.

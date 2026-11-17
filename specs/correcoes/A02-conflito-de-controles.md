@@ -1,8 +1,8 @@
 # A02 — Preservar isolamento de controles ao trocar dispositivos
 
-Status: correção implementada na branch `fix/1-spec-07-lote-a01-a08`, com implementação autorizada pelo usuário. Verificação técnica registrada; revisão e aceite humano pendentes.
+Status: **concluída e integrada ao main pelo PR #9** (`06f2105`). Issue encerrada como `completed`, confirmado em 15/11/2026. Verificação técnica registrada; isso não certifica Windows, gamepads físicos ou aceite humano completo.
 
-Issue GitHub: [#2](https://github.com/zMarcio/Sprits-cd/issues/2) — aberta, aguardando revisão/merge da correção.
+Issue GitHub: [#2](https://github.com/zMarcio/Sprits-cd/issues/2) — encerrada como concluída pelo PR #9.
 
 ## Rastreabilidade
 

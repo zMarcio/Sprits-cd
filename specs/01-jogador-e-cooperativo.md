@@ -48,7 +48,7 @@ Verificação futura: cenas pequenas com controles simulados e relógio controla
 
 ## Implementação para validação — incremento 01
 
-Cena inicial do projeto: `scenes/validacao/spec_01.tscn`. Código reutilizável em `scripts/jogador/`: jogador CharacterBody2D, entradas independentes, sessão visual e roteador de intenções. A galeria original continua em `demo/galeria.tscn`.
+Cena histórica do incremento 01: `scenes/validacao/spec_01.tscn`, preservada para validação. A cena inicial atual é `scenes/jogo/campanha.tscn`. Código reutilizável em `scripts/jogador/`: jogador CharacterBody2D, entradas independentes, sessão visual e roteador de intenções. A galeria original continua em `demo/galeria.tscn`.
 
 Gamepads são associados explicitamente na seleção: cada jogador usa teclado ou um dispositivo; dois jogadores não podem compartilhar o mesmo gamepad. Teclado é compartilhável com mapeamentos distintos. Empate no mesmo microssegundo usa a ordem serial de recebimento de eventos, sem prioridade fixa de jogador. Preferência visual é gravada separadamente em `user://spec01_aparencia.cfg`; save de campanha e cenas futuras pertencem às specs seguintes.
 

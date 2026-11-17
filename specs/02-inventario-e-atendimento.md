@@ -73,3 +73,7 @@ Verificação futura: invariantes vazio/ocupado e transferências atômicas; int
 ## Interface das mesas — DEC-54
 
 Aprovado: abrir ao se aproximar, fechar ao se afastar, sem pausar. Com mãos livres, toque em interação seleciona o próximo item; segurar confirma retirada. Identificar jogador/mesa; revalidar conteúdo e alcance. Com mãos ocupadas, apenas depósito de componente compatível, sem retirada simultânea. Limiar de pressão prolongada será calibrado.
+
+## DEC-69 — Evolução temática e bancadas
+
+A [F02](features/F02-mesas-de-materiais.md) apresenta os componentes sobre bancadas de estoque físicas. A coleta continua com mãos livres, um componente por interação e reposição automática. Montagem e retirada seletiva continuam em mesas próprias; os três pontos atendem as filas.

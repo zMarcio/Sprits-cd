@@ -1,5 +1,5 @@
 {
-	"checks": 26,
+	"checks": 25,
 	"engine": "4.6.3-stable (official)",
 	"failures": [],
 	"human_approval": "pending",

@@ -1,15 +1,15 @@
 # Especificações — implementação integrada
 
-[Lote A01–A08: specs de correção, relatos e estado das issues](correcoes/README.md). Correções implementadas em branch; revisão/aceite humano pendentes.
+[Lote A01–A08: specs de correção, relatos e estado das issues](correcoes/README.md). Correções integradas ao main pelo PR #9; issues #1–#8 concluídas.
 
 A pedido do usuário, as specs foram implementadas em conjunto para validação posterior, substituindo a espera por OK entre incrementos. Abra o projeto no Godot 4.6.3 e pressione F5.
 
 Consulte [a cobertura atual e as limitações](IMPLEMENTACAO_INTEGRADA.md). A implementação não equivale a aprovação humana ou certificação de todas as plataformas. As decisões revisadas em [decisions.md](decisions.md) prevalecem sobre os trechos históricos do GDD.
 
 
-**Caminhos da Unifor: O Desafio do Conhecimento** será organizado por SDD (Spec-Driven Development), conforme confirmação do usuário. Este diretório contém o design revisado e o acompanhamento da implementação. A Spec 1 possui uma sala jogável de validação e aguarda aceite humano; as demais ainda não foram implementadas.
+**Caminhos da Unifor: O Desafio do Conhecimento** é organizado por SDD (Spec-Driven Development), conforme confirmação do usuário. As dez specs têm implementação integrada para teste. As features F01–F06 estão implementadas na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11), que permanece aberto para revisão humana; isso não indica integração ao main. [Auditoria final de 15/11/2026](../docs/auditorias/2026-11-15/README.md).
 
-O GDD define um jogo de gerenciamento casual 2D top-down no Godot 4, com objetivo de atender estudantes e recuperar o Festival da Saúde e Cultura. A cena inicial atual é a validação da Spec 1; a galeria original foi preservada. Pela DEC-64, implementar uma spec por vez e só avançar após OK do usuário.
+O jogo de gerenciamento casual 2D top-down no Godot 4 permite atender estudantes e recuperar o Festival da Saúde e Cultura. A cena inicial é `scenes/jogo/campanha.tscn`; a sala da Spec 1 e a galeria original foram preservadas. DEC-65 substituiu a espera de DEC-64 entre incrementos; DEC-75 autoriza sincronizar o GitHub e concluir as issues implementadas.
 
 **Decisão de design aprovada — DEC-18:** cada jogador carrega um item por vez e deposita componentes em mesas de trabalho para montar kits; recolhe o kit pronto e o entrega ao aluno. Isso substitui a regra original de três itens no inventário. Consulte [decisões](decisions.md): as escolhas posteriores DEC-22/24 detalham a operação das mesas, os pontos ainda não respondidos seguem DEC-25 e a aplicação acadêmica da pilha deve ser reconciliada em DEC-20. Os extratos dos documentos originais não foram alterados.
 
@@ -49,7 +49,7 @@ P0–P4 são prioridades propostas para organizar o trabalho, não valores defin
 - **Decisão aberta:** ambiguidade que não deve ser preenchida com um número ou regra inventados.
 - **Status inicial das specs:** `Rascunho para revisão`. A aprovação de implementação pode ser feita por incremento, sem esperar a campanha inteira.
 
-Os critérios de aceite são descrições de testes futuros; nenhum teste novo foi escrito ou executado para validar funcionalidades ainda inexistentes. Cada requisito possui prefixo de domínio para rastrear a futura tarefa, teste e build.
+Os critérios de aceite descrevem contratos verificáveis. As execuções atuais estão na [cobertura integrada](IMPLEMENTACAO_INTEGRADA.md) e na [auditoria final](../docs/auditorias/2026-11-15/README.md); trechos sobre ausência de implementação pertencem à organização inicial preservada. Cada requisito possui prefixo de domínio para rastrear tarefas, testes e builds.
 
 ## Componentes e arte de gameplay
 
@@ -62,7 +62,7 @@ O [catálogo](catalogo-itens.md) distingue os exemplos do GDD da receita ENADE a
 
 Os extratos tornam as evidências acessíveis no repositório sem depender dos caminhos locais dos anexos. Os hashes dos DOCX constam nos próprios extratos. O PDF de storyboards não foi lido nesta tarefa.
 
-## Andamento da revisão com o usuário
+## Histórico inicial da revisão com o usuário
 
 - Spec 1: escolhas de design aprovadas em DEC-21.
 - Spec 2: fluxo central e penalidades/destino do kit aprovados (DEC-24/27/33); detalhes residuais de interface permanecem em DEC-25.
@@ -77,3 +77,18 @@ Spec 1: implementada para validação humana, com 21 verificações automatizada
 ## Estado vigente — DEC-65
 
 Campanha integrada implementada para testes, com 102 verificações automatizadas aprovadas. O usuário avaliará o conjunto. Windows, gamepads físicos, revisão editorial e aceite acadêmico de pilha/DAG continuam pendentes, conforme `IMPLEMENTACAO_INTEGRADA.md`.
+
+## Features posteriores
+
+- [F01 — Visão top-down, atendimento e mapas temáticos](features/F01-topdown-atendimento-mapas.md): issue #10; layout aprovado, sprites originais mantidos conforme DEC-68. [Validação e capturas](../docs/features/F01/README.md).
+
+- [F02 — Mesas de materiais](features/F02-mesas-de-materiais.md): issue #12; bancadas físicas e componentes sobre o tampo.
+- [F03 — Fundos e ambientação](features/F03-fundos-e-ambientacao.md): issue #13; background original e elementos do local.
+- [F04 — Escopo por mapa](features/F04-escopo-de-alunos-e-materiais.md): issue #14; distribuição temática aprovada em DEC-69. [Validação do conjunto](../docs/features/F02-F04/README.md).
+
+## Entrega e coleta — F05/F06 implementadas para teste
+
+- [F05 — Passa-pratos visto de cima](features/F05-esteira-de-entrega.md): issue #15; tampo superior, abertura e confirmação do kit; DEC-74 integra a parede ao asset, com azulejos claros, azul e madeira.
+- [F06 — Bancadas de coleta vistas de cima](features/F06-bancadas-de-coleta-topdown.md): issue #16; tampo amplo, lugares separados e foco fiel ao material coletado.
+
+As duas features foram implementadas após a autorização “faça”. [Capturas e verificação atuais](../docs/features/F05-paredes/README.md). DEC-75 autoriza publicar o incremento e encerrar as issues concluídas; avaliação visual humana e merge do PR #11 permanecem separados dessa conclusão técnica.
