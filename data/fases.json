@@ -7,7 +7,7 @@
       5,
       10
     ],
-    "patience": 40,
+    "patience": 60,
     "cap": 4,
     "duration": 180,
     "goal": 500,
@@ -36,7 +36,7 @@
       2,
       7
     ],
-    "patience": 30,
+    "patience": 60,
     "cap": 5,
     "duration": 180,
     "goal": 700,
@@ -66,7 +66,7 @@
       2,
       5
     ],
-    "patience": 23,
+    "patience": 60,
     "cap": 6,
     "duration": 180,
     "goal": 900,
@@ -96,7 +96,7 @@
       1.5,
       4
     ],
-    "patience": 18,
+    "patience": 60,
     "cap": 6,
     "duration": 240,
     "goal": 1200,

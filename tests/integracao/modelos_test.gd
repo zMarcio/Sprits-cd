@@ -54,11 +54,11 @@ func run_tests() -> void:
 		enade_state.discard(0)
 	var id: int = state.spawn(0,"medicina","kit_medicina")
 	state.tick(2)
-	check(state.students[id].patience==40,"ALU: caminhada não consome paciência")
+	check(state.students[id].patience==60,"ALU: caminhada não consome paciência")
 	state.arrive(id)
 	state.students[id].anxious=false
 	state.tick(1)
-	check(state.students[id].patience==39,"ALU: espera consome taxa normal")
+	check(state.students[id].patience==59,"ALU: espera consome taxa normal")
 	state.points=50
 	state.combo=4
 	state.hands[0]="kit_direito"
@@ -102,7 +102,17 @@ func run_tests() -> void:
 	state=make_round()
 	state.combo=99;id=state.spawn(0,"direito","kit_direito");state.arrive(id)
 	state.students[id].patience=20;state.hands[0]="kit_direito";state.deliver(0,0)
-	check(state.points==125,"CAM: bônus limitado a 15% e paciência proporcional")
+	check(state.points==122,"CAM: bônus limitado a 15% e paciência proporcional")
+	state=make_round()
+	id=state.spawn(0,"medicina","kit_medicina");state.arrive(id)
+	state.remaining=31
+	state.tick(1)
+	check(state.students[id].patience==29 and state.students[id].patience_limit==30,"ALU: paciência cai para 30 nos últimos 30 segundos")
+	var late_id: int=state.spawn(1,"direito","kit_direito")
+	check(state.students[late_id].patience==30 and state.students[late_id].patience_limit==30,"ALU: chegada tardia inicia com 30 segundos")
+	state=make_round(0,true)
+	id=state.spawn(0,"medicina","kit_medicina")
+	check(state.students[id].patience==60,"ALU: modo tranquilo mantém 60 segundos")
 	state.points=500;state.check_goal();state.points=400;state.remaining=.01;state.tick(.02)
 	check(state.passed and not state.active,"CAM: aprovação memorizada até terminar pelo relógio")
 	var frozen_points: int=state.points

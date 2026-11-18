@@ -531,8 +531,7 @@ func _sync_students(delta: float) -> void:
 		if not round_state.students.has(id):
 			actor.departing = true
 			actor.anxious = false
-			var exit := Vector2(-64,144) if actor.position.x < 576 else Vector2(1216,144)
-			actor.path = navigation.path(actor.position,exit)
+			actor.path = Layout.exit_path(actor.position)
 			exiting.append(actor)
 			actors.erase(id)
 			continue
@@ -566,7 +565,8 @@ func _nearest_target(player: CharacterBody2D) -> Dictionary:
 	var distance: float = player.interaction_range
 	for target in targets:
 		var current := player.position.distance_to(target.position)
-		if current < distance:
+		var limit: float = player.pickup_range if target.kind == "source" else player.interaction_range
+		if current < distance and current < limit:
 			distance = current
 			closest = target
 	return closest
@@ -629,7 +629,8 @@ func _resolve_gesture(verb: String, player: CharacterBody2D, target: Dictionary,
 			return ""
 		round_state.discard(id)
 		return "discard"
-	if target.is_empty() or player.position.distance_to(target.position) > player.interaction_range:
+	var interaction_limit: float = player.pickup_range if target.get("kind", "") == "source" else player.interaction_range
+	if target.is_empty() or player.position.distance_to(target.position) > interaction_limit:
 		_event("error","Aproxime-se de uma bancada, mesa ou janela.")
 		return "error"
 	if verb == "encaminhar":

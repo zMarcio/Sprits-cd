@@ -7,6 +7,7 @@ const Controls = preload("res://scripts/jogador/controles.gd")
 @export var player_id: int = 1
 @export var speed: float = 170.0
 @export var interaction_range: float = 76.0
+@export var pickup_range: float = 60.0
 var input_device: int = -1
 var appearance: String = "menino"
 var enabled := true

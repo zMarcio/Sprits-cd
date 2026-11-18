@@ -28,7 +28,7 @@ func display_state() -> String:
 	if state.queues[queue_index].is_empty():return "SEM ALUNOS"
 	var student:Dictionary=state.students[state.queues[queue_index][0]]
 	if not student.get("ready_for_delivery",false):return "A CAMINHO"
-	if state.health_enabled and state.phase.id>=1 and student.patience/state.phase.patience<=state.critical_fraction:return "ACOLHER"
+	if state.health_enabled and state.phase.id>=1 and student.patience/float(student.get("patience_limit",state.phase.patience))<=state.critical_fraction:return "ACOLHER"
 	return "ENTREGAR"
 func _draw() -> void:
 	if game==null or game.round_state==null:return

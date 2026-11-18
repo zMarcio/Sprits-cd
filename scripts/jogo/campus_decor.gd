@@ -8,6 +8,18 @@ static func box(c:CanvasItem,r:Rect2,color:Color,radius:int=6,border:Color=Color
 		s.border_color=border
 		s.set_border_width_all(2)
 	c.draw_style_box(s,r)
+static func draw_doors(c:CanvasItem,font:Font) -> void:
+	# Entrada ao norte e saída na parede lateral, alinhadas aos pontos de navegação.
+	box(c,Rect2(542,126,68,42),Color("173c47"),5,Color("233449"))
+	box(c,Rect2(550,132,52,34),Color("c58d53"),3,Color("f0d39b"))
+	box(c,Rect2(556,136,40,30),Color("76543f"),2)
+	c.draw_circle(Vector2(590,151),2,Color("f5d77e"))
+	c.draw_string(font,Vector2(552,122),"ENTRADA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f5e7c3"))
+	box(c,Rect2(1080,448,34,64),Color("173c47"),5,Color("233449"))
+	box(c,Rect2(1086,454,24,52),Color("c58d53"),3,Color("f0d39b"))
+	box(c,Rect2(1090,460,18,40),Color("76543f"),2)
+	c.draw_circle(Vector2(1094,480),2,Color("f5d77e"))
+	c.draw_string(font,Vector2(1051,440),"SAÍDA →",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f5e7c3"))
 static func plant(c:CanvasItem,r:Rect2,flowers:bool=false) -> void:
 	var center:=r.get_center()
 	c.draw_circle(center+Vector2(3,4),r.size.x*.43,Color(0,0,0,.15))

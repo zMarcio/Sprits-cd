@@ -34,6 +34,8 @@ Menu → Jogar → escolher modo, protagonistas e dispositivos → mapa → Bibl
 
 As regras aprovadas continuam em `decisions.md`. Foram necessários estes ajustes técnicos onde a revisão deixou lacunas; são configuráveis e não são apresentados como decisões previamente aprovadas:
 
+A regra vigente de [DEC-87](decisions.md) usa 60 s de paciência inicial em todas as fases, reduz o limite a 30 s nos últimos 30 s da rodada Normal e restringe a coleta de componentes a 60 px. As portas central e lateral mostram o trajeto completo dos alunos. Os valores de paciência 40/30/23/18 s documentados para os primeiros testes foram substituídos nessa versão.
+
 - `data/ajustes.json`: pressão longa de 0,4 s e empurrão do vento de 55 px/s, contra velocidade base 170 px/s.
 - Vento troca dois componentes uma vez no início de cada rajada; mudar a direção não troca novamente os componentes. Interações do passo são resolvidas antes das trocas, sem operações parciais.
 - Acolhimento: habilitado do Parque/Praça em diante, para o primeiro aluno da fila que já chegou e tem até 20% da paciência; concede 25 pontos, não conta abandono e não aumenta nem zera combo. Usa Espaço/Ctrl direito/Y. Critério e valor são **provisórios para sua avaliação**.

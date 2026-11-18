@@ -37,6 +37,10 @@ func run_tests() -> void:
 	var student: Dictionary=state.students[first]
 	var recipe: Dictionary=state.catalog.recipe_for(student.kit)
 	var player=game.players[0]
+	player.position=game.source_position(0)-Vector2(0,65)
+	check(game._nearest_target(player).get("kind", "")!="source","INV: item fora do alcance reduzido")
+	player.position=game.source_position(0)-Vector2(0,55)
+	check(game._nearest_target(player).get("kind", "")=="source","INV: item próximo permanece acessível")
 	for ingredient in recipe.ingredients:
 		var source: int=state.sources.find(ingredient)
 		player.position=game.source_position(source)-Vector2(0,35)
@@ -54,6 +58,16 @@ func run_tests() -> void:
 	player.position=game.SPOTS[student.queue]+Vector2(0,20)
 	game._action_pressed(player,"interagir",Time.get_ticks_usec());game._flush_requests()
 	check(state.served==1 and state.hands[0].is_empty() and not state.students.has(first),"E2E: kit entregue ao primeiro aluno")
+	game._sync_students(0)
+	check(not game.exiting.is_empty() and game.exiting[0].path[-1]==game.Layout.EXIT_OUTER,"NAV: aluno entregue caminha até a porta lateral")
+	var departing_actor: Node2D=game.exiting[0]
+	var animated_sideways := false
+	for step in 200:
+		var previous_x: float=departing_actor.position.x
+		if departing_actor.advance(0.05):break
+		if departing_actor.position.x > previous_x + 0.1 and departing_actor.sprite.animation == "walk_down":
+			animated_sideways = true
+	check(animated_sideways and departing_actor.position.distance_to(game.Layout.EXIT_OUTER)<1,"NAV: saída mantém caminhada animada até a porta")
 	initial=state.remaining
 	var position: Vector2=player.position
 	game.show_pause();await frames(30)

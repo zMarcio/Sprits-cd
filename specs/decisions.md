@@ -404,3 +404,9 @@ Em 18/11/2026, Huan pediu que o acabamento dos botões do mapa chegasse às outr
 Barlow, Barlow SemiBold e Barlow Condensed Bold acompanham o projeto sob SIL Open Font License 1.1. Os arquivos e a licença estão em `assets/ui/fontes/`. A família vem do [projeto Barlow](https://github.com/jpt/barlow).
 
 No Godot 4.7.1 para Windows, o roteiro gráfico em 1920 × 1080 passou em 235 verificações, incluindo 156 ocorrências de bilhetes e as quatro fases nas escalas 100%, 125% e 150%. As suítes de opções, campanha e atendimento passaram em 206 verificações. Os ensaios usaram progresso temporário e teclado simulado. A avaliação humana e o gamepad físico ficam pendentes.
+
+## DEC-87 — Entrada, saída, paciência e coleta na branch Eugenio
+
+Em 18/11/2026, Eugenio pediu para incorporar à sua branch o trabalho mais recente de `trabalho-finan`, junto aos ajustes de movimentação e tempo já solicitados, e diminuir o alcance para pegar componentes. Os alunos entram pela porta central e, após atendimento ou abandono, caminham pelo corredor superior e pela lateral direita até a porta de saída visível. Na caminhada horizontal, o sprite usa a animação frontal espelhada conforme a direção; o pool restaura a orientação ao reutilizar o aluno.
+
+O tempo individual de paciência é 60 s em todas as fases. Quando faltam 30 s ou menos no relógio da rodada Normal, a paciência restante de cada aluno é limitada a 30 s, e os novos alunos chegam com 30 s. A barra, o acolhimento e o bônus de entrega usam o limite individual vigente. O Modo Tranquilo conserva 60 s de base e sua taxa de consumo reduzida, pois não tem cronômetro de rodada. A coleta de componentes exige distância inferior a 60 px; mesas e janelas mantêm o alcance de 76 px. Esta decisão substitui os valores de teste de paciência de DEC-31 e ALU-04 na campanha atual. Os testes de modelo e cena passaram no Godot 4.7.2 para Windows; a avaliação visual humana permanece pendente.
