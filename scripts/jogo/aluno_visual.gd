@@ -34,6 +34,8 @@ func configure(id: int, profile: String, is_anxious: bool) -> void:
 	path.clear()
 	destination = Vector2(INF, INF)
 	visible = true
+	sprite.flip_h = false
+	sprite.speed_scale = 1.0
 	var variants:Array=VARIANTS.get(profile,[PROFILES.get(profile,"13_praca_cartilha")])
 	visual_folder=variants[posmod(id-1,variants.size())]
 	sprite.sprite_frames = load("res://personagens/%s/animacoes.tres" % visual_folder)
@@ -57,15 +59,22 @@ func advance(delta: float) -> bool:
 		budget -= step
 		if step >= distance:
 			path.pop_front()
-	if motion.y < -0.1:
+	if absf(motion.x) > absf(motion.y):
+		facing = "down"
+		sprite.flip_h = motion.x < 0
+	elif motion.y < -0.1:
 		facing = "up"
+		sprite.flip_h = false
 	elif motion.y > 0.1:
 		facing = "down"
+		sprite.flip_h = false
 	var walking := position.distance_squared_to(previous) > 0.01
-	sprite.play(("walk_" if walking else "idle_") + facing)
-	sprite.speed_scale = clampf(speed / 145.0, 0.65, 1.25)
+	var animation_name := ("walk_" if walking else "idle_") + facing
+	if sprite.animation != animation_name or not sprite.is_playing():
+		sprite.play(animation_name)
+	sprite.speed_scale = 1.25 if departing else clampf(speed / 145.0, 0.65, 1.25)
 	var wave := sin(reaction_left / 0.55 * PI)
-	sprite.rotation = 0 if reduced else (sin(phase_time * 7.0) * 0.025 if anxious else motion.x * 0.045)
+	sprite.rotation = 0 if reduced else (sin(phase_time * 7.0) * 0.025 if anxious else motion.x * 0.045) + (0.06 * signf(motion.x) if departing and absf(motion.x) > absf(motion.y) else 0.0)
 	sprite.position.y = 0 if reduced else (-absf(sin(phase_time * 15.0)) * 1.3 if walking else sin(phase_time * 2.3) * 0.38) - wave * 4.0
 	queue_redraw()
 	return path.is_empty()

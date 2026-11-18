@@ -17,6 +17,15 @@ func text(canvas:CanvasItem,value:String,at:Vector2,size:int=16,color:Color=CREA
 func image(canvas:CanvasItem,id:String,rect:Rect2) -> void:
 	var texture:Texture2D=game.icon(id)
 	if texture!=null:canvas.draw_texture_rect(texture,rect,false)
+func _draw_route(points: PackedVector2Array) -> void:
+	for i in range(points.size() - 1):
+		var start: Vector2 = points[i]
+		var direction: Vector2 = (points[i + 1] - start).normalized()
+		for step in range(0, int(start.distance_to(points[i + 1])), 12):
+			draw_circle(start + direction * step, 3, Color("e39b22"))
+	var direction: Vector2 = (points[-1] - points[-2]).normalized()
+	var wing: Vector2 = direction.orthogonal() * 7
+	draw_colored_polygon(PackedVector2Array([points[-1], points[-1] - direction * 12 + wing, points[-1] - direction * 12 - wing]), Color("e39b22"))
 func _draw() -> void:
 	if game==null or not is_instance_valid(game.hud):return
 	var frame: Rect2 = game.display_area()
@@ -40,6 +49,11 @@ func _draw() -> void:
 	for prop in Layout.props(game.selected_phase):Decor.draw_prop(self,prop,theme)
 	# Parede revestida e balcão compartilham a arte do passa-pratos visto de cima.
 	Wall.draw(self,game.icon(Wall.TEXTURE))
+	Decor.draw_doors(self, font)
+	for q in 3:
+		var target := Vector2(Layout.SPOTS[q].x, 184)
+		_draw_route(PackedVector2Array([Vector2(576, 166), Vector2(576, 180), Vector2(target.x, 180), target]))
+	_draw_route(PackedVector2Array([Vector2(1060, 170), Vector2(1120, 170), Vector2(1120, 480), Layout.EXIT_OUTER]))
 	Avisos.feedback(self,self)
 	for i in game.round_state.tables.size():
 		text(self,"MESA %d"%(i+1),game.table_position(i)+Vector2(-31,-34),10,INK)

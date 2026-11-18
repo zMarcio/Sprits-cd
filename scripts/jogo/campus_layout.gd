@@ -3,8 +3,15 @@ extends RefCounted
 const VIEW := Rect2(0,0,1152,720)
 const WORK := Rect2(48,320,1056,300)
 const SPOTS := [Vector2(144,350),Vector2(496,350),Vector2(848,350)]
-const SPAWNS := [Vector2(-64,144),Vector2(1216,144),Vector2(576,-64),Vector2(192,-64)]
+const ENTRANCE := Vector2(576,144)
+const EXIT_INNER := Vector2(1104,480)
+const EXIT_OUTER := Vector2(1110,480)
+const SPAWNS := [Vector2(576,96)]
 const QUEUE_STEP := 56.0
+
+static func exit_path(start: Vector2) -> Array[Vector2]:
+	# O corredor da fila segue pela borda superior e desce pela lateral visível.
+	return [Vector2(start.x,170),Vector2(1120,170),Vector2(1120,480),EXIT_OUTER]
 
 static func queue_position(queue: int, index: int) -> Vector2:
 	return Vector2(SPOTS[queue].x+index*QUEUE_STEP,276)
@@ -55,7 +62,7 @@ static func props(index:int) -> Array:
 			{"kind":"flowers","rect":Rect2(96,532,48,40),"solid":true},
 			{"kind":"flowers","rect":Rect2(1016,528,48,40),"solid":true}]
 static func walls() -> Array[Rect2]:
-	return [Rect2(48,320,1056,34),Rect2(48,608,1056,12),Rect2(48,320,12,300),Rect2(1092,320,12,300)]
+	return [Rect2(48,320,1056,34),Rect2(48,608,1056,12),Rect2(48,320,12,300),Rect2(1092,320,12,128),Rect2(1092,512,12,108)]
 static func solids(index:int,cooperative:bool,groups:Array) -> Array[Rect2]:
 	var result:Array[Rect2]=walls()
 	for i in (2 if cooperative else 1):result.append(table_rect(i,cooperative))

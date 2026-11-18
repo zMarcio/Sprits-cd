@@ -152,7 +152,7 @@ static func draw_student(board: Node2D, canvas: CanvasItem, student: Dictionary,
 	var r := student_rect(actor.position)
 	if r.position.y < 129 or r.position.x < 4 or r.end.x > 1148:
 		return
-	var ratio := clampf(student.patience / state.phase.patience, 0.0, 1.0)
+	var ratio := clampf(student.patience / float(student.get("patience_limit", state.phase.patience)), 0.0, 1.0)
 	var colorblind: bool = game.store.options.colorblind
 	var bar := Color("287c57") if not colorblind else Color("206d99")
 	if ratio < 0.40:

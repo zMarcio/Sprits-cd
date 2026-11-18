@@ -34,6 +34,7 @@ var source_groups: Array = []
 var health_enabled := true
 var critical_fraction := 0.2
 var referral_points := 25
+const LATE_ROUND_SECONDS := 30.0
 
 func setup(data: Dictionary, quiet: bool, cooperative: bool, random_seed: int = -1) -> void:
 	var tuning = JSON.parse_string(FileAccess.get_file_as_string("res://data/ajustes.json"))
@@ -67,6 +68,10 @@ func tick(delta: float) -> void:
 	elapsed += delta
 	if not tranquil:
 		remaining = maxf(0, remaining - delta)
+		if remaining <= LATE_ROUND_SECONDS:
+			for student in students.values():
+				student.patience = minf(student.patience, LATE_ROUND_SECONDS)
+				student.patience_limit = minf(float(student.get("patience_limit", phase.patience)), LATE_ROUND_SECONDS)
 		if remaining <= 0:
 			finish()
 			return
@@ -128,7 +133,8 @@ func spawn(queue: int, profile: String = "", kit: String = "") -> int:
 		return -1
 	var id := next_id
 	next_id += 1
-	students[id] = {"id":id, "profile":profile, "kit":kit, "queue":queue, "waiting":false, "ready_for_delivery":false, "patience":float(phase.patience), "anxious":profile == "padrao" and rng.randf() < float(phase.anxiety)}
+	var patience_limit: float = LATE_ROUND_SECONDS if not tranquil and remaining <= LATE_ROUND_SECONDS else float(phase.patience)
+	students[id] = {"id":id, "profile":profile, "kit":kit, "queue":queue, "waiting":false, "ready_for_delivery":false, "patience":patience_limit, "patience_limit":patience_limit, "anxious":profile == "padrao" and rng.randf() < float(phase.anxiety)}
 	queues[queue].append(id)
 	arrival_due = rng.randf_range(phase.arrival[0], phase.arrival[1])
 	return id
@@ -216,7 +222,7 @@ func deliver(player: int, queue: int) -> bool:
 		combo = 0
 		event.emit("error", "Pedido diferente: −10 pontos, combo zerado. Kit preservado.")
 		return false
-	var earned := roundi(100 * (1 + mini(combo, 15) * 0.01) + 20 * clampf(student.patience / phase.patience, 0, 1))
+	var earned := roundi(100 * (1 + mini(combo, 15) * 0.01) + 20 * clampf(student.patience / float(student.get("patience_limit", phase.patience)), 0, 1))
 	hands[player] = ""
 	remove_student(student.id)
 	points += earned
@@ -232,7 +238,7 @@ func refer(queue: int) -> bool:
 	if not active or not health_enabled or int(phase.id) < 1 or queues[queue].is_empty():
 		return false
 	var student: Dictionary = students[queues[queue][0]]
-	if not student.waiting or not student.get("ready_for_delivery",false) or student.patience <= 0 or student.patience / phase.patience > critical_fraction:
+	if not student.waiting or not student.get("ready_for_delivery",false) or student.patience <= 0 or student.patience / float(student.get("patience_limit", phase.patience)) > critical_fraction:
 		event.emit("error", "Encaminhamento disponível apenas no primeiro aluno em estado crítico.")
 		return false
 	remove_student(student.id)
