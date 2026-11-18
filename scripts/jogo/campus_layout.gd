@@ -30,10 +30,10 @@ static func table_rect(index:int,cooperative:bool) -> Rect2:
 	return Rect2(table_position(index,cooperative)-Vector2(60,26),Vector2(120,52))
 static func theme(index:int) -> Dictionary:
 	return [
-		{"name":"BIBLIOTECA CENTRAL","floor":"d8c8a2","tile":"c7b690","wall":"375b72","accent":"6fb9d0","light":"f4e9c9"},
-		{"name":"PARQUE ESPORTIVO","floor":"c8bea4","tile":"b4ad95","wall":"365f5b","accent":"ffce75","light":"e1ead0"},
-		{"name":"ESPAÇO CULTURAL","floor":"ce9875","tile":"bb8666","wall":"704e47","accent":"f8c06e","light":"efcf9b"},
-		{"name":"FESTIVAL NO CAMPUS","floor":"d8c9ab","tile":"c4b695","wall":"526d64","accent":"f1c66d","light":"f5e8c5"}
+		{"name":"BIBLIOTECA CENTRAL","floor":"cbb289","tile":"b59a70","wall":"254968","accent":"5ec4de","light":"f4e9c9"},
+		{"name":"PARQUE ESPORTIVO","floor":"b8c2ae","tile":"9fac96","wall":"2d5a4c","accent":"f7c65f","light":"e3efd2"},
+		{"name":"ESPAÇO CULTURAL","floor":"c98762","tile":"b06f4c","wall":"613942","accent":"f6b36b","light":"f3d2a2"},
+		{"name":"FESTIVAL NO CAMPUS","floor":"cfc0a1","tile":"b8a786","wall":"325358","accent":"ffd166","light":"f7ebd0"}
 	][index]
 static func props(index:int) -> Array:
 	match index:
