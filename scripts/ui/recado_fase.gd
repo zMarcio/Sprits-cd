@@ -1,5 +1,5 @@
 extends Control
-## Recado breve antes da rodada, com guia opcional e ações sempre visíveis.
+## Recado breve antes da rodada, com guia opcional, vignette de foco e ações sempre visíveis.
 signal start_requested
 signal map_requested
 
@@ -7,7 +7,7 @@ const Visual = preload("res://scripts/ui/festival_estilo.gd")
 const Attendance = preload("res://scripts/ui/atendimento_hud.gd")
 const PORTRAIT = preload("res://personagens/03_chanceler/frente_parado.tres")
 const CARD_WIDTH := 734.0
-const CARD_MARGIN := 12
+const CARD_MARGIN := 14
 const MESSAGE_WIDTH := CARD_WIDTH - 2 * CARD_MARGIN - 104
 const GUIDE_WIDTH := CARD_WIDTH - 2 * CARD_MARGIN - 24
 const VIEW_SIZE := Vector2(1152, 720)
@@ -23,16 +23,24 @@ var guide: VBoxContainer
 var guide_button: Button
 var start_button: Button
 var design: Control
+var backdrop: ColorRect
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop = ColorRect.new()
+	backdrop.color = Color(0.03, 0.08, 0.12, 0.36)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
 	design = Control.new()
 	design.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(design)
 	var palette := Attendance.palette(int(phase.id))
 	card = PanelContainer.new()
 	card.custom_minimum_size.x = CARD_WIDTH
-	card.add_theme_stylebox_override("panel", Visual.box(Color("122b40"), palette[1], CARD_MARGIN))
+	var card_style := Visual.box(Color("10283b"), palette[1], CARD_MARGIN)
+	card_style.shadow_size = 10
+	card_style.shadow_color = Color(0.01, 0.03, 0.06, 0.52)
+	card.add_theme_stylebox_override("panel", card_style)
 	design.add_child(card)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 8)
@@ -55,7 +63,7 @@ func _build_message(body: VBoxContainer, accent: Color) -> void:
 	body.add_child(row)
 	var pass_photo := PanelContainer.new()
 	pass_photo.custom_minimum_size = Vector2(88, 102)
-	pass_photo.add_theme_stylebox_override("panel", Visual.box(Color("244a60"), accent.darkened(0.36), 6))
+	pass_photo.add_theme_stylebox_override("panel", Visual.box(Color("204459"), accent, 6))
 	row.add_child(pass_photo)
 	var portrait := TextureRect.new()
 	portrait.texture = PORTRAIT
@@ -70,7 +78,7 @@ func _build_message(body: VBoxContainer, accent: Color) -> void:
 	var envelope := HBoxContainer.new()
 	envelope.add_theme_constant_override("separation", 8)
 	message.add_child(envelope)
-	_add_line(envelope, "RECADO DO CHANCELER", 11, accent, 240)
+	_add_line(envelope, "RECADO DO CHANCELER", 11, Visual.GOLD, 240)
 	var limit := "Sem cronômetro" if tranquil else "%d min" % int(float(phase.duration) / 60.0)
 	var goal := _add_line(envelope, "%d pontos  ·  %s" % [phase.goal, limit], 12, accent, MESSAGE_WIDTH - 248)
 	goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -79,7 +87,7 @@ func _build_message(body: VBoxContainer, accent: Color) -> void:
 
 func _build_guide(body: VBoxContainer, accent: Color) -> void:
 	var fold := PanelContainer.new()
-	fold.add_theme_stylebox_override("panel", Visual.box(Color("18394d"), accent.darkened(0.50), 12))
+	fold.add_theme_stylebox_override("panel", Visual.box(Color("18394d"), accent.darkened(0.45), 12))
 	body.add_child(fold)
 	guide = VBoxContainer.new()
 	guide.add_theme_constant_override("separation", 5)
@@ -135,12 +143,14 @@ func _measure_card() -> void:
 	_position_card()
 
 func _position_card() -> void:
-	card.position = Vector2((VIEW_SIZE.x - CARD_WIDTH) * 0.5, VIEW_SIZE.y - card.size.y - 27.0)
+	card.position = Vector2((VIEW_SIZE.x - CARD_WIDTH) * 0.5, VIEW_SIZE.y - card.size.y - 36.0)
 
 func _fit() -> void:
 	if not is_inside_tree():
 		return
 	size = get_viewport_rect().size
+	if is_instance_valid(backdrop):
+		backdrop.size = size
 	var ratio := minf(size.x / VIEW_SIZE.x, size.y / VIEW_SIZE.y)
 	design.scale = Vector2.ONE * ratio
 	design.position = (size - VIEW_SIZE * ratio) * 0.5

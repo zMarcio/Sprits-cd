@@ -21,11 +21,13 @@ func _draw_route(points: PackedVector2Array) -> void:
 	for i in range(points.size() - 1):
 		var start: Vector2 = points[i]
 		var direction: Vector2 = (points[i + 1] - start).normalized()
-		for step in range(0, int(start.distance_to(points[i + 1])), 12):
-			draw_circle(start + direction * step, 3, Color("e39b22"))
+		for step in range(0, int(start.distance_to(points[i + 1])), 16):
+			var pt := start + direction * step
+			draw_circle(pt, 3.4, Color(0.05, 0.12, 0.18, 0.48))
+			draw_circle(pt, 2.3, Color("f6c453", 0.85))
 	var direction: Vector2 = (points[-1] - points[-2]).normalized()
-	var wing: Vector2 = direction.orthogonal() * 7
-	draw_colored_polygon(PackedVector2Array([points[-1], points[-1] - direction * 12 + wing, points[-1] - direction * 12 - wing]), Color("e39b22"))
+	var wing: Vector2 = direction.orthogonal() * 6.5
+	draw_colored_polygon(PackedVector2Array([points[-1], points[-1] - direction * 11 + wing, points[-1] - direction * 11 - wing]), Color("f6c453", 0.92))
 func _draw() -> void:
 	if game==null or not is_instance_valid(game.hud):return
 	var frame: Rect2 = game.display_area()
@@ -38,10 +40,16 @@ func _draw() -> void:
 	var accent:=Color(theme.accent)
 	var background: Texture2D = game.icon(game.phases[game.selected_phase].background)
 	Screen.draw_cover(self, background, frame)
-	draw_rect(frame, Color(0.03, 0.08, 0.08, 0.12))
-	if background!=null:draw_texture_rect_region(background,Rect2(frame.position.x,80,frame.size.x,77),Layout.background_panorama(game.selected_phase))
+	draw_rect(frame, Color(0.03, 0.07, 0.11, 0.18))
 	Ambiente.frontage(self,game.selected_phase)
 	Ambiente.queues(self,game.selected_phase)
+
+	# Sombra externa projetada pela arena e pelo balcão sobre o cenário de fundo.
+	var arena_bounds := Rect2(44, 292, 1064, 332)
+	Decor.box(self, arena_bounds.grow(14), Color(0.02, 0.05, 0.08, 0.22), 18)
+	Decor.box(self, arena_bounds.grow(6), Color(0.03, 0.07, 0.11, 0.36), 14)
+	Decor.box(self, Layout.WORK.grow(3), Color(theme.wall).darkened(0.35), 10)
+
 	# Espaço do jogador, mobiliário e colisões usam uma planta única.
 	Decor.box(self,Layout.WORK,Color(theme.floor),8)
 	Decor.floor_pattern(self,Rect2(60,332,1032,276),theme,game.selected_phase)
@@ -52,11 +60,13 @@ func _draw() -> void:
 	Decor.draw_doors(self, font)
 	for q in 3:
 		var target := Vector2(Layout.SPOTS[q].x, 184)
-		_draw_route(PackedVector2Array([Vector2(576, 166), Vector2(576, 180), Vector2(target.x, 180), target]))
-	_draw_route(PackedVector2Array([Vector2(1060, 170), Vector2(1120, 170), Vector2(1120, 480), Layout.EXIT_OUTER]))
+		_draw_route(PackedVector2Array([Vector2(576, 166), Vector2(576, 171), Vector2(target.x, 171), target]))
+	_draw_route(PackedVector2Array([Vector2(1060, 171), Vector2(1120, 171), Vector2(1120, 480), Layout.EXIT_OUTER]))
 	Avisos.feedback(self,self)
 	for i in game.round_state.tables.size():
-		text(self,"MESA %d"%(i+1),game.table_position(i)+Vector2(-31,-34),10,INK)
+		var tpos: Vector2 = game.table_position(i)
+		Decor.box(self, Rect2(tpos + Vector2(-30, -45), Vector2(60, 16)), Color("132d3e", 0.85), 6, accent.darkened(0.2))
+		text(self,"MESA %d"%(i+1),tpos+Vector2(-21,-33),10,CREAM)
 	if game.selected_phase==3:
 		for j in 25:
 			var x:=66+j*42
@@ -95,9 +105,33 @@ func draw_hud(canvas:CanvasItem) -> void:
 	for id in game.actors:
 		if state.students.has(id):
 			Atendimento.draw_student(self,canvas,state.students[id],game.actors[id])
-	canvas.draw_rect(Rect2(frame.position.x, 674, frame.size.x, frame.end.y - 674), Color("102c3a"))
+	canvas.draw_rect(Rect2(frame.position.x, 670, frame.size.x, frame.end.y - 670), Color("0d2335"))
+	canvas.draw_line(Vector2(frame.position.x, 670), Vector2(frame.end.x, 670), Color("3c6478"), 2)
 	for i in game.players.size():
 		_draw_player_panel(canvas,i,targets[i])
+	if game.players.size() == 1:
+		_draw_recipe_strip(canvas)
+
+func _draw_recipe_strip(canvas: CanvasItem) -> void:
+	var state = game.round_state
+	var recipes: Array = state.available_recipes
+	var x := 592.0
+	FestivalHUD.ticket(canvas, Rect2(x, 674, 544, 43), Color("142b46"), Color("5a8799"))
+	text(canvas, "RECEITAS:", Vector2(x + 12, 700), 10, Color("ffd36a"))
+	var count := mini(recipes.size(), 4)
+	var step := 112.0 if count <= 3 else 108.0
+	for r_idx in count:
+		var rec: Dictionary = recipes[r_idx]
+		var rx := x + 78.0 + r_idx * step
+		Decor.box(canvas, Rect2(rx, 679, 28, 32), Color("fff4d6"), 4, Color("ffd36a"))
+		image(canvas, rec.id, Rect2(rx + 2, 681, 24, 24))
+		var ing: Array = rec.get("ingredients", [])
+		for k in ing.size():
+			var ix := rx + 31.0 + k * 21.0
+			Decor.box(canvas, Rect2(ix, 685, 19, 20), Color("24445c"), 3, Color("689aad"))
+			image(canvas, ing[k], Rect2(ix + 1, 686, 17, 17))
+	if recipes.size() > 4:
+		text(canvas, "+%d (Esc)" % (recipes.size() - 4), Vector2(x + 488, 700), 9, Color("b9d4cc"))
 
 func bubble_rect(position:Vector2) -> Rect2:
 	return Atendimento.student_rect(position)

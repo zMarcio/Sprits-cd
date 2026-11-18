@@ -53,6 +53,8 @@ static func feedback(board: Node2D, canvas: CanvasItem) -> void:
 		tint = Color("ffb9da") if game.store.options.colorblind else Color("ffc09a")
 	elif has_feedback and game.feedback_kind in ["goal", "correct", "health", "craft"]:
 		tint = UI.GOLD
-	var r := Rect2(220, 631, 712, 33) if has_feedback else Rect2(405, 631, 342, 33)
-	UI.plate(canvas, r, Color("143344"), tint.darkened(0.35), 9, 1)
-	UI.centered(board, canvas, value, r.grow(-12), r.position.y + 22, 11, Color("fff4d4"))
+	var r := Rect2(220, 629, 712, 34) if has_feedback else Rect2(376, 629, 400, 34)
+	UI.plate(canvas, Rect2(r.position + Vector2(0, 3), r.size), Color(0.02, 0.05, 0.08, 0.45), Color.TRANSPARENT, 11, 0)
+	UI.plate(canvas, r, Color("0f2b3c"), tint, 11, 2)
+	canvas.draw_circle(r.position + Vector2(16, 17), 4.0, tint, true, -1.0, true)
+	UI.centered(board, canvas, value, Rect2(r.position + Vector2(26, 0), Vector2(r.size.x - 38, r.size.y)), r.position.y + 22, 11, Color("fff4d4"))
