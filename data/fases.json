@@ -22,7 +22,7 @@
     "rival_away": 12,
     "anxiety": 0.1,
     "pin": "cordel",
-    "tip": "Cada viagem leva um item. Junte os componentes na mesa; segure interação para recolher o kit.",
+    "tip": "O vento espalhou os materiais. Monte os kits e entregue na janela certa.",
     "recipes": [
       "medicina",
       "direito"
@@ -51,7 +51,7 @@
     "rival_away": 10,
     "anxiety": 0.15,
     "pin": "forro",
-    "tip": "Cuide do ritmo! Os novos kits de energia e acolhimento ajudam os colegas a organizar o festival.",
+    "tip": "Prepare os kits do parque. Se a espera ficar crítica, acolha o primeiro da fila.",
     "recipes": [
       "energia",
       "antiestresse",
@@ -81,7 +81,7 @@
     "rival_away": 8,
     "anxiety": 0.2,
     "pin": "renda",
-    "tip": "Cordel e forró também fazem parte do conhecimento. Observe o vento e afaste o veterano pelo balcão.",
+    "tip": "Prepare cordel e forró. Se o veterano se aproximar, afaste-o pelo balcão.",
     "recipes": [
       "cordel",
       "forro",
@@ -114,7 +114,7 @@
     "rival_away": 6,
     "anxiety": 0.25,
     "pin": "unifor",
-    "tip": "Agora você conhece o campus. Reúna os kits, acolha os colegas e faça o festival acontecer!",
+    "tip": "Os pedidos de todo o campus se encontram aqui. Confira o kit de cada fila antes de entregar.",
     "recipes": [
       "medicina",
       "direito",

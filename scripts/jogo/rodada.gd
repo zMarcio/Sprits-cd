@@ -201,7 +201,7 @@ func take(player: int, table: int, expected: String) -> bool:
 		return false
 	hands[player] = expected
 	station.version += 1
-	event.emit("collect", "Retirado: " + catalog.name_of(expected))
+	event.emit("take", "Retirado: " + catalog.name_of(expected))
 	return true
 
 func deliver(player: int, queue: int) -> bool:

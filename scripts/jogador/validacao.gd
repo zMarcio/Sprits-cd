@@ -1,5 +1,6 @@
 extends Node2D
 ## Sala dedicada à validação humana da Spec 1, não uma fase da campanha.
+const Visual = preload("res://scripts/ui/festival_estilo.gd")
 const Player = preload("res://scripts/jogador/calouro.gd")
 const Controls = preload("res://scripts/jogador/controles.gd")
 const Router = preload("res://scripts/jogador/interacoes.gd")
@@ -41,14 +42,14 @@ func _ready() -> void:
 func _label(text: String, size: int = 18) -> Label:
 	var label := Label.new()
 	label.text = text
+	label.add_theme_font_override("font", Visual.Type.DISPLAY if size >= 20 else Visual.Type.BODY)
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", Color("e6eeee"))
 	return label
 
-func _button(text: String, callback: Callable) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.custom_minimum_size.y = 38
+func _button(text: String, callback: Callable, icon := "back", primary := false) -> Button:
+	var button := Visual.button(text, 0.92, primary, icon)
+	button.custom_minimum_size.y = 41
 	button.pressed.connect(callback)
 	return button
 
@@ -73,7 +74,7 @@ func _build_interface() -> void:
 	var title := _label("CAMINHOS DA UNIFOR", 28)
 	title.position = Vector2(36, 22)
 	interface.add_child(title)
-	var subtitle := _label("SPEC 01  /  JOGADOR E COOPERAÇÃO LOCAL", 15)
+	var subtitle := _label("Sala de demonstração  /  Movimento e cooperação", 15)
 	subtitle.position = Vector2(36, 61)
 	interface.add_child(subtitle)
 	clock = _label("Tempo de teste: 0,0 s", 16)
@@ -90,9 +91,9 @@ func _build_interface() -> void:
 	column.add_child(_label("P1: WASD · E / Q / Espaço\nP2: setas · Enter\nShift dir. / Ctrl dir.\n\nGamepad: analógico / direcional\nA: interagir · X: devolver\nY: encaminhar", 14))
 	status = _label("", 14)
 	column.add_child(status)
-	column.add_child(_button("Pausar / Retomar (Esc)", _toggle_pause))
-	column.add_child(_button("Reabrir sala / manter aparência", _reload_room))
-	column.add_child(_button("Alterar seleção", _return_to_setup))
+	column.add_child(_button("Pausa (Esc)", _toggle_pause, "pause"))
+	column.add_child(_button("Reabrir sala", _reload_room, "retry"))
+	column.add_child(_button("Alterar seleção", _return_to_setup, "options"))
 	# As setas/Enter de P2 não podem navegar nos botões durante gameplay.
 	for child in column.get_children():
 		if child is Button:
@@ -112,19 +113,22 @@ func _build_setup() -> void:
 	mode_picker.add_item("Cooperativo local")
 	mode_picker.select(1 if SessaoJogador.cooperative else 0)
 	mode_picker.item_selected.connect(func(_i: int): _update_setup())
+	Visual.field(mode_picker)
 	column.add_child(mode_picker)
 	appearance_picker = OptionButton.new()
 	appearance_picker.add_item("P1: menino")
 	appearance_picker.add_item("P1: menina")
 	appearance_picker.select(0 if SessaoJogador.p1_appearance == "menino" else 1)
+	Visual.field(appearance_picker)
 	column.add_child(appearance_picker)
 	for i in 2:
 		column.add_child(_label("Controle P%d" % (i + 1), 15))
 		var picker := OptionButton.new()
 		device_pickers.append(picker)
+		Visual.field(picker)
 		column.add_child(picker)
 	column.add_child(_label("Na dupla, P2 recebe a aparência restante.\nConfirme a orientação antes de mover.", 15))
-	column.add_child(_button("Preparar sala", _prepare_room))
+	column.add_child(_button("Preparar sala", _prepare_room, "play", true))
 	mode_picker.grab_focus()
 
 func _update_setup() -> void:
@@ -265,9 +269,9 @@ func _show_pause(message: String) -> void:
 	var column := VBoxContainer.new()
 	pause_panel.add_child(column)
 	column.add_child(_label(message, 16))
-	var resume := _button("Retomar", _toggle_pause)
+	var resume := _button("Retomar", _toggle_pause, "play", true)
 	column.add_child(resume)
-	column.add_child(_button("Alterar seleção", _return_to_setup))
+	column.add_child(_button("Alterar seleção", _return_to_setup, "options"))
 	resume.grab_focus()
 
 func _reload_room() -> void:

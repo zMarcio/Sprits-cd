@@ -1,4 +1,11 @@
 extends Node
+const CHARACTER_AUDIO := "res://audio/personagens/"
+const SURFACES := ["calcada", "quadra", "cultural", "praca"]
+const CHARACTER_CUES := ["collect", "take", "deposit", "craft", "correct", "health", "discard", "error"]
+var footstep_players: Array[AudioStreamPlayer] = []
+var step_samples: Array[AudioStream] = []
+var step_variant := [0, 1]
+var cue_cache: Dictionary = {}
 var music: AudioStreamPlayer
 var effects: Array[AudioStreamPlayer] = []
 var speech: AudioStreamPlayer
@@ -25,6 +32,12 @@ func _ready() -> void:
 		effect.bus = "Effects"
 		add_child(effect)
 		effects.append(effect)
+	for i in 2:
+		var shoe := AudioStreamPlayer.new()
+		shoe.bus = "Effects"
+		shoe.volume_db = -9
+		add_child(shoe)
+		footstep_players.append(shoe)
 	speech = AudioStreamPlayer.new()
 	speech.bus = "Dialogue"
 	add_child(speech)
@@ -34,15 +47,34 @@ func apply(options: Dictionary) -> void:
 	for pair in [["Music","music"],["Effects","effects"],["Dialogue","dialogue"]]:
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(pair[0]), linear_to_db(maxf(0.0001, options[pair[1]])))
 
+func prepare_footsteps(phase: int) -> void:
+	step_samples.clear()
+	step_variant = [0, 1]
+	if silent:
+		return
+	for foot in 2:
+		step_samples.append(load(CHARACTER_AUDIO + "passo_%s_%d.wav" % [SURFACES[phase], foot]))
+
+func play_footstep(index: int) -> void:
+	if silent or paused_mix or step_samples.is_empty():
+		return
+	var shoe := footstep_players[index]
+	shoe.stream = step_samples[step_variant[index]]
+	shoe.pitch_scale = 0.97 if index == 0 else 1.06
+	step_variant[index] = 1 - step_variant[index]
+	shoe.play()
+
 func play_effect(kind: String) -> void:
 	if silent:
 		return
-	var file := "res://audio/%s.wav" % kind
-	if not ResourceLoader.exists(file):
-		return
+	var file := CHARACTER_AUDIO + kind + ".wav" if kind in CHARACTER_CUES else "res://audio/%s.wav" % kind
+	if not cue_cache.has(kind):
+		if not ResourceLoader.exists(file):
+			return
+		cue_cache[kind] = load(file)
 	for effect in effects:
 		if not effect.playing:
-			effect.stream = load(file)
+			effect.stream = cue_cache[kind]
 			effect.play()
 			return
 
@@ -59,6 +91,8 @@ func pause_audio(value: bool) -> void:
 	paused_mix = value
 	for effect in effects:
 		effect.stream_paused = value
+	for shoe in footstep_players:
+		shoe.stream_paused = value
 	speech.stream_paused = value
 func _process(delta: float) -> void:
 	if is_instance_valid(music):
@@ -76,3 +110,8 @@ func _exit_tree() -> void:
 		if is_instance_valid(effect):
 			effect.stop()
 			effect.stream = null
+
+	for shoe in footstep_players:
+		if is_instance_valid(shoe):
+			shoe.stop()
+			shoe.stream = null

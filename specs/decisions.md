@@ -352,3 +352,55 @@ Em 15/11/2026 o usuário autorizou “atualize as specs do github, o que tiver e
 A01–A08 já estavam encerradas e integradas pelo PR #9; a documentação local foi sincronizada com esse estado confirmado. F01–F06 têm código/assets implementados e evidências técnicas; #10 e #12–#16 são concluídas por implementação, com PR #11 aberto para revisão. Requisitos, fontes originais e limitações de plataforma permanecem explícitos.
 
 [Verificação final](../docs/auditorias/2026-11-15/README.md): 3.484 verificações contadas, duas suítes adicionais aprovadas sem contagem estruturada e 26 capturas renderizadas/inspecionadas nas quatro fases. Nenhum bug novo confirmado nos cenários executados. Relatar um defeito antes de corrigir; não criar spec/issue de bug nem implementar correção sem aprovação do usuário. Balanceamento sob todos os eventos, aceite humano completo, Windows e gamepads físicos permanecem pendentes.
+
+## DEC-76 — Menu inicial e frente de UI/UX de Huan
+
+Em 17/11/2026 o usuário pediu um menu profissional e animado e identificou como sua parte melhorar UI/UX, textos e caminhos das fases com inspiração em Mario. O incremento [F07](features/F07-menu-inicial.md) implementa o menu usando cenário e personagens originais, foco visível, ajuda e efeitos reduzidos. Mantém o fluxo de preparação da campanha. Melhorias dos caminhos das fases são a próxima frente e não foram implementadas neste incremento. Trabalho local no branch `trabalho-finan`, sem publicação; aceite visual humano pendente.
+
+## DEC-77 — Capa em pixel art conforme referência de Huan
+
+Em 17/11/2026 o usuário enviou uma referência de menu e pediu as mesmas funcionalidades com capa animada e qualidade. A revisão de [F07](features/F07-menu-inicial.md) substitui o painel lateral da primeira proposta por campus em pixel art em tela cheia, logo contornado e botões Novo jogo/Continuar, Cooperativo local, Álbum cultural, Opções e Sair. Ajuda, progresso, avisos de save e efeitos reduzidos continuam acessíveis. A capa usa nova arte gerada com ImageGen; sprites originais são preservados. Animações em camadas são decorativas. Solo/coop abrem a preparação existente, sem apagar conquistas ou retomar rodada parcial. Trabalho local no branch `trabalho-finan`, para aceite humano, sem publicação.
+
+## DEC-78 — Lettering ilustrado do título
+
+Em 17/11/2026 o usuário pediu que o nome se aproximasse do logo pixel art de referência, com detalhes e fontes melhores. Substituir o título tipográfico por um emblema transparente ilustrado, com contornos escalonados, volume e detalhes tropicais. Implementação local em F07; a animação do logo e o fluxo funcional do menu permanecem. Procedência e prompt em `assets/ui/menu/PROMPT_LOGO.md`. Aceite visual humano pendente, sem publicação.
+
+## DEC-79 — Passeio suave e profundidade no fundo do menu
+
+Em 17/11/2026 o usuário pediu movimento lento pelos ambientes, análise das transições, suavidade, sombras e profundidade. Implementar passeio de câmera em ciclo sobre a arte da capa, com aproximações graduais, paralaxe e atmosfera leve, mantendo ações de menu estáveis. Adicionar pausa/retomada do passeio e respeitar efeitos reduzidos. A profundidade é visual em camadas 2D; não implica alterar geometrias ou navegação das fases jogáveis. Implementação e verificações locais descritas em F07; aceite humano pendente, sem publicação.
+
+## DEC-80 — Preparação visual da jornada
+
+Em 17/11/2026 o usuário enviou a tela Preparar o festival e pediu melhorias de fundo, animações, efeitos, textos e escolhas seguindo a ideia do jogo. A [F08](features/F08-preparacao-festival.md) aplica a identidade da capa à preparação: campus animado com enquadramento contínuo, modos explicados e exclusivos, prévia dos protagonistas, habilitação de P2 na dupla, seletores de controles e confirmação destacada. Escolhas não confirmadas são preservadas ao voltar das opções; conflitos continuam bloqueando a confirmação. Efeitos reduzidos mantêm apresentação estática. Esc respeita seletores abertos. Sem novas regras de gameplay, alteração das fases ou novos personagens. 56 verificações de UI passaram em Godot 4.7.1/Windows, com persistência simulada nos testes e hardware de gamepad não verificado. Implementação local no branch `trabalho-finan`, para aceite humano, sem publicação.
+
+## DEC-81 — Rota do campus e identidade do festival
+
+Em 18/11/2026 Huan pediu um mapa de progressão e uma identidade visual própria nas escolhas e no HUD. A [F09](features/F09-rota-campus.md) apresenta o percurso original Biblioteca → Parque → Espaço Cultural → Festival. A campanha conserva a verificação de conclusão anterior e o progresso separado por modo. O resultado leva à próxima parada no mapa, com caminhada e pulso de chegada. Ingressos, fichas do balcão, pins e crachás dão continuidade visual à preparação e à partida. Implementação local para avaliação.
+
+## DEC-82 — Movimento, gestos e sons dos personagens
+
+Em 18/11/2026 Huan pediu refinamento de caminhada, interações, animações, efeitos e áudio. A [F10](features/F10-personagens.md) usa a distância real para passos e poses, confirma gestos e efeitos pelo resultado das ações, anima o aluno atendido e acrescenta sons originais por ação e área. Preserva o elenco, as regras de atendimento e o controle de efeitos reduzidos. Validação local no Godot 4.7.1.
+
+## DEC-83 — Cartões, avisos e cor no atendimento
+
+Em 18/11/2026 Huan enviou uma referência da Biblioteca e pediu adaptação da interface às fases do campus. A [F11](features/F11-hud-atendimento.md) une a identificação do ponto, ocupação, kit, ingredientes e ação no cartão junto ao passa-pratos. Acrescenta paletas e bandeirolas por área, cartões dos alunos, avisos simultâneos e acabamento de luz e sombra. Esta revisão substitui a dimensão histórica de 184 × 56 do recibo da F05 por 234 × 59. A abertura do passa-pratos, as colisões e a validação da campanha conservam as medidas e regras anteriores. Quatro fases renderizadas e regressões de entrega, coleta e sobreposição aprovadas localmente.
+
+## DEC-84 — Recado breve antes de cada fase
+
+Em 18/11/2026, Huan pediu uma abertura menor e com menos leitura. O recado do Chanceler fica junto ao rodapé, traz uma instrução curta específica da fase e exibe a meta e o tempo ou o ritmo livre. O guia Como jogar começa recolhido e mostra os controles configurados dos jogadores ativos. Esc recolhe o guia antes de retornar ao mapa. O cronômetro começa com a confirmação de Começar. A revisão respeita efeitos reduzidos.
+
+No Godot 4.7.1 para Windows, as quatro fases foram verificadas em 100%, 125% e 150%. O painel fechado mede 178–238 px de altura no canvas de 720 px. Foram conferidos o foco, as teclas remapeadas, abrir e recolher o guia, voltar ao mapa e começar sem consumir tempo durante a leitura.
+
+## DEC-85 — Tela cheia adaptável à resolução do monitor
+
+Em 18/11/2026, Huan pediu mais resolução e a remoção das faixas laterais em tela cheia. O projeto amplia a área lógica conforme a proporção do monitor e renderiza com canvas_items na resolução da janela. A capa e a preparação usam a arte que cobre o quadro. A rota, as placas e as fichas do mapa acompanham o enquadramento. Os fundos e a moldura das fases preenchem a tela, com tabuleiro e HUD centralizados no mesmo sistema de coordenadas.
+
+No Godot 4.7.1 em Windows, a saída capturada em tela cheia mediu 1920 × 1080, com área lógica de 1280 × 720. Foram verificadas as bordas da capa, do mapa e da Biblioteca, a posição das placas, a entrada da fase e o alinhamento do HUD e da pausa. O mapa também foi verificado em janelas de 1280 × 800 e 1680 × 720.
+
+## DEC-86 — Botões e letras do festival em toda a campanha
+
+Em 18/11/2026, Huan pediu que o acabamento dos botões do mapa chegasse às outras telas. Capa, ajuda, inscrição, mapa, recados, pausa, confirmação, receitas, resultados, álbum e opções compartilham bilhetes com pictogramas, contornos de foco e tratamento de ações principais e bloqueadas. Seletores e controles de volume usam a mesma paleta. Os cartões de entrega incorporam cantos cortados e símbolos de ação. Pausa e confirmação ocupam painéis menores para mostrar melhor o cenário.
+
+Barlow, Barlow SemiBold e Barlow Condensed Bold acompanham o projeto sob SIL Open Font License 1.1. Os arquivos e a licença estão em `assets/ui/fontes/`. A família vem do [projeto Barlow](https://github.com/jpt/barlow).
+
+No Godot 4.7.1 para Windows, o roteiro gráfico em 1920 × 1080 passou em 235 verificações, incluindo 156 ocorrências de bilhetes e as quatro fases nas escalas 100%, 125% e 150%. As suítes de opções, campanha e atendimento passaram em 206 verificações. Os ensaios usaram progresso temporário e teclado simulado. A avaliação humana e o gamepad físico ficam pendentes.

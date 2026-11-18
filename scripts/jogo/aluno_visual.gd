@@ -9,6 +9,8 @@ var reduced := false
 var sprite: AnimatedSprite2D
 var facing := "down"
 var phase_time := 0.0
+var reaction_left := 0.0
+var welcomed := false
 var visual_folder := ""
 const VARIANTS := {"medicina":["05_medicina_livro","07_medicina_oculos"],"educacao_fisica":["08_esporte_bola","09_esporte_garrafa","10_esporte_toalha"],"padrao":["11_praca_maca","12_praca_cha","13_praca_cartilha"],"artes_design":["14_artes_pincel","15_design_cordel","16_cultura_sanfona"]}
 const PROFILES := {"medicina":"05_medicina_livro", "direito":"06_direito", "padrao":"13_praca_cartilha", "educacao_fisica":"09_esporte_garrafa", "artes_design":"15_design_cordel", "rival":"04_veterano"}
@@ -24,6 +26,11 @@ func configure(id: int, profile: String, is_anxious: bool) -> void:
 	student_id = id
 	anxious = is_anxious
 	departing = false
+	reaction_left = 0.0
+	phase_time = posmod(id, 9) * 0.42
+	facing = "down"
+	sprite.position = Vector2.ZERO
+	sprite.rotation = 0.0
 	path.clear()
 	destination = Vector2(INF, INF)
 	visible = true
@@ -34,6 +41,8 @@ func configure(id: int, profile: String, is_anxious: bool) -> void:
 
 func advance(delta: float) -> bool:
 	phase_time += delta
+	reaction_left = maxf(0, reaction_left - delta)
+	var previous := position
 	var budget := speed * delta
 	var motion := Vector2.ZERO
 	while not path.is_empty() and budget > 0:
@@ -52,9 +61,26 @@ func advance(delta: float) -> bool:
 		facing = "up"
 	elif motion.y > 0.1:
 		facing = "down"
-	sprite.play(("walk_" if not path.is_empty() else "idle_") + facing)
-	sprite.rotation = sin(phase_time * 9) * 0.035 if anxious and not reduced else 0.0
+	var walking := position.distance_squared_to(previous) > 0.01
+	sprite.play(("walk_" if walking else "idle_") + facing)
+	sprite.speed_scale = clampf(speed / 145.0, 0.65, 1.25)
+	var wave := sin(reaction_left / 0.55 * PI)
+	sprite.rotation = 0 if reduced else (sin(phase_time * 7.0) * 0.025 if anxious else motion.x * 0.045)
+	sprite.position.y = 0 if reduced else (-absf(sin(phase_time * 15.0)) * 1.3 if walking else sin(phase_time * 2.3) * 0.38) - wave * 4.0
 	queue_redraw()
 	return path.is_empty()
 
-# Ansiedade aparece no balão do pedido, sem cobrir o sprite original.
+func acknowledge(care: bool) -> void:
+	welcomed = care
+	reaction_left = 0.55
+	queue_redraw()
+
+func _draw() -> void:
+	draw_set_transform(Vector2(1, 2), 0, Vector2(1, 0.34))
+	draw_circle(Vector2.ZERO, 13, Color(0.04, 0.09, 0.12, 0.25), true, -1.0, true)
+	draw_set_transform(Vector2.ZERO)
+	if reaction_left > 0 and not reduced:
+		var color := Color("95e3ac") if welcomed else Color("ffd16d")
+		var spread := 16.0 + (0.55 - reaction_left) * 17.0
+		for side in [-1, 1]:
+			draw_rect(Rect2(Vector2(side * spread, -49.0), Vector2(3, 3)), Color(color, reaction_left / 0.55))

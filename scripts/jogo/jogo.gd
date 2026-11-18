@@ -3,12 +3,15 @@ const Round = preload("res://scripts/jogo/rodada.gd")
 const Save = preload("res://scripts/jogo/progresso.gd")
 const Navigation = preload("res://scripts/jogo/astar.gd")
 const StudentVisual = preload("res://scripts/jogo/aluno_visual.gd")
+const Gesture = preload("res://scripts/jogo/gesto_atendimento.gd")
 const Player = preload("res://scripts/jogador/calouro.gd")
 const Controls = preload("res://scripts/jogador/controles.gd")
 const Sound = preload("res://scripts/jogo/audio.gd")
 const DeliveryVisual = preload("res://scripts/jogo/entrega_visual.gd")
 const StockVisual = preload("res://scripts/jogo/estoque_visual.gd")
 const TableVisual = preload("res://scripts/jogo/mesa_visual.gd")
+const Visual = preload("res://scripts/ui/festival_estilo.gd")
+const Screen = preload("res://scripts/ui/tela_festival.gd")
 const Board = preload("res://scripts/jogo/tabuleiro.gd")
 const Layout = preload("res://scripts/jogo/campus_layout.gd")
 const WORK := Layout.WORK
@@ -27,6 +30,7 @@ var campus_camera: Camera2D
 var ui: CanvasLayer
 var menus: Control
 var hud: Control
+var page_panel: Control
 var players: Array[CharacterBody2D] = []
 var table_visuals: Array[Node2D] = []
 var stock_visuals: Array[Node2D] = []
@@ -56,6 +60,12 @@ var input_error := ""
 var binding_notice: Label
 var feedback := ""
 var feedback_time := 0.0
+var feedback_kind := ""
+var rival_notice := ""
+var rival_notice_time := 0.0
+var setup_view: Control
+var setup_draft: Dictionary = {}
+var menu_backdrop_time := 0.0
 var menu_mode: OptionButton
 var menu_appearance: OptionButton
 var menu_coop: CheckButton
@@ -92,6 +102,7 @@ func _ready() -> void:
 	hud.draw.connect(func(): board.draw_hud(hud))
 	ui.add_child(hud)
 	menus = Control.new()
+	menus.theme = Visual.Type.theme()
 	menus.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(menus)
 	sound = Sound.new()
@@ -100,8 +111,21 @@ func _ready() -> void:
 	for id in [1,2]:
 		Controls.configure(id)
 	_apply_bindings()
+	get_viewport().size_changed.connect(_fit_display)
+	_fit_display()
 	Input.joy_connection_changed.connect(_connection_changed)
 	show_menu()
+
+func _fit_display() -> void:
+	var frame := display_area()
+	hud.position = -frame.position
+	hud.queue_redraw()
+	board.queue_redraw()
+	if is_instance_valid(page_panel) and page_panel.is_inside_tree():
+		page_panel.position = hud.position + Vector2(176, 76)
+
+func display_area() -> Rect2:
+	return Screen.design_area(get_viewport_rect().size)
 
 func icon(id: String) -> Texture2D:
 	if not textures.has(id):
@@ -121,50 +145,41 @@ func player_solids() -> Array[Rect2]:
 	return Layout.solids(selected_phase,SessaoJogador.cooperative,round_state.source_groups)
 
 func _label(text: String, font_size: int = 18) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", font_size)
-	return label
-func _button(text: String, action: Callable) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.custom_minimum_size.y = 40
+	return Visual.label(text, font_size)
+
+func _button(text: String, action: Callable, icon := "back", primary := false) -> Button:
+	var button := Visual.button(text, 1.0, primary, icon)
 	button.pressed.connect(action)
 	return button
+
 func _clear_menu() -> void:
 	capture_binding = ""
 	for child in menus.get_children():
 		menus.remove_child(child)
 		child.queue_free()
-func _page(title: String, subtitle: String = "") -> VBoxContainer:
+func _page(title: String, subtitle: String = "", extent := Vector2(800, 594)) -> VBoxContainer:
 	_clear_menu()
-	var panel := PanelContainer.new()
+	var panel := preload("res://scripts/ui/festival_bilhete.gd").new()
+	panel.paper = false
 	var scale_factor: float = store.options.scale
-	panel.position = Vector2(176, 76)
-	panel.size = Vector2(800, 594) / scale_factor
+	page_panel = panel
+	var extent_limit := Vector2(800, 594)
+	var display_size := extent.lerp(extent_limit, clampf(scale_factor - 1.0, 0.0, 0.5)).min(extent_limit)
+	display_size.y = minf(extent.y * scale_factor, extent_limit.y)
+	panel.position = hud.position + Vector2((1152 - display_size.x) * 0.5, maxf(76, (720 - display_size.y) * 0.5))
+	panel.size = display_size / scale_factor
 	panel.scale = Vector2.ONE * scale_factor
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("102c3a")
-	style.border_color = Color("57a7a4")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(16)
-	style.content_margin_left = 24
-	style.content_margin_right = 24
-	style.content_margin_top = 18
-	style.content_margin_bottom = 18
-	panel.add_theme_stylebox_override("panel", style)
 	menus.add_child(panel)
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(752, 552) / scale_factor
+	scroll.custom_minimum_size = display_size / scale_factor - Vector2(48, 48)
 	panel.add_child(scroll)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 10)
 	scroll.add_child(column)
-	column.add_child(_label(title, 27))
+	column.add_child(Visual.label(title, 31, Visual.GOLD))
 	if not subtitle.is_empty():
 		column.add_child(_label(subtitle,16))
 	return column
@@ -191,69 +206,90 @@ func show_menu() -> void:
 	for player in players:
 		player.enabled = false
 		player.reset_inputs()
-	var column := _page("CAMINHOS DA UNIFOR", "O Desafio do Conhecimento · Festival da Saúde e Cultura")
-	column.add_child(_label("Os ventos espalharam os materiais. Um calouro, muitos encontros e um festival para salvar.",18))
-	column.add_child(_button("Jogar / Continuar", show_setup))
-	column.add_child(_button("Álbum de pins culturais", func(): _open_screen("album")))
-	column.add_child(_button("Opções e acessibilidade", func(): _open_screen("options")))
-	column.add_child(_button("Sala de validação da Spec 1", func(): get_tree().change_scene_to_file("res://scenes/validacao/spec_01.tscn")))
-	column.add_child(_label("Protótipo integrado · Godot 4 · individual ou cooperativo local\nDiálogos em texto; áudio instrumental original de protótipo.",14))
-	if not store.notice.is_empty():
-		column.add_child(_label(store.notice,16))
-	if store.pending:
-		column.add_child(_button("Tentar salvar novamente", _retry_save))
-	_focus_first(column)
+	_clear_menu()
+	var menu := preload("res://scripts/ui/menu_principal.gd").new()
+	menu.options = store.options.duplicate(true)
+	menu.background_time = menu_backdrop_time
+	menu.notice = store.notice
+	menu.pending = store.pending
+	menu.has_progress = not store.progress.normal.is_empty() or not store.progress.tranquilo.is_empty()
+	menu.action_requested.connect(_menu_action)
+	menus.add_child(menu)
+
+func _menu_action(action: String) -> void:
+	if screen == "menu" and menus.get_child_count() > 0:
+		menu_backdrop_time = menus.get_child(0).canvas.get_child(0).elapsed
+	match action:
+		"play":
+			SessaoJogador.cooperative = false
+			setup_draft.clear()
+			show_setup()
+		"coop":
+			SessaoJogador.cooperative = true
+			setup_draft.clear()
+			show_setup()
+		"album": _open_screen("album")
+		"options": _open_screen("options")
+		"save": _retry_save()
+		"quit": get_tree().quit()
+		"validation": get_tree().change_scene_to_file("res://scenes/validacao/spec_01.tscn")
 
 func show_setup() -> void:
+	if is_instance_valid(setup_view) and setup_view.is_inside_tree():
+		setup_draft = setup_view.selection_data()
+		menu_backdrop_time = setup_view.background.elapsed
 	screen = "setup"
-	var column := _page("Preparar o festival", "Escolha o modo e os protagonistas. No cooperativo, a missão é compartilhada.")
-	menu_mode = OptionButton.new()
-	menu_mode.add_item("Normal · tempo limitado")
-	menu_mode.add_item("Tranquilo · sem limite de tempo, paciência mais lenta")
-	menu_mode.select(1 if mode == "tranquilo" else 0)
-	column.add_child(menu_mode)
-	menu_coop = CheckButton.new()
-	menu_coop.text = "Cooperativo local (dois jogadores)"
-	menu_coop.button_pressed = SessaoJogador.cooperative
-	column.add_child(menu_coop)
-	menu_appearance = OptionButton.new()
-	menu_appearance.add_item("P1: menino · P2: menina")
-	menu_appearance.add_item("P1: menina · P2: menino")
-	menu_appearance.select(0 if SessaoJogador.p1_appearance == "menino" else 1)
-	column.add_child(menu_appearance)
-	menu_devices.clear()
-	for i in 2:
-		column.add_child(_label("Controle do P%d" % (i+1),16))
-		var picker := OptionButton.new()
-		picker.add_item("Teclado — " + ("WASD" if i == 0 else "setas"),0)
-		for device in Input.get_connected_joypads():
-			picker.add_item("Gamepad %d — %s" % [device+1,Input.get_joy_name(device)],device+1)
-		var found := picker.get_item_index(SessaoJogador.devices[i]+1)
-		picker.select(maxi(0,found))
-		menu_devices.append(picker)
-		column.add_child(picker)
-	column.add_child(_button("Escolher fase", func():
-		var devices: Array[int] = [menu_devices[0].get_selected_id()-1,menu_devices[1].get_selected_id()-1]
-		if menu_coop.button_pressed and devices[0] >= 0 and devices[0] == devices[1]:
-			feedback = "Use gamepads diferentes para os dois jogadores."
-			column.add_child(_label(feedback,16))
-			return
-		var conflicts := Controls.conflicts(store.options.bindings,devices,menu_coop.button_pressed)
-		if not conflicts.is_empty():
-			column.add_child(_label("\n".join(conflicts)+" Ajuste as teclas nas opções antes de escolher a fase.",16))
-			return
-		mode = "tranquilo" if menu_mode.selected == 1 else "normal"
-		SessaoJogador.cooperative = menu_coop.button_pressed
-		SessaoJogador.devices = devices
-		SessaoJogador.p1_appearance = "menino" if menu_appearance.selected == 0 else "menina"
-		if SessaoJogador.save_appearance() != OK:
-			store.notice = "A aparência ficará salva apenas nesta sessão."
-		show_map()))
-	column.add_child(_button("Ajustar teclas nas opções",func():_open_screen("options")))
-	column.add_child(_button("Voltar", show_menu))
-	_focus_first(column)
+	_clear_menu()
+	setup_view = preload("res://scripts/ui/preparar_festival.gd").new()
+	setup_view.options = store.options.duplicate(true)
+	setup_view.background_time = menu_backdrop_time
+	setup_view.initial = setup_draft.duplicate(true) if not setup_draft.is_empty() else {
+		"mode": mode,
+		"coop": SessaoJogador.cooperative,
+		"appearance": 0 if SessaoJogador.p1_appearance == "menino" else 1,
+		"devices": SessaoJogador.devices.duplicate()
+	}
+	setup_view.action_requested.connect(_setup_action)
+	menus.add_child(setup_view)
+	menu_mode = setup_view.choices.mode_picker
+	menu_coop = setup_view.choices.coop
+	menu_appearance = setup_view.team.appearance
+	menu_devices.assign(setup_view.choices.devices)
+
+func _setup_action(action: String) -> void:
+	setup_draft = setup_view.selection_data()
+	menu_backdrop_time = setup_view.background.elapsed
+	match action:
+		"back": show_menu()
+		"options": _open_screen("options")
+		"continue": _confirm_setup()
+
+func _setup_validation_error() -> String:
+	var devices: Array[int] = [menu_devices[0].get_selected_id() - 1, menu_devices[1].get_selected_id() - 1]
+	if menu_coop.button_pressed and devices[0] >= 0 and devices[0] == devices[1]:
+		return "Cada jogador precisa de um gamepad diferente. Vocês também podem compartilhar o teclado."
+	var conflicts := Controls.conflicts(store.options.bindings, devices, menu_coop.button_pressed)
+	if not conflicts.is_empty():
+		return "\n".join(conflicts) + " Ajuste as teclas nas opções para continuar."
+	return ""
+
+func _confirm_setup() -> void:
+	var error := _setup_validation_error()
+	if not error.is_empty():
+		feedback = error
+		setup_view.set_notice(error)
+		return
+	setup_draft = setup_view.selection_data()
+	mode = "tranquilo" if menu_mode.selected == 1 else "normal"
+	SessaoJogador.cooperative = menu_coop.button_pressed
+	SessaoJogador.devices.assign(setup_draft.devices)
+	SessaoJogador.p1_appearance = "menino" if menu_appearance.selected == 0 else "menina"
+	if SessaoJogador.save_appearance() != OK:
+		store.notice = "A aparência ficará salva apenas nesta sessão."
+	show_map()
 
 func show_map() -> void:
+	var from_index := selected_phase if screen == "result" and round_state != null and round_state.passed else -1
 	get_tree().paused = false
 	sound.pause_audio(false)
 	sound.stop_speech()
@@ -262,29 +298,26 @@ func show_map() -> void:
 	for player in players:
 		player.enabled = false
 		player.reset_inputs()
-	var column := _page("CAMINHOS DO FESTIVAL", "Modo %s · conclua uma fase para liberar a próxima. Pins e recordes são separados por modo." % mode)
-	for i in phases.size():
-		var passed: bool = store.is_passed(mode,i)
-		var record: int = store.progress[mode].get(str(i),{}).get("best",0)
-		var row := HBoxContainer.new()
-		column.add_child(row)
-		var pin := TextureRect.new()
-		pin.texture = load("res://assets/ui/pins/%s_%s.png" % [phases[i].pin,"completo" if passed else "vazio"])
-		pin.custom_minimum_size = Vector2(52,52)
-		pin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		row.add_child(pin)
-		var button := _button("%d · %s%s\n%s\nRecorde: %d   ·   Meta: %d" % [i+1,phases[i].name,"  ✓" if passed else "",phase_scope_label(i),record,phases[i].goal], start_phase.bind(i))
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.disabled = i not in store.unlocked(mode)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(button)
-	column.add_child(_button("Álbum de pins",func(): _open_screen("album")))
-	column.add_child(_button("Opções",func(): _open_screen("options")))
-	column.add_child(_button("Voltar à seleção",show_setup))
-	if store.pending:
-		column.add_child(_button("Tentar salvar novamente", _retry_save))
-	_focus_first(column)
+	_clear_menu()
+	var map := preload("res://scripts/ui/mapa_festival.gd").new()
+	map.phases = phases
+	map.pins = pins
+	map.mode = mode
+	map.unlocked = store.unlocked(mode)
+	map.progress = store.progress[mode]
+	map.options = store.options
+	map.pending = store.pending
+	map.from_index = from_index
+	map.phase_requested.connect(start_phase)
+	map.action_requested.connect(_map_action)
+	menus.add_child(map)
+
+func _map_action(action: String) -> void:
+	match action:
+		"back": show_setup()
+		"album": _open_screen("album")
+		"options": _open_screen("options")
+		"save": _retry_save()
 
 func _clear_world() -> void:
 	for child in world.get_children():
@@ -320,7 +353,7 @@ func start_phase(index: int) -> void:
 		return
 	if not _apply_bindings():
 		var error_page := _page("Revise os controles",input_error)
-		error_page.add_child(_button("Ajustar teclas",func():_open_screen("options")))
+		error_page.add_child(_button("Ajustar teclas",_open_screen.bind("options"),"keyboard",true))
 		error_page.add_child(_button("Voltar à seleção",show_setup))
 		_focus_first(error_page)
 		return
@@ -364,6 +397,7 @@ func start_phase(index: int) -> void:
 		visual.position = table_position(i)
 		world.add_child(visual)
 		table_visuals.append(visual)
+	sound.prepare_footsteps(index)
 	for i in (2 if SessaoJogador.cooperative else 1):
 		Controls.configure(i+1,SessaoJogador.devices[i])
 		var player := Player.new()
@@ -376,6 +410,7 @@ func start_phase(index: int) -> void:
 		player.action_requested.connect(_action_pressed)
 		player.action_released.connect(_action_released)
 		world.add_child(player)
+		player.expression.footstep.connect(sound.play_footstep.bind(i))
 		players.append(player)
 	_apply_bindings()
 	rival = _new_actor()
@@ -384,28 +419,51 @@ func start_phase(index: int) -> void:
 	rival_due = round_state.rng.randf_range(phases[index].rival_interval[0],phases[index].rival_interval[1])
 	rival_away = 0
 	rival_target = -1
+	rival_notice_time = 0.0
+	feedback_time = 0.0
 	wind_due = round_state.rng.randf_range(20,30)
 	wind_elapsed = -1
 	wind_cycle = 0
 	_choose_wind()
 	selection = [0,0]
 	screen = "intro"
-	var text := "O Chanceler lhe entrega uma missão: ajudar a organizar o Festival da Saúde e Cultura. Os Ventos do Aracati espalharam os materiais!\n\n" if index == 0 else ""
-	text += ("Vocês já podem ajudar os colegas. " if players.size()==2 else "Você pode ajudar os colegas. ") + phases[index].tip
-	var column := _page("Chanceler · " + phases[index].name,text)
-	column.add_child(_label("Neste mapa: "+phase_scope_label(index)+". Pegue os materiais nas bancadas de estoque e junte-os na mesa de montagem.",16))
-	var portrait := TextureRect.new()
-	portrait.texture = load("res://personagens/03_chanceler/frente_parado.tres")
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.custom_minimum_size = Vector2(76,92)
-	column.add_child(portrait)
-	column.move_child(portrait,1)
-	column.add_child(_label("Meta: %d pontos · %s\nUm item nas mãos. Toque interação para selecionar; segure para retirar da mesa.\nPadrão: P1 WASD / E / Q / Espaço; P2 setas / Enter / Shift dir. / Ctrl dir.\nGamepad: analógico / A / X / Y. Esc ou Start pausa. Teclas alteradas: veja Opções." % [phases[index].goal,"sem limite de tempo" if mode=="tranquilo" else "%d segundos" % phases[index].duration],16))
-	column.add_child(_button("Começar / Pular fala",begin_round))
-	column.add_child(_button("Voltar ao mapa",show_map))
+	_clear_menu()
+	var briefing := preload("res://scripts/ui/recado_fase.gd").new()
+	briefing.phase = phases[index]
+	briefing.scale_factor = float(store.options.scale)
+	briefing.reduced = store.options.reduced
+	briefing.tranquil = mode == "tranquilo"
+	briefing.hold_seconds = float(tuning.table_hold_seconds)
+	briefing.controls = _briefing_controls()
+	briefing.start_requested.connect(begin_round)
+	briefing.map_requested.connect(show_map)
+	menus.add_child(briefing)
 	sound.say(["biblioteca","parque","cultura","festival"][index])
-	_focus_first(column)
+
+func _briefing_controls() -> Array[String]:
+	var lines: Array[String] = []
+	var bindings := Controls.keyboard_map(store.options.bindings)
+	var arrows := {KEY_LEFT:"←", KEY_RIGHT:"→", KEY_UP:"↑", KEY_DOWN:"↓"}
+	var care_allowed: bool = round_state.health_enabled and selected_phase > 0
+	for i in players.size():
+		var motion := "Analógico / direcional"
+		if SessaoJogador.devices[i] < 0:
+			var movement: Array[String] = []
+			for direction in ["esquerda","direita","cima","baixo"]:
+				var key: int = bindings["%d:%s" % [i + 1, direction]].key
+				movement.append(arrows.get(key, OS.get_keycode_string(key)))
+			if movement == ["A", "D", "W", "S"]:
+				motion = "WASD"
+			elif movement == ["←", "→", "↑", "↓"]:
+				motion = "Setas"
+			else:
+				motion = " ".join(movement)
+		var line := "P%d  ·  Mover: %s  ·  Interagir: %s  ·  Descartar: %s" % [
+			i + 1, motion, action_hint("interagir", i), action_hint("descartar", i)]
+		if care_allowed:
+			line += "  ·  Acolher: " + action_hint("encaminhar", i)
+		lines.append(line)
+	return lines
 
 func begin_round() -> void:
 	if not _apply_bindings():
@@ -417,6 +475,7 @@ func begin_round() -> void:
 	for player in players:
 		player.enabled = true
 	feedback = "Veja os pedidos. Pegue os componentes sobre as bancadas de estoque."
+	feedback_kind = ""
 	feedback_time = 8
 	_spawn_student()
 
@@ -545,38 +604,96 @@ func _flush_requests() -> void:
 		if not round_state.active:
 			break
 		var player: CharacterBody2D = request.player
-		var id: int = player.player_id-1
+		var id: int = player.player_id - 1
 		var target: Dictionary = request.target
-		if request.verb == "descartar":
-			round_state.discard(id)
+		var before: String = round_state.hands[id]
+		var points_before: int = round_state.points
+		var recipient: Node2D
+		if not target.is_empty() and target.kind == "delivery" and not round_state.queues[target.index].is_empty():
+			recipient = actors.get(round_state.queues[target.index][0])
+		var kind := _resolve_gesture(request.verb, player, target, request.expected)
+		if kind.is_empty():
 			continue
-		if target.is_empty() or player.position.distance_to(target.position) > player.interaction_range:
-			_event("error","Aproxime-se de uma fonte, mesa ou ponto de entrega.")
-			continue
-		if request.verb == "encaminhar":
-			if target.kind == "delivery":
-				round_state.refer(target.index)
-			continue
-		if request.verb == "retirar":
-			round_state.take(id,target.index,request.expected)
-			continue
-		match target.kind:
-			"source": round_state.collect(id,target.index)
-			"table": round_state.deposit(id,target.index)
-			"delivery":
-				var had_item:bool=not round_state.hands[id].is_empty()
-				var has_student:bool=not round_state.queues[target.index].is_empty()
-				if not round_state.deliver(id,target.index):
-					delivery_visuals[target.index].reject()
-					if not had_item:_event("error","Leve um kit pronto até a janela de entrega.")
-					elif not has_student:_event("error","Aguarde um aluno neste ponto de entrega.")
-			"rival":
-				if rival_away <= 0 and rival_target >= 0 and player.position.distance_to(rival.position) <= 96:
-					rival_away = float(round_state.phase.rival_away)
-					rival_target = -1
-					rival.path = navigation.path(rival.position,Vector2(-64,648))
-					_event("rival","Veterano afastado por %d segundos!" % rival_away)
+		_sync_carried(player)
+		var item: String = round_state.hands[id] if kind in ["collect", "take"] else before
+		var earned: int = round_state.points - points_before
+		_present_gesture(player, target, kind, item, earned)
+		if is_instance_valid(recipient) and kind in ["correct", "health"]:
+			recipient.acknowledge(kind == "health")
 	requests.clear()
+
+func _resolve_gesture(verb: String, player: CharacterBody2D, target: Dictionary, expected: String) -> String:
+	var id: int = player.player_id - 1
+	if verb == "descartar":
+		if round_state.hands[id].is_empty():
+			return ""
+		round_state.discard(id)
+		return "discard"
+	if target.is_empty() or player.position.distance_to(target.position) > player.interaction_range:
+		_event("error","Aproxime-se de uma bancada, mesa ou janela.")
+		return "error"
+	if verb == "encaminhar":
+		if target.kind != "delivery":
+			return ""
+		return "health" if round_state.refer(target.index) else "error"
+	if verb == "retirar":
+		if expected.is_empty():
+			_event("error", "Mesa vazia. Traga um componente da bancada.")
+			return "error"
+		return "take" if round_state.take(id,target.index,expected) else "error"
+	match target.kind:
+		"source":
+			return "collect" if round_state.collect(id,target.index) else "error"
+		"table":
+			if round_state.deposit(id,target.index):
+				return "craft" if not round_state.tables[target.index].result.is_empty() else "deposit"
+			return "error"
+		"delivery":
+			var had_item: bool = not round_state.hands[id].is_empty()
+			var has_student: bool = not round_state.queues[target.index].is_empty()
+			if round_state.deliver(id,target.index):
+				return "correct"
+			delivery_visuals[target.index].reject()
+			if not had_item:
+				_event("error","Leve um kit pronto até a janela de entrega.")
+			elif not has_student:
+				_event("error","Aguarde um aluno neste ponto de entrega.")
+			return "error"
+		"rival":
+			if rival_away <= 0 and rival_target >= 0 and player.position.distance_to(rival.position) <= 96:
+				rival_away = float(round_state.phase.rival_away)
+				rival_target = -1
+				rival.path = navigation.path(rival.position,Vector2(-64,648))
+				_event("rival","Veterano afastado por %d segundos!" % rival_away)
+				return "rival"
+	return ""
+
+func _sync_carried(player: CharacterBody2D) -> void:
+	var item: String = round_state.hands[player.player_id - 1]
+	if item != player.held_item:
+		player.show_item(item, null if item.is_empty() else icon(item))
+
+func _present_gesture(player: CharacterBody2D, target: Dictionary, kind: String, item: String, earned: int) -> void:
+	var focus: Vector2 = target.get("position", player.position)
+	var at_station := kind in ["deposit", "craft", "correct", "health", "rival"]
+	var effect := Gesture.new()
+	effect.kind = kind
+	effect.reduced = store.options.reduced
+	effect.detail = " +%d" % earned if earned > 0 else ""
+	effect.position = focus if at_station else player.position
+	var hands := player.position + Vector2(0,-24)
+	var station := focus + Vector2(0,-10)
+	effect.source = (station if kind in ["collect", "take"] else hands) - effect.position
+	var target_point := hands if kind in ["collect", "take"] else station
+	if kind == "discard":
+		target_point = player.position + Vector2(18,2)
+	effect.destination = target_point - effect.position
+	if not item.is_empty() and kind in ["collect", "take", "deposit", "craft", "correct", "discard"]:
+		effect.item = icon(item)
+	world.add_child(effect)
+	effect.present()
+	player.show_reaction(kind, target_point if kind == "discard" else focus)
+
 
 func _choose_wind() -> void:
 	var directions := [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]
@@ -631,7 +748,7 @@ func _update_rival(delta: float) -> void:
 		if rival.advance(delta):
 			var other: int = posmod(rival_target+1,round_state.sources.size())
 			round_state.swap_sources(rival_target,other)
-			_event("rival","O veterano trocou dois componentes! Confira os ícones das fontes.")
+			_event("rival","Veterano trocou os materiais")
 			rival_target = -1
 			rival_due = round_state.rng.randf_range(round_state.phase.rival_interval[0],round_state.phase.rival_interval[1])
 
@@ -655,8 +772,9 @@ func _physics_process(delta: float) -> void:
 				_update_wind(delta)
 				_update_rival(delta)
 				for i in players.size():
-					players[i].held_item = round_state.hands[i]
+					_sync_carried(players[i])
 			feedback_time = maxf(0,feedback_time-delta)
+			rival_notice_time = maxf(0,rival_notice_time-delta)
 			sound.intensity = clampf(float(round_state.students.size()) / round_state.phase.cap,0,1)
 	for delivery in delivery_visuals:
 		if screen=="playing" and not get_tree().paused:delivery.advance(delta)
@@ -675,7 +793,11 @@ func _process(delta: float) -> void:
 			frame_times.pop_front()
 
 func _event(kind: String, text: String) -> void:
+	if kind == "rival":
+		rival_notice = text
+		rival_notice_time = 4.5
 	feedback = text
+	feedback_kind = kind
 	feedback_time = 5
 	sound.play_effect(kind)
 
@@ -703,6 +825,20 @@ func _input(event: InputEvent) -> void:
 			show_pause()
 		elif screen=="pause":
 			resume_round()
+		elif screen == "setup":
+			if setup_view.has_open_popup():
+				return
+			_setup_action("back")
+		elif screen == "intro" and event.is_action_pressed("ui_cancel"):
+			var briefing = menus.get_child(0)
+			if not briefing.close_guide():
+				show_map()
+		elif screen == "map":
+			show_setup()
+		elif screen == "menu":
+			menus.get_child(0).close_help()
+		elif screen == "confirm":
+			show_pause()
 		elif screen in ["options","album","recipes"]:
 			_back()
 		get_viewport().set_input_as_handled()
@@ -724,12 +860,12 @@ func show_pause() -> void:
 	requests.clear()
 	for player in players:
 		player.reset_inputs()
-	var column := _page("FESTIVAL EM PAUSA", "Tempo, paciência, ventos e veterano estão parados.")
-	column.add_child(_button("Retomar",resume_round))
-	column.add_child(_button("Opções e acessibilidade",func():_open_screen("options")))
-	column.add_child(_button("Consultar receitas",func():_open_screen("recipes")))
-	column.add_child(_button("Voltar ao mapa",_confirm_exit))
-	column.add_child(_button("Menu principal",func():_confirm_exit(true)))
+	var column := _page("Festival em pausa", "Tempo, filas e eventos aguardam a retomada.", Vector2(575, 402))
+	column.add_child(_button("Retomar partida",resume_round,"play",true))
+	column.add_child(_button("Opções e acessibilidade",_open_screen.bind("options"),"options"))
+	column.add_child(_button("Consultar receitas",_open_screen.bind("recipes"),"recipe"))
+	column.add_child(_button("Voltar ao mapa",_confirm_exit,"map"))
+	column.add_child(_button("Menu principal",_confirm_exit.bind(true),"home"))
 	_focus_first(column)
 
 func resume_round() -> void:
@@ -740,19 +876,25 @@ func resume_round() -> void:
 	for player in players:
 		player.reset_inputs()
 		player.reduced_effects = store.options.reduced
+	for effect in world.get_children():
+		if effect is Gesture:
+			effect.reduced = store.options.reduced
 
 func _confirm_exit(to_menu: bool = false) -> void:
 	screen = "confirm"
-	var column := _page("Sair desta rodada?", "Somente esta tentativa será perdida. Pins, desbloqueios e recordes anteriores permanecem. Ao voltar, a fase começa do início.")
-	column.add_child(_button("Continuar jogando",show_pause))
-	column.add_child(_button("Sair sem concluir",func():
+	var column := _page("Sair desta rodada?", "A tentativa atual termina aqui. Você mantém seus pins, recordes e fases liberadas.", Vector2(540, 240))
+	column.add_child(_button("Continuar jogando",show_pause,"play",true))
+	var exit_button := _button("Sair sem concluir",func():
 		round_state.active = false
 		for player in players:
 			player.enabled = false
 		if to_menu:
 			show_menu()
 		else:
-			show_map()))
+			show_map())
+	exit_button.pictogram = "quit"
+	exit_button.danger = true
+	column.add_child(exit_button)
 	_focus_first(column)
 
 func show_result() -> void:
@@ -772,13 +914,13 @@ func show_result() -> void:
 	screen = "result"
 	var error: Error = store.complete(mode,selected_phase,round_state.points,round_state.passed)
 	save_notice = "Progresso salvo." if error==OK else "Falha ao salvar: progresso mantido nesta sessão. Tente novamente antes de sair."
-	var title := "PIN CONQUISTADO!" if round_state.passed else "VAMOS TENTAR NOVAMENTE?"
+	var title := "Pin conquistado!" if round_state.passed else "Vamos tentar novamente?"
 	var text := "%s\n%d pontos · meta %d\nAtendidos: %d · abandonos: %d · acolhidos: %d\nMaior sequência: %d · %s" % [phases[selected_phase].name,round_state.points,phases[selected_phase].goal,round_state.served,round_state.lost,round_state.referred,round_state.max_combo,save_notice]
 	if selected_phase==3 and round_state.passed:
-		title = "O FESTIVAL ACONTECEU!"
+		title = "O festival aconteceu!"
 		text = "O veterano se junta à celebração. O campus, antes desconhecido, agora também é seu lugar.\n\n" + text
 		sound.say("final")
-	var column := _page(title,text)
+	var column := _page(title, text, Vector2(650, 530))
 	var pin := TextureRect.new()
 	pin.texture = load("res://assets/ui/pins/%s_%s.png" % [phases[selected_phase].pin,"completo" if store.is_passed(mode,selected_phase) else "vazio"])
 	pin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -786,12 +928,12 @@ func show_result() -> void:
 	pin.custom_minimum_size = Vector2(96,96)
 	column.add_child(pin)
 	if round_state.passed and selected_phase<3:
-		column.add_child(_button("Próxima fase", start_phase.bind(selected_phase+1)))
-	column.add_child(_button("Repetir fase",start_phase.bind(selected_phase)))
-	column.add_child(_button("Mapa",show_map))
-	column.add_child(_button("Álbum cultural",func():_open_screen("album")))
+		column.add_child(_button("Próxima parada", show_map,"map",true))
+	column.add_child(_button("Repetir fase",start_phase.bind(selected_phase),"retry",not round_state.passed))
+	column.add_child(_button("Voltar ao mapa",show_map,"map",round_state.passed and selected_phase==3))
+	column.add_child(_button("Álbum cultural",_open_screen.bind("album"),"book"))
 	if error != OK:
-		column.add_child(_button("Tentar salvar novamente",_retry_save))
+		column.add_child(_button("Tentar salvar novamente",_retry_save,"save"))
 	_focus_first(column)
 
 func _retry_save() -> void:
@@ -823,7 +965,8 @@ func _back() -> void:
 
 func show_album() -> void:
 	screen = "album"
-	var column := _page("ÁLBUM CULTURAL", "Os pins são as próprias fichas. Conclua cada fase para preencher o seu pin. Modo: " + mode)
+	var column := _page("Álbum cultural", "Conclua as fases para conquistar os pins. Modo " + ("Tranquilo" if mode == "tranquilo" else "Normal"))
+	column.add_child(_button("Voltar",_back))
 	for i in pins.size():
 		var unlocked: bool = store.is_passed(mode,i)
 		var image := TextureRect.new()
@@ -837,19 +980,18 @@ func show_album() -> void:
 			column.add_child(_label(pins[i].text,17))
 			column.add_child(_label("Referência: " + pins[i].source,14))
 			column.add_child(_label(pins[i].url,14))
-	column.add_child(_button("Voltar",_back))
 	_focus_first(column)
 
 func show_recipes() -> void:
 	screen = "recipes"
-	var column := _page("RECEITAS DESTE MAPA", phase_scope_label(selected_phase)+"\nQualquer ordem. Uma receita por mesa; sem etapas intermediárias. Toque para selecionar, segure para retirar.")
+	var column := _page("Receitas desta fase", phase_scope_label(selected_phase)+"\nJunte os ingredientes em qualquer ordem. Segure a ação para retirar o kit pronto.")
+	column.add_child(_button("Voltar",_back))
 	for recipe in round_state.available_recipes:
 		var ingredients: Array = []
 		for item in recipe.ingredients:
 			ingredients.append(round_state.catalog.name_of(item))
 		column.add_child(_label(recipe.name,20))
 		column.add_child(_label(" + ".join(ingredients),16))
-	column.add_child(_button("Voltar",_back))
 	_focus_first(column)
 
 func _save_options() -> void:
@@ -859,7 +1001,8 @@ func _save_options() -> void:
 
 func show_options() -> void:
 	screen = "options"
-	var column := _page("OPÇÕES E ACESSIBILIDADE", "As preferências são compartilhadas entre os modos. Esc cancela uma captura de tecla.")
+	var column := _page("Opções e acessibilidade", "Ajuste a leitura, a animação, o som e os controles do festival.")
+	column.add_child(_label("Leitura e efeitos", 24))
 	var scale_picker := OptionButton.new()
 	for text in ["Texto/interface: 100%","Texto/interface: 125%","Texto/interface: 150%"]:
 		scale_picker.add_item(text)
@@ -868,6 +1011,7 @@ func show_options() -> void:
 		store.options.scale = 1.0+index*0.25
 		_save_options()
 		show_options())
+	Visual.field(scale_picker)
 	column.add_child(scale_picker)
 	for data in [["Paleta alternativa para daltonismo","colorblind"],["Reduzir efeitos e animações decorativas","reduced"]]:
 		var toggle := CheckButton.new()
@@ -876,24 +1020,36 @@ func show_options() -> void:
 		toggle.toggled.connect(func(value:bool):
 			store.options[data[1]] = value
 			_save_options())
+		Visual.field(toggle)
 		column.add_child(toggle)
+	column.add_child(_label("Volumes", 24))
 	for data in [["Música","music"],["Efeitos","effects"],["Falas","dialogue"]]:
-		column.add_child(_label(data[0],16))
+		var volume_row := HBoxContainer.new()
+		volume_row.add_theme_constant_override("separation", 12)
+		column.add_child(volume_row)
+		var volume_label := _label(data[0], 16)
+		volume_label.custom_minimum_size.x = 96
+		volume_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		volume_row.add_child(volume_label)
 		var slider := HSlider.new()
+		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slider.accessibility_name = data[0]
 		slider.min_value = 0
 		slider.max_value = 1
 		slider.step = 0.05
 		slider.value = store.options[data[1]]
-		slider.custom_minimum_size.y = 24
+		Visual.slider(slider)
 		slider.value_changed.connect(func(value:float):
 			store.options[data[1]] = value
 			_save_options())
-		column.add_child(slider)
-	binding_notice = _label("Remapear teclado · conflitos são recusados para preservar controles independentes.",16)
+		volume_row.add_child(slider)
+	column.add_child(_label("Teclas de cada jogador", 24))
+	binding_notice = _label("Selecione uma ação para trocar a tecla. Esc cancela a troca.",16)
 	column.add_child(binding_notice)
+	var labels := {"esquerda":"Esquerda","direita":"Direita","cima":"Cima","baixo":"Baixo","interagir":"Interagir","descartar":"Descartar","encaminhar":"Acolher"}
 	for player in [1,2]:
 		for verb in Controls.ACTIONS:
-			var text := "P%d / %s: " % [player,verb]
+			var text := "P%d · %s: " % [player,labels[verb]]
 			for event in InputMap.action_get_events(Controls.action(player,verb)):
 				if event is InputEventKey:
 					var key_name: String = OS.get_keycode_string(event.physical_keycode)
@@ -902,9 +1058,11 @@ func show_options() -> void:
 					text += "Analógico "
 				elif event is InputEventJoypadButton:
 					text += "Gamepad "
-			column.add_child(_button(text,func():
+			var key_button := _button(text.strip_edges(),func():
 				capture_binding = "%d:%s" % [player,verb]
-				binding_notice.text = "Pressione a nova tecla para P%d / %s. Esc cancela." % [player,verb]))
+				binding_notice.text = "Nova tecla para P%d · %s. Esc cancela." % [player, labels[verb]])
+			key_button.pictogram = "keyboard"
+			column.add_child(key_button)
 	column.add_child(_button("Restaurar teclas padrão",func():
 		store.options.bindings = {}
 		for player in [1,2]:

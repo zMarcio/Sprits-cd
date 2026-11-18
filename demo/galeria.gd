@@ -1,4 +1,5 @@
 extends Node2D
+const Visual = preload("res://scripts/ui/festival_estilo.gd")
 var elenco: Array = []
 var ator: CharacterBody2D
 var indice: int = 0
@@ -10,17 +11,20 @@ func _ready() -> void:
 	elenco = JSON.parse_string(FileAccess.get_file_as_string("res://personagens/elenco.json"))
 	var cabecalho := Label.new()
 	cabecalho.text = "CAMINHOS DA UNIFOR  /  ELENCO"
+	cabecalho.add_theme_font_override("font", Visual.Type.DISPLAY)
 	cabecalho.position = Vector2(28, 18)
 	cabecalho.add_theme_font_size_override("font_size", 27)
 	add_child(cabecalho)
 	var ajuda := Label.new()
 	ajuda.text = "Clique em um personagem. WASD / setas: mover  •  Tab: próximo  •  V: virar galeria"
+	ajuda.add_theme_font_override("font", Visual.Type.BODY)
 	ajuda.position = Vector2(28, 58)
 	add_child(ajuda)
 	for i in range(elenco.size()):
 		var item: Dictionary = elenco[i]
 		var pos := Vector2(28 + (i % 4) * 158, 110 + (i / 4) * 143)
 		var botao := Button.new()
+		Visual.native_action(botao)
 		botao.focus_mode = Control.FOCUS_NONE
 		botao.position = pos
 		botao.size = Vector2(148, 133)
@@ -38,17 +42,20 @@ func _ready() -> void:
 		miniaturas.append(preview)
 		var nome := Label.new()
 		nome.text = item["nome"]
+		nome.add_theme_font_override("font", Visual.Type.ACTION)
 		nome.position = pos + Vector2(4, 107)
 		nome.size.x = 140
 		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nome.add_theme_font_size_override("font_size", 12)
 		add_child(nome)
 	titulo = Label.new()
+	titulo.add_theme_font_override("font", Visual.Type.DISPLAY)
 	titulo.position = Vector2(702, 112)
 	titulo.add_theme_font_size_override("font_size", 22)
 	add_child(titulo)
 	var dica := Label.new()
 	dica.text = "ÁREA DE MOVIMENTO\n\nCima: costas\nBaixo: frente\nSoltar teclas: parado\n\nFrente/costas também são usadas\nao mover para os lados.\nNão há vistas laterais neste pacote."
+	dica.add_theme_font_override("font", Visual.Type.BODY)
 	dica.position = Vector2(702, 150)
 	dica.add_theme_font_size_override("font_size", 16)
 	add_child(dica)
