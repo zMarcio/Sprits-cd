@@ -1,6 +1,6 @@
 # Testar a campanha integrada
 
-Abra `project.godot` no Godot 4.6.3 e pressione F5. Não precisa instalar dependências de programação. Não houve commit/push nesta entrega.
+Abra `project.godot` no Godot 4.7 (testado em 4.7.2) e pressione F5. Não precisa instalar dependências de programação.
 
 ## Primeiro atendimento
 
@@ -18,7 +18,7 @@ No cooperativo, ambos usam as duas mesas e bloqueiam um ao outro. O protagonista
 
 - Componentes incompatíveis são recusados e continuam nas mãos. Q/Shift direito/X descarta o item carregado, sem desfazer o kit.
 - As três filas recebem alunos de spawns fora da tela. Cada fila admite cinco, inclusive reservas em trajeto; o limite total por mapa é 4/5/6/6.
-- O relógio de paciência começa na posição de espera. ENADE ansioso tem ícone “!” e inquietação; sua taxa é 1,25×.
+- O relógio de paciência (60 s em todas as fases, conforme DEC-87) começa na posição de espera. ENADE ansioso tem ícone “!” e inquietação; sua taxa é 1,25×.
 - Entrega errada: −10 pontos, combo zero, kit mantido. Abandono: −20 pontos, combo zero, −5 s no Normal.
 - Vento: aviso de 2 s, rajada de 6 s com mudança após 3 s, partículas e empurrão. Componentes mudam nas fontes; mesas e mãos não são alteradas.
 - Veterano: caminha por fora até as fontes para trocar componentes. Quando próximo do balcão inferior, interação o afasta temporariamente.
@@ -31,12 +31,12 @@ No cooperativo, ambos usam as duas mesas e bloqueiam um ao outro. O protagonista
 
 ## Referência de fases
 
-| Fase | Tempo normal | Meta | Paciência base | Capacidade total |
-| --- | --- | --- | --- | --- |
-| Biblioteca | 180 s | 500 | 40 s | 4 |
-| Parque/Praça | 180 s | 700 | 30 s | 5 |
-| Cultural | 180 s | 900 | 23 s | 6 |
-| Festival | 240 s | 1200 | 18 s | 6 |
+Os valores vêm de `data/fases.json`. A paciência inicial é de 60 s em todas as fases e cai para 30 s nos últimos 30 s da rodada Normal (DEC-87).
+
+- **Biblioteca:** 180 s de rodada, meta de 500 pontos e até 4 alunos no mapa.
+- **Parque/Praça:** 180 s, meta de 700 e até 5 alunos.
+- **Espaço Cultural:** 180 s, meta de 900 e até 6 alunos.
+- **Festival:** 240 s, meta de 1.200 e até 6 alunos.
 
 ## Salvar/carregar
 

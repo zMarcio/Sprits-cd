@@ -1,6 +1,6 @@
 # Baixar e executar Caminhos da Unifor
 
-Este repositório contém o projeto-fonte do jogo. Para executar esta versão, use o **Godot 4.6.3 Standard**, sem .NET, disponível em [arquivo oficial da versão 4.6.3](https://godotengine.org/download/archive/4.6.3-stable/). Não é necessário instalar Python ou dependências de programação para jogar.
+Este repositório contém o projeto-fonte do jogo. Para executar esta versão, use o **Godot 4.7 Standard**, sem .NET, disponível na [página de download do Godot](https://godotengine.org/download/). O projeto foi testado com a versão 4.7.2. Não é necessário instalar Python ou dependências de programação para jogar.
 
 ## Opção 1 — Baixar ZIP pelo GitHub
 
@@ -66,4 +66,4 @@ O projeto usa a pasta de dados do Godot chamada `CaminhosDaUnifor`, com `campanh
 - [Abrir o formulário de bug no GitHub](https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml).
 - [Cobertura atual, parâmetros provisórios e limitações](../../specs/IMPLEMENTACAO_INTEGRADA.md).
 
-A validação automatizada foi executada em Godot 4.6.3/Linux. Windows e gamepads físicos continuam sujeitos a teste. O relato deve indicar o ambiente em que o problema aconteceu.
+A validação automatizada mais recente foi executada em Godot 4.7.2/Linux; versões anteriores do projeto foram testadas em 4.6.3/Linux e as features F10 e F11 em 4.7.1/Windows. Windows e gamepads físicos continuam sujeitos a teste. O relato deve indicar o ambiente em que o problema aconteceu.

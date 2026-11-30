@@ -1,5 +1,7 @@
 # Matriz de rastreabilidade
 
+> **Estado atual (30/11/2026):** esta matriz foi montada antes da implementação e liga cada requisito à sua fonte no GDD e na narrativa. A coluna "Estado observado" registra o estado **daquela época**. Hoje todas as dez specs têm implementação integrada e testes automatizados; a cobertura por spec está em [IMPLEMENTACAO_INTEGRADA.md](IMPLEMENTACAO_INTEGRADA.md).
+
 Esta matriz liga as specs à intenção documentada e à verificação futura. **Todos os requisitos de gameplay além da base de movimento/galeria estão planejados, não atestados como implementados.** IDs GDD-P e NAR-P foram acrescentados aos extratos para facilitar a revisão; IDs SB são os do documento narrativo original.
 
 **Precedência atual:** a decisão do usuário DEC-18 substitui os três espaços de transporte descritos no GDD e na narrativa por um item por jogador e montagem em mesas de trabalho; DEC-22 aprova autocraft. DEC-24 aprova a receita ENADE, capacidade para uma receita completa, seleção do item a retirar, duas mesas compartilhadas no cooperativo e perda de pontos/combo por entrega errada. Os extratos permanecem como evidência histórica. A regra atual deve ser lida nas specs e em [decisions.md](decisions.md), não inferida de uma passagem antiga. Detalhes ainda não respondidos seguem DEC-25; DEC-20 mantém em aberto a aplicação acadêmica de pilha.

@@ -25,7 +25,7 @@ Solicitações de documentação e funcionalidades não são bugs por definiçã
 
 ## Implementação e verificação
 
-- Engine de referência: Godot 4.6.3, renderer Compatibility; entrada `scenes/jogo/campanha.tscn`.
+- Engine de referência: Godot 4.7 (testado em 4.7.2), renderer Compatibility; entrada `scenes/jogo/campanha.tscn`.
 - Preserve um item transportado, montagem direta e regras aprovadas nas specs. Reutilize dados de `data/` em vez de duplicar fórmulas no HUD.
 - Execute verificações relevantes e acrescente regressão quando útil. Documentação/modelos pedem validação estática; não crie testes de gameplay para uma alteração só de texto.
 - Informe passou/falhou/não executado. Não confunda testes headless com render, gamepad simulado com hardware, ou sucesso automatizado com aceite humano.

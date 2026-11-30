@@ -1,10 +1,10 @@
 # Implementação integrada para validação
 
-A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. A ausência de autorização de publicação pertencia àquela etapa histórica. DEC-75 autoriza atualizar o GitHub e concluir as issues implementadas, mantendo o PR #11 aberto e sem publicar o ambiente.
+A instrução posterior do usuário foi **“Implemente todas as specs, daí eu testo”**. Ela substitui o gate de aprovação entre specs de DEC-64. A implementação integrada está disponível para avaliação; não equivale a aceite humano, finalização artística ou certificação de todas as plataformas. A ausência de autorização de publicação pertencia àquela etapa histórica. DEC-75 autoriza atualizar o GitHub e concluir as issues implementadas, O PR #11 foi integrado ao main posteriormente.
 
 ## Abrir e jogar
 
-Godot **4.6.3**, renderer Compatibility. Importe `project.godot` e pressione F5. Cena inicial: `scenes/jogo/campanha.tscn`.
+Godot **4.7** (testado em 4.7.2), renderer Compatibility. Importe `project.godot` e pressione F5. Cena inicial: `scenes/jogo/campanha.tscn`.
 
 Menu → Jogar → escolher modo, protagonistas e dispositivos → mapa → Biblioteca. Normal e Tranquilo têm pins, desbloqueios e recordes separados. A galeria e a sala da Spec 1 foram preservadas.
 
@@ -61,7 +61,13 @@ Materiais aparecem sobre bancadas usando o PNG original de fornecimento; as mesa
 
 ## Incremento F05/F06
 
-Passa-pratos de cozinha vistos de cima mostram o kit no tampo após o sinal de entrega aceita. DEC-73 substitui a janela frontal por uma abertura em planta superior. DEC-74 integra o revestimento do balcão e do perímetro com azulejos claros, borda azul e madeira da mesma textura, preservando as colisões. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-paredes/README.md). DEC-75 autoriza publicar essa implementação na branch do PR #11; aceite humano e integração ao main continuam pendentes.
+Passa-pratos de cozinha vistos de cima mostram o kit no tampo após o sinal de entrega aceita. DEC-73 substitui a janela frontal por uma abertura em planta superior. DEC-74 integra o revestimento do balcão e do perímetro com azulejos claros, borda azul e madeira da mesma textura, preservando as colisões. A confirmação é cosmética e pausável; não muda FIFO, prazo, consumo ou pontos. Bancadas de coleta usam novos tampos vistos de cima, lugares separados e foco por material; o HUD orienta mãos ocupadas. Os sprites antigos permanecem. [Fotos e testes atuais](../docs/features/F05-paredes/README.md). O PR #11 foi integrado ao main; o aceite humano continua separado.
+
+## Incremento F07–F11 — interface e personagens
+
+Em 17 e 18/11/2026 foram integrados o menu inicial animado ([F07](features/F07-menu-inicial.md)), a preparação da dupla ([F08](features/F08-preparacao-festival.md)), a rota do campus com liberação sequencial das fases ([F09](features/F09-rota-campus.md)), os gestos, passos e sons dos personagens ([F10](features/F10-personagens.md)) e o novo HUD de atendimento ([F11](features/F11-hud-atendimento.md)). Em 30/11/2026 entraram a identidade visual da Unifor no mapa e a distribuição dos alunos entre as três filas ([A10](correcoes/A10-distribuicao-filas.md), DEC-90).
+
+Em 30/11/2026, com Godot 4.7.2/Linux, passaram as suítes `spec_01` (21), `modelos` (50), `cena` (31), `opcoes` (8), `f01` (1.101), `f02_f04` (2.195), `f02_movimento` (122), `f05_f06` (173), as regressões A01–A07 e a verificação da galeria.
 
 ## Verificação final — 15/11/2026
 
@@ -94,4 +100,4 @@ As capturas de inspeção usam fixtures e conclusões controladas para mostrar t
 
 Resultados JSON em `tests/integracao/`; imagens em `tests/evidencias/`. A medição usa Linux/Mesa llvmpipe em 1152×720, seis alunos e eventos. Não certifica Windows nem os requisitos mínimos de hardware.
 
-`export_presets.cfg` prepara Linux e Windows; o PCK pode ser exportado sem templates. Executável nativo de distribuição depende dos templates oficiais Godot 4.6.3; Windows não foi executado neste ambiente. O projeto ZIP pode ser aberto no Godot dessa versão em Windows ou Linux.
+`export_presets.cfg` prepara Linux e Windows; o PCK pode ser exportado sem templates. Executável nativo de distribuição depende dos templates oficiais do Godot 4.7; Windows não foi executado neste ambiente. Em 30/11/2026 o PCK foi exportado com Godot 4.7.2/Linux e iniciou sem erros em modo headless.

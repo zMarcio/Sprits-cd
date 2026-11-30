@@ -54,7 +54,7 @@ body:
     attributes:
       label: Ambiente
       description: Versão exata do Godot, sistema operacional, hardware relevante e controles utilizados.
-      placeholder: "Godot 4.6.3; Windows 11; teclado; informar GPU/RAM se for problema de desempenho."
+      placeholder: "Godot 4.7.2; Windows 11; teclado; informar GPU/RAM se for problema de desempenho."
     validations:
       required: true
   - type: input

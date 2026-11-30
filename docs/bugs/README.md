@@ -81,7 +81,7 @@ INV-12; INV-A06
 Commit: <hash real ou data do ZIP>
 
 ### Ambiente
-Godot 4.6.3; Windows 11; teclado compartilhado
+Godot 4.7.2; Windows 11; teclado compartilhado
 
 ### Modo e fase
 Normal; Biblioteca; cooperativo; P1 menino e P2 menina

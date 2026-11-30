@@ -75,14 +75,21 @@ Substitua todos os marcadores por dados reais. Não marque campos de validação
 
 ## Verificações disponíveis
 
-Use **Godot 4.6.3**. Após a importação, escolha os testes pertinentes à mudança:
+Use **Godot 4.7** (testado em 4.7.2). Após a importação, escolha os testes pertinentes à mudança:
 
 ```sh
 godot --headless --path . --fixed-fps 60 --script res://tests/spec_01_test.gd
 godot --headless --path . --script res://tests/integracao/modelos_test.gd
 godot --headless --path . --fixed-fps 60 --script res://tests/integracao/cena_test.gd
 godot --headless --path . --fixed-fps 60 --script res://tests/integracao/opcoes_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f01_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f02_f04_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f02_movimento_test.gd
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f05_f06_test.gd
+godot --headless --path . --script res://demo/verificar.gd
 ```
+
+As regressões das correções ficam em `tests/correcoes/a0X_test.gd` e rodam da mesma forma. Alguns testes regravam os arquivos `*_resultado.json` com a versão do Godot usada; só versione essa alteração quando ela fizer parte da entrega.
 
 A verificação visual pode usar `tests/integracao/visual_test.gd` em sessão gráfica e o [roteiro humano](tests/VALIDAR_INTEGRADO.md). Os testes usam arquivos próprios de save. Em ambiente restrito, configure diretórios XDG de teste graváveis; veja a [documentação integrada](specs/IMPLEMENTACAO_INTEGRADA.md).
 

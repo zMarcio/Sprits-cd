@@ -1,9 +1,23 @@
-# Bancadas de montagem generalistas
+# Bancadas de montagem
 
-Os arquivos ativos são bancada_montagem_01.png, bancada_montagem_02.png e bancada_montagem_03.png: três variações apenas cosméticas de uma mesma estação,192×128RGBA. Todas têm superfície vazia, base alinhada e cantos transparentes.
+**Estes PNGs não são usados pela campanha atual.** No jogo, a mesa de montagem é desenhada por código em `scripts/jogo/mesa_visual.gd`, com os ícones dos componentes sobrepostos. Os arquivos desta pasta ficam como registro das etapas anteriores da arte.
 
-A mesma bancada atende qualquer receita aprovada. Coloque os componentes e o kit resultante como sprites separados sobre o tampo; os seus PNGs estão nas pastas componentes/ e kits/. O catálogo da receita determina os ingredientes e o resultado. Não existe kit específico, curso, capacidade ou velocidade fixados no desenho.
+## Bancadas genéricas
 
-Para o protótipo, o tampo ocupa aproximadamente x20–172,y20–74 da imagem. Ajuste posições e escala dos itens na cena. Com centered=false, a base dos pés fica em y126. Use Texture Filter Nearest. Variantes cosméticas não exigem trocar colisão ou regras de receita.
+- `bancada_montagem_01.png`: tampo alaranjado e estrutura azul.
+- `bancada_montagem_02.png`: tampo claro, cantoneiras e estrutura azul.
+- `bancada_montagem_03.png`: tampo de madeira clara, travessa azul e pernas de madeira.
 
-Arte não contém colisão, UI de retirada nem lógica de autocraft. Detalhes visuais e origem em README_genericas.md e proveniencia_genericas.json. As versões anteriores com componente/kit embutidos foram preservadas para histórico, mas não entram no pacote ativo.
+As três são PNGs RGBA de 192×128, vazias, com cantos transparentes e a base alinhada. As diferenças são apenas cosméticas: nenhuma define capacidade, receita ou curso. Para usá-las, coloque a bancada num `Sprite2D` com filtro Nearest e sobreponha os componentes e kits como sprites separados. O tampo ocupa aproximadamente x 20–172 e y 20–74 da imagem; com `centered=false`, a base fica em y 126.
+
+## Estados ilustrativos da primeira versão
+
+- `bancada_vazia.png`: estação sem componentes.
+- `bancada_componentes.png`: estação com um bloco de anotações, exemplificando uma receita incompleta.
+- `bancada_kit_pronto.png`: estação com um kit pronto para retirar.
+
+Os dois últimos têm objetos desenhados no tampo e por isso foram substituídos pelas variantes genéricas.
+
+## Origem
+
+As folhas originais geradas estão em `fontes/`, incluindo `fontes/bancadas_genericas_atlas.png`. Os recortes e a proveniência estão em `proveniencia.json` e `proveniencia_genericas.json`.

@@ -7,17 +7,19 @@ Pacote atualizado: **39 PNGs individuais transparentes**, com galeria independen
 - 6 móveis/variações: fonte, mesa, balcão e três variações genéricas da bancada de montagem.
 - 11 elementos de interface.
 
+## O que a campanha usa hoje
+
+O jogo carrega os 15 componentes de `componentes/`, os 7 kits de `kits/`, os ícones `vento_aracati`, `coracao_saude`, `livro_educacao` e `sanfona_cultura` de `interface/`, a bancada de coleta `mobiliario/topdown/bancada_base.tres` e o passa-pratos `entrega/passa_pratos_topdown`. As mesas de montagem, o balcão e as filas são desenhados por código em `scripts/jogo/`. Os demais PNGs desta pasta (móveis frontais, bancadas de `montagem/`, esteira, janela e barras de paciência) foram etapas anteriores da arte e não são usados pela campanha atual.
+
 ## Usar no Godot
 
 Copie `assets/gameplay` para a mesma posição na raiz do seu projeto. Arraste os PNGs para Sprite2D ou TextureRect. Use filtro Nearest. Componentes e kits têm128×128; na resolução interna640×360, exiba-os a32×32 ou64×64 conforme necessário. Móveis/estados têm192×128. Posicione o Sprite2D pela base e acrescente colisões e áreas de interação na implementação.
 
-Abra `assets/gameplay/galeria/galeria.tscn` e pressione F6. O ZIP também contém um projeto separado para visualizar com F5; não substitua o project.godot do seu jogo ao copiar os assets.
+Abra `assets/gameplay/galeria/galeria.tscn` e pressione F6 para ver os itens.
 
-## Decisões atuais da spec2
+## Regras de jogo
 
-Cada jogador carrega um item. Componentes ficam na bancada; completar a receita correta faz autocraft. A receita ENADE aprovada é Bolsa reutilizável + Bloco de anotações + Guia de Preparação para o ENADE. Cada mesa comporta a receita inteira, e no cooperativo existem duas mesas utilizáveis pelos dois jogadores. Ao aproximar-se, a futura UI da bancada permitirá escolher qual item retirar. Uma entrega errada perde combo e pontos; o valor da perda e o destino do kit errado ainda serão definidos.
-
-Essas são regras documentadas: o pacote contém arte e galeria, sem implementar inventário, UI de retirada, montagem, entrega ou pontuação.
+As regras de transporte, montagem e entrega estão implementadas em `scripts/jogo/rodada.gd` e descritas na [spec 02](../../specs/02-inventario-e-atendimento.md). Esta pasta contém apenas a arte e uma galeria de conferência.
 
 ## Três bancadas genéricas
 
@@ -81,4 +83,3 @@ Arte criada com image_gen e extraída/normalizada mecanicamente com ImageMagick.
 | mobiliario | [bancada_montagem_02.png](montagem/bancada_montagem_02.png) | Bancada genérica 02 | 192×128 |
 | mobiliario | [bancada_montagem_03.png](montagem/bancada_montagem_03.png) | Bancada genérica 03 | 192×128 |
 
-Nenhum commit ou push foi realizado. Arte e galeria não implementam gameplay.

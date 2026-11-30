@@ -2,12 +2,12 @@
 
 [Lote A01–A08: specs de correção, relatos e estado das issues](correcoes/README.md). Correções integradas ao main pelo PR #9; issues #1–#8 concluídas.
 
-A pedido do usuário, as specs foram implementadas em conjunto para validação posterior, substituindo a espera por OK entre incrementos. Abra o projeto no Godot 4.6.3 e pressione F5.
+A pedido do usuário, as specs foram implementadas em conjunto para validação posterior, substituindo a espera por OK entre incrementos. Abra o projeto no Godot 4.7 e pressione F5.
 
 Consulte [a cobertura atual e as limitações](IMPLEMENTACAO_INTEGRADA.md). A implementação não equivale a aprovação humana ou certificação de todas as plataformas. As decisões revisadas em [decisions.md](decisions.md) prevalecem sobre os trechos históricos do GDD.
 
 
-**Caminhos da Unifor: O Desafio do Conhecimento** é organizado por SDD (Spec-Driven Development), conforme confirmação do usuário. As dez specs têm implementação integrada para teste. As features F01–F06 estão implementadas na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11), que permanece aberto para revisão humana; isso não indica integração ao main. [Auditoria final de 15/11/2026](../docs/auditorias/2026-11-15/README.md).
+**Caminhos da Unifor: O Desafio do Conhecimento** é organizado por SDD (Spec-Driven Development), conforme confirmação do usuário. As dez specs têm implementação integrada para teste. As features F01–F06 foram integradas ao main pelo [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11); as features F07–F11 vieram em seguida. [Auditoria final de 15/11/2026](../docs/auditorias/2026-11-15/README.md).
 
 O jogo de gerenciamento casual 2D top-down no Godot 4 permite atender estudantes e recuperar o Festival da Saúde e Cultura. A cena inicial é `scenes/jogo/campanha.tscn`; a sala da Spec 1 e a galeria original foram preservadas. DEC-65 substituiu a espera de DEC-64 entre incrementos; DEC-75 autoriza sincronizar o GitHub e concluir as issues implementadas.
 
@@ -19,9 +19,8 @@ O jogo de gerenciamento casual 2D top-down no Godot 4 permite atender estudantes
 
 1. Consulte [fontes e estado real](00-fontes-e-estado.md).
 2. Revise as [decisões abertas](decisions.md), especialmente as que bloqueiam o primeiro incremento.
-3. Siga a [ordem de implementação](roadmap.md), usando as dependências de cada spec.
-4. Para cada incremento, transforme os cenários de aceite em verificação de comportamento antes de implementar. Registre os resultados de uma build executada; não marque uma spec como pronta pela existência de arquivos.
-5. Mantenha a [rastreabilidade](traceability.md) ao alterar requisitos ou incorporar novas decisões.
+3. Para cada incremento, transforme os cenários de aceite em verificação de comportamento antes de implementar. Registre os resultados de uma build executada; não marque uma spec como pronta pela existência de arquivos.
+4. Mantenha a [rastreabilidade](traceability.md) ao alterar requisitos ou incorporar novas decisões.
 
 ## Specs por domínio
 
@@ -71,12 +70,9 @@ Os extratos tornam as evidências acessíveis no repositório sem depender dos c
 
 Esses estados registram aprovação de design, não implementação ou aceite executado.
 
-## Estado anterior de implementação — DEC-64 (substituído por DEC-65)
-
-Spec 1: implementada para validação humana, com 21 verificações automatizadas aprovadas em Godot 4.6.3 e capturas reais. Consulte [o roteiro](../tests/VALIDAR_SPEC_01.md). Não avançar à Spec 2 até o OK do usuário. Os estados de design e propostas de incrementos anteriores não substituem esse gate. Nenhum commit ou push foi realizado nesta implementação.
 ## Estado vigente — DEC-65
 
-Campanha integrada implementada para testes, com 102 verificações automatizadas aprovadas. O usuário avaliará o conjunto. Windows, gamepads físicos, revisão editorial e aceite acadêmico de pilha/DAG continuam pendentes, conforme `IMPLEMENTACAO_INTEGRADA.md`.
+A implementação foi inicialmente feita spec por spec, com aprovação do usuário entre elas (DEC-64). A DEC-65 substituiu esse fluxo pela implementação integrada. A campanha integrada foi implementada para testes, com 102 verificações automatizadas aprovadas na primeira entrega; a contagem atual está no [README](../README.md#como-verificar). O usuário avaliará o conjunto. Windows, gamepads físicos, revisão editorial e aceite acadêmico de pilha/DAG continuam pendentes, conforme `IMPLEMENTACAO_INTEGRADA.md`.
 
 ## Features posteriores
 
@@ -91,4 +87,16 @@ Campanha integrada implementada para testes, com 102 verificações automatizada
 - [F05 — Passa-pratos visto de cima](features/F05-esteira-de-entrega.md): issue #15; tampo superior, abertura e confirmação do kit; DEC-74 integra a parede ao asset, com azulejos claros, azul e madeira.
 - [F06 — Bancadas de coleta vistas de cima](features/F06-bancadas-de-coleta-topdown.md): issue #16; tampo amplo, lugares separados e foco fiel ao material coletado.
 
-As duas features foram implementadas após a autorização “faça”. [Capturas e verificação atuais](../docs/features/F05-paredes/README.md). DEC-75 autoriza publicar o incremento e encerrar as issues concluídas; avaliação visual humana e merge do PR #11 permanecem separados dessa conclusão técnica.
+As duas features foram implementadas após a autorização “faça”. [Capturas e verificação atuais](../docs/features/F05-paredes/README.md). DEC-75 autoriza publicar o incremento e encerrar as issues concluídas; o PR #11 foi integrado ao main; a avaliação visual humana permanece separada dessa conclusão técnica.
+
+## Interface e personagens — F07 a F11
+
+- [F07 — Menu inicial do festival](features/F07-menu-inicial.md): capa animada do campus com o logo ilustrado.
+- [F08 — Preparar a jornada](features/F08-preparacao-festival.md): escolha de modo, dupla e controles. [Capturas](../docs/features/F08/).
+- [F09 — Rota do campus](features/F09-rota-campus.md): mapa com as quatro paradas liberadas em sequência e identidade visual do festival.
+- [F10 — Movimento e reações dos personagens](features/F10-personagens.md): passos, gestos de interação e sons por área.
+- [F11 — Interface de atendimento](features/F11-hud-atendimento.md): cartões dos passa-pratos, filas e avisos nas fases.
+
+## Correções posteriores
+
+- [A10 — Distribuição dos alunos entre as três filas](correcoes/A10-distribuicao-filas.md): issue #18, regra DEC-90.
