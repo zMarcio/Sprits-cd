@@ -1,129 +1,146 @@
-# Caminhos da Unifor — protótipo em Godot
+# Caminhos da Unifor — O Desafio do Conhecimento
 
-Protótipo integrado com campanha de quatro fases e pacote de 16 personagens, cada um em sua própria pasta, com frente, costas e um ciclo curto de caminhada. Use **Godot 4.6.3** para executar e testar o projeto.
+Jogo 2D de gerenciamento casual, feito em Godot, em que um ou dois jogadores montam kits e atendem alunos da Unifor para salvar o Festival de Saúde e Cultura do campus.
 
-## Baixar, testar e reportar problemas
+Repositório: <https://github.com/zMarcio/Sprits-cd>
 
-- [Como baixar o ZIP, clonar e abrir no Godot](docs/instalacao/README.md).
-- [Como reportar um bug e escolher sua spec](docs/bugs/README.md).
-- [Abrir uma issue de correção no GitHub](https://github.com/zMarcio/Sprits-cd/issues/new?template=bug_report.yml).
-- [Padrão de contribuição e correção](CONTRIBUTING.md) · [Instruções para IA/agentes](AGENTS.md).
+## Resumo para quem vai avaliar
 
-Bugs usam o título **`[BUG][SPEC-XX] descrição`**, por exemplo `[BUG][SPEC-02] Kit duplica ao retirar da mesa`. O formulário pede spec, versão, reprodução, esperado/observado e evidências; ao enviá-lo no GitHub, a issue é criada. Se não souber a spec, use TRIAGEM conforme o guia. Cada correção deve vincular a issue, o requisito e sua validação.
+- **Problema:** criar um jogo jogável do início ao fim que una mecânicas de atendimento sob pressão de tempo, temas da vida universitária (Medicina, Direito, Educação Física, Artes, ENADE e saúde mental) e estruturas de dados aplicadas.
+- **Solução:** uma campanha com quatro fases no campus (Biblioteca, Parque/Praça, Espaço Cultural e Festival). Em cada fase o jogador coleta componentes, monta kits numa mesa e entrega cada kit ao primeiro aluno da fila certa antes que a paciência acabe.
+- **Algoritmos implementados à mão:** filas FIFO, min-heap de urgência, A* com cache para a rota dos alunos, BFS para liberar as fases, hash canônico de receitas, validação de dependências com Kahn e pilha para a navegação entre telas.
+- **Resultado:** o jogo abre sem erros, e as quatro fases podem ser concluídas e salvas. Mais de 3.700 verificações automatizadas passam na versão atual, incluindo um teste que percorre o ciclo coletar → montar → entregar e a conclusão das quatro fases (veja [Como verificar](#como-verificar)).
 
-## Novo layout de atendimento (F01)
+## O que foi entregue
 
-A campanha tem câmera fixa sobre a planta, três filas com pedidos individuais e decoração temática na área de trabalho. Os sprites originais dos personagens foram mantidos por decisão do usuário. Veja a [spec da feature #10](specs/features/F01-topdown-atendimento-mapas.md) e as [capturas e validação](docs/features/F01/README.md).
+**Jogo final e funcional**
 
-## Bancadas, fundos e alunos por mapa (F02–F04)
+- **Campanha completa** com quatro fases liberadas em sequência, metas de pontos, cronômetro, pins culturais e recordes. O fluxo está em [`scripts/jogo/jogo.gd`](scripts/jogo/jogo.gd) e as fases em [`data/fases.json`](data/fases.json).
+- **Mecânica central de atendimento:** cada jogador carrega um item por vez, deposita componentes na mesa, o kit é montado automaticamente quando a receita fica completa e é entregue no passa-pratos. As regras estão em [`scripts/jogo/rodada.gd`](scripts/jogo/rodada.gd) e as 7 receitas em [`data/catalogo.json`](data/catalogo.json).
+- **Três filas de alunos** com paciência individual, alunos ansiosos (ENADE) e distribuição pela fila menos ocupada.
+- **Eventos:** rajadas de vento com aviso que empurram o jogador e trocam componentes, e um veterano rival que bagunça as bancadas e pode ser afastado.
+- **Acolhimento:** a partir da segunda fase, um aluno com pouca paciência pode ser acolhido para não abandonar a fila.
+- **Pontuação** com combo e penalidades: −10 pontos por entrega errada e −20 por aluno que desiste.
+- **Dois modos:** Normal (com cronômetro) e Tranquilo (sem cronômetro), cada um com seu próprio progresso.
+- **Cooperativo local** para dois jogadores, no teclado ou em gamepads ([`scripts/jogador/`](scripts/jogador/)).
+- **Interface:** menu inicial animado, preparação da dupla, mapa do campus, HUD de atendimento, pausa com receitas, álbum de pins e opções com remapeamento de teclas, escala de interface de 100/125/150%, paleta alternativa e efeitos reduzidos ([`scripts/ui/`](scripts/ui/)).
+- **Save** com arquivo de backup e recuperação de arquivo corrompido ([`scripts/jogo/progresso.gd`](scripts/jogo/progresso.gd)).
+- **Arte e áudio:** 16 personagens animados ([`personagens/`](personagens/README.md)), cenários, itens e sons originais sintetizados ([`audio/`](audio/ORIGEM.md)).
 
-Materiais ficam sobre bancadas de estoque. Pegue um componente, leve à mesa de montagem e complete o kit. O fundo original do lugar aparece ao redor da planta, com móveis e piso correspondentes dentro da área do jogador. Os sprites originais continuam em uso.
+**Documentação de projeto**
 
-| Mapa | Alunos | Tipos de materiais |
-| --- | --- | --- |
-| Biblioteca | Medicina e Direito | 4 |
-| Parque/Praça | Educação Física e ENADE | 7 |
-| Cultural | Artes/Design e ENADE | 7 |
-| Festival | Todos os perfis | 15 |
+- [Especificações](specs/README.md) das dez áreas do jogo, com as [decisões de design](specs/decisions.md) que substituíram partes do GDD original.
+- [Extratos do GDD e do documento narrativo](specs/sources/), as fontes originais do projeto.
+- [Evidências de teste](docs/auditorias/2026-11-15/README.md) com capturas renderizadas.
+- [Trailer conceitual](videos/README.md) de 60 segundos.
 
-Pedidos, montagem, receitas da pausa e componentes respeitam o mesmo escopo. [Specs, fotos e validação](docs/features/F02-F04/README.md).
+### Fora do escopo e próximos passos
 
-## Janelas de entrega e bancadas vistas de cima (F05–F06)
+- Não foi testado no Windows nem com gamepads físicos. Os testes rodaram em Linux, e os gamepads foram simulados.
+- Os diálogos são apenas em texto, sem dublagem.
+- Não há executável nativo no repositório. O jogo é aberto pelo Godot ou exportado como explicado abaixo.
+- Os valores de balanceamento e de acolhimento são provisórios e estão em [`data/ajustes.json`](data/ajustes.json).
+- O inventário de três itens e a montagem em etapas descritos no GDD original foram substituídos por decisão de design (DEC-18): um item por jogador e montagem direta na mesa.
 
-Três passa-pratos de cozinha vistos de cima mostram os kits apoiados no tampo após a entrega aceita. Parede e balcão acompanham o asset com azulejos claros, acabamento azul e madeira. As bancadas de coleta têm tampo superior, componentes separados e foco por material. Os sprites originais continuam em uso. [Specs, fotos e testes atuais](docs/features/F05-paredes/README.md). Implementação disponível na branch do PR #11, para avaliação humana. [Verificação final das quatro fases](docs/auditorias/2026-11-15/README.md).
+## Como rodar
 
-## Jogar a campanha integrada
+**Pré-requisito:** [Godot Engine 4.7](https://godotengine.org/download/), versão Standard (sem .NET). O projeto foi testado com a 4.7.2. Não há outras dependências nem variáveis de ambiente.
 
-Requer **Godot 4.6.3**. Importe `project.godot`, aguarde as imagens e pressione **F5**.
+1. Clone o repositório (ou baixe o ZIP em **Code → Download ZIP** e extraia a pasta inteira):
 
-Menu → Jogar/Continuar → modo Normal ou Tranquilo → protagonistas/controles → mapa. A campanha tem Biblioteca, Parque/Praça, Espaço Cultural e Festival. Conclua as fases para conquistar seus pins culturais.
+   ```sh
+   git clone https://github.com/zMarcio/Sprits-cd.git
+   cd Sprits-cd
+   ```
 
-- P1: **WASD**, **E** interagir, **Q** descartar, **Espaço** acolher.
-- P2: **setas**, **Enter**, **Shift direito**, **Ctrl direito**.
-- Gamepad associado: analógico/direcional, **A**, **X**, **Y**; **Start** pausa.
-- Nas mesas: toque em interação seleciona o próximo item; segure **0,4 s** para retirar. Com item nas mãos, interação deposita componente compatível ou entrega no balcão.
-- **Esc** abre pausa, receitas e opções. Dois jogadores compartilham duas mesas e o mesmo objetivo.
+2. Abra o Godot, clique em **Importar**, escolha o arquivo `project.godot` e aguarde a importação das imagens.
+3. Pressione **F5** para jogar.
 
-Há sete kits, três filas por mapa, ansiedade, vento direcional, rival, pontuação/combo, quatro pins, álbum, opções e save com backup. O Modo Tranquilo não tem cronômetro e conserva progresso separado.
+Também é possível abrir direto pelo terminal: `godot --path .` (se o Godot estiver instalado pelo Flatpak, use `flatpak run org.godotengine.Godot --path .`).
 
-Veja [o roteiro de teste integrado](tests/VALIDAR_INTEGRADO.md) e [a cobertura por spec, parâmetros provisórios e limites](specs/IMPLEMENTACAO_INTEGRADA.md). A sala antiga de validação da Spec 1 foi preservada em `scenes/validacao/spec_01.tscn` (F6) e no menu.
+**Controles**
 
-## Abrir a galeria original
+- Jogador 1: **WASD** move, **E** interage, **Q** descarta e **Espaço** acolhe.
+- Jogador 2: **setas** movem, **Enter** interage, **Shift direito** descarta e **Ctrl direito** acolhe.
+- Gamepad: analógico ou direcional move, **A** interage, **X** descarta, **Y** acolhe e **Start** pausa.
+- Junto da mesa e com as mãos livres, toque em interagir para escolher o item e segure por 0,4 s para retirá-lo.
+- **Esc** abre a pausa, as receitas e as opções.
 
-1. Baixe e extraia o ZIP ou clone este repositório.
-2. No Godot, escolha **Importar** e selecione `project.godot`.
-3. Aguarde a importação das imagens e pressione **F6** na cena `demo/galeria.tscn`, para executar a galeria; **F5** abre a campanha integrada.
-4. Clique em um dos 16 personagens. Use **WASD** ou **setas** para andar. **Tab** seleciona o próximo; **V** alterna a galeria inteira entre frente e costas.
+**Roteiro de uma partida:** Jogar → escolher modo, dupla e controles → mapa → Biblioteca → ler a orientação do Chanceler → coletar, montar e entregar até a meta. O roteiro detalhado para testar está em [`tests/VALIDAR_INTEGRADO.md`](tests/VALIDAR_INTEGRADO.md).
 
-O ciclo é inicial, com três poses por direção: parado e duas variações de passo. Há pequenas variações de desenho entre poses. O pacote cobre frente/costas; deslocamentos horizontais usam a última orientação vertical. Não inclui vistas laterais, corrida ou animações de interação.
-
-## Pastas
-
-```text
-personagens/
-  01_calouro/
-    spritesheet.png          # PNG transparente exclusivo do personagem
-    frente_parado.tres       # Textura individual, recorte já configurado
-    frente_passo_1.tres
-    frente_passo_2.tres
-    costas_parado.tres
-    costas_passo_1.tres
-    costas_passo_2.tres
-    animacoes.tres            # SpriteFrames pronto
-    personagem.tscn          # Cena com movimento e colisão nos pés
-    regioes.json              # Coordenadas e dimensões dos recortes
-    README.md
-  02_caloura/
-  ...
-  16_cultura_sanfona/
-scripts/personagem.gd        # Controle compartilhado
-demo/galeria.tscn             # Apresentação interativa
-demo/verificar.gd            # Validação sem janela
-project.godot
-```
-
-Cada personagem tem seu próprio PNG. As seis poses individuais são arquivos `.tres` do tipo **AtlasTexture**, que referenciam esse PNG: o Godot pode usá-los como texturas separadas sem precisar recortar manualmente ou duplicar pixels. Preserve o PNG junto aos `.tres`. As margens dos recortes alinham o centro e a base dos pés.
-
-## Elenco
-
-| Pastas | Personagens |
-| --- | --- |
-| 01–04 | Calouro, Caloura, Chanceler, Veterano rival |
-| 05–07 | Medicina com livro, Direito, Medicina com óculos |
-| 08–10 | Educação Física com bola, garrafa e toalha |
-| 11–13 | Praça: maçã, chá e cartilha de saúde |
-| 14–16 | Artes com pincel, Design com cordel e Cultura com sanfona |
-
-Total: 12 estudantes e 4 personagens centrais; 96 poses distribuídas em 16 folhas.
-
-## Usar no seu jogo
-
-Copie a pasta `scripts` e as pastas desejadas de `personagens` para a raiz do outro projeto, mantendo os caminhos. Arraste `personagem.tscn` para sua fase. A origem do personagem fica nos pés. A velocidade pode ser ajustada no Inspector. Para NPC, desmarque `Controlavel` e implemente seu deslocamento no controlador do jogo.
-
-Se preferir apenas o visual, adicione um `AnimatedSprite2D` e atribua `animacoes.tres` ao campo **Sprite Frames**. As animações disponíveis são `idle_down`, `walk_down`, `idle_up` e `walk_up`. A caminhada roda a 7 quadros por segundo na sequência passo 1 → parado → passo 2 → parado. Ajuste o FPS no editor conforme a velocidade de deslocamento.
-
-As imagens originais são grandes. As cenas prontas já reduzem os personagens para aproximadamente 84 pixels de altura. Para usar na resolução de jogo 640×360, reduza a escala do `AnimatedSprite2D` pela metade para aproximadamente 42 pixels, sem alterar a escala do `CharacterBody2D`; ajuste também sua colisão. Não use Hframes/Vframes: os recursos AtlasTexture já compensam o alinhamento dos desenhos.
-
-## Compartilhar no GitHub
-
-Todos os arquivos necessários estão neste diretório. A pasta `.godot/` é cache local e já está no `.gitignore`. Versione os PNG, `.tres`, `.tscn`, `.gd`, `.uid`, arquivos `.import` e `project.godot`. Os colegas podem clonar e abrir o projeto sem instalar dependências adicionais além do Godot.
-
-Se usar o ZIP em um repositório já existente, copie os arquivos preservando outras alterações. O envio de commit e push deve ser feito no branch escolhido pela equipe. Este pacote não pressupõe que houve publicação no GitHub.
-
-## Validação
-
-Após importar as imagens no editor, o teste funcional pode ser executado pelo terminal:
+**Gerar um pacote do jogo:** o comando abaixo exporta o conteúdo para o arquivo `caminhos.pck` (cerca de 85 MB), na pasta acima do projeto. Ele roda com `godot --main-pack ../caminhos.pck`. Gerar um executável nativo exige instalar os templates de exportação do Godot 4.7.
 
 ```sh
-godot --headless --path . --script res://demo/verificar.gd
+godot --headless --path . --export-pack Linux ../caminhos.pck
 ```
 
-Ele carrega as 16 cenas e 64 animações, verifica as texturas, observa o avanço dos frames, troca os personagens da galeria e simula movimento para frente/costas e parada. Não é uma avaliação automática da qualidade artística.
+## Como verificar
 
-## Referências
+Os testes são scripts do próprio Godot e rodam sem janela. Cada um imprime `PASS` por verificação e termina com um resumo JSON contendo `"status":"passed"` e `"failures":[]`. Execute na raiz do projeto, depois de importá-lo ao menos uma vez:
 
-Arte gerada a partir do elenco da primeira entrega e dos documentos DOCX do projeto. As costas são interpretações novas consistentes com as roupas. O PDF de storyboards não foi inspecionado devido ao limite de transferência; os protagonistas continuam como propostas originais.
+```sh
+godot --headless --path . --fixed-fps 60 --script res://tests/spec_01_test.gd               # 21 verificações: movimento, colisão e cooperativo
+godot --headless --path . --script res://tests/integracao/modelos_test.gd                    # 50: receitas, filas, heap, A*, BFS e save
+godot --headless --path . --fixed-fps 60 --script res://tests/integracao/cena_test.gd        # 31: ciclo completo e conclusão das 4 fases
+godot --headless --path . --fixed-fps 60 --script res://tests/integracao/opcoes_test.gd      # 8: opções, pausa e confirmação de saída
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f01_test.gd           # 1.101: layout top-down e filas
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f02_f04_test.gd       # 2.195: bancadas e escopo por mapa
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f02_movimento_test.gd # 122: partidas reais nos 4 mapas
+godot --headless --path . --fixed-fps 60 --script res://tests/features/f05_f06_test.gd       # 173: entrega e coleta
+godot --headless --path . --script res://demo/verificar.gd                                   # galeria dos 16 personagens
+```
 
-## Produção de vídeos
+As regressões das correções A01 a A07 ficam em `tests/correcoes/` e rodam da mesma forma, por exemplo `res://tests/correcoes/a01_test.gd`.
 
-A skill [Game Pitch Video Director](.agents/skills/game-pitch-video/SKILL.md) reúne as instruções para criar trailers narrativos de 60 segundos, investigar os materiais do jogo, distinguir imagens conceituais de gameplay real e validar a exportação final.
+Observações:
+
+- Alguns testes regravam os arquivos `*_resultado.json` com a versão do Godot usada. Isso é esperado.
+- As capturas de tela já geradas estão em [`tests/evidencias/`](tests/evidencias/) e em [`docs/`](docs/auditorias/2026-11-15/README.md). Para gerá-las de novo é preciso uma sessão gráfica: `godot --path . --audio-driver Dummy --fixed-fps 60 --script res://tests/integracao/visual_test.gd`.
+- Os testes automáticos não substituem jogar: Windows, gamepads físicos e o equilíbrio de dificuldade dependem de teste humano.
+
+## Estrutura do projeto
+
+```text
+project.godot          # Configuração do Godot; cena inicial scenes/jogo/campanha.tscn
+scenes/                # Cenas: campanha (jogo) e sala de validação da Spec 1
+scripts/
+  jogo/                # Regras da rodada, receitas, filas, A*, heap, save e cena da fase
+  jogador/             # Movimento, controles e cooperativo
+  ui/                  # Menus, mapa, HUD, pausa e estilo visual
+data/                  # Fases, receitas, pins e parâmetros de balanceamento (JSON)
+personagens/           # 16 personagens com sprites e animações
+assets/                # Itens, móveis, interface, logo e mapa do campus
+backgrounds/           # Fundos dos quatro locais
+audio/                 # Música e efeitos sintetizados
+demo/                  # Galeria de personagens e sua verificação
+tests/                 # Testes automatizados, resultados JSON e capturas
+specs/                 # Especificações, decisões de design e extratos do GDD
+docs/                  # Arquitetura, instalação, guia de bugs e evidências de testes
+videos/                # Trailer conceitual
+.github/               # Modelos de issue e pull request
+```
+
+Uma descrição de cada módulo está em [`docs/arquitetura.md`](docs/arquitetura.md).
+
+## Decisões técnicas
+
+- **Godot com GDScript e renderer Compatibility:** é gratuito, exporta para Linux e Windows e roda em máquinas modestas, como as de laboratório.
+- **Algoritmos próprios:** A*, heap e BFS foram escritos à mão (sem `AStarGrid2D`) porque demonstrar estruturas de dados era um requisito do projeto. O teste de navegação compara o custo do A* próprio com o do Godot.
+- **Regras separadas do desenho:** `rodada.gd` não depende da cena, o que permite testar as regras sem abrir janela.
+- **Dados em JSON:** fases e receitas ficam em `data/`, então o balanceamento muda sem mexer no código.
+- **Desenvolvimento guiado por especificações:** cada regra tem uma spec e uma decisão registrada, e cada correção aponta para uma issue e um teste.
+
+## Documentação adicional
+
+- [Arquitetura e fluxo do jogo](docs/arquitetura.md)
+- [Guia de instalação detalhado](docs/instalacao/README.md)
+- [Roteiro de teste manual](tests/VALIDAR_INTEGRADO.md)
+- [Especificações](specs/README.md), [decisões de design](specs/decisions.md) e [cobertura implementada](specs/IMPLEMENTACAO_INTEGRADA.md)
+- [Como reportar bugs](docs/bugs/README.md) e [como contribuir](CONTRIBUTING.md)
+- [Personagens e galeria](personagens/README.md) e [assets de gameplay](assets/gameplay/README.md)
+
+## Autores
+
+Contribuições registradas no histórico do Git e nas specs: Marcio Paulo (zMarcio), Samuel De Francesco, Huan, finan e Eugenio (netoeugenio).
+
+Universidade de Fortaleza (Unifor).
