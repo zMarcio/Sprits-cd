@@ -13,7 +13,7 @@ Fontes: GDD-P124–P155, P162–P168; diretrizes narrativas§7. Metas de hardwar
 | ID | Contrato verificável |
 | --- | --- |
 | VAL-01 | Cada incremento tem cenário end-to-end executado numa build do jogo e ligação com IDs de requisitos. Registrar passou/falhou/não executado, ambiente, versão e artefato/commit correspondente. |
-| VAL-02 | FIFO, min-heap, hash, DAG/Kahn, A* próprio e BFS são verificadas como comportamentos/contratos e como presença da implementação exigida. AStarGrid2D não substitui A* próprio. DAG/Kahn é exigência original em reconciliação DEC-28 após retirada de intermediários pelo usuário; não inventar etapas para seus testes. O requisito acadêmico original de pilha permanece pendente de aplicação revisada em DEC-20: um espaço de transporte não demonstra, por si só, uso significativo de LIFO. Não marcar essa exigência como cumprida ou removida sem decisão explícita. |
+| VAL-02 | FIFO, min-heap, hash, DAG/Kahn, A* próprio e BFS são verificadas como comportamentos/contratos e como presença da implementação exigida. AStarGrid2D não substitui A* próprio. DAG/Kahn valida o grafo componente → kit do catálogo, sem etapas de jogo, e a pilha é demonstrada pela navegação entre telas, conforme DEC-91. |
 | VAL-03 | Relógio e RNG controláveis permitem repetir expiração, spawn, vento, empate de eventos e resultados. Fixar critérios estatísticos antes de usar amostras aleatórias como gate. |
 | VAL-04 | Verificar êxito/falha, retry, pausa, saída, save/reabertura, cooperação e Modo Tranquilo. Nenhuma celebração, avanço ou recompensa ocorre sem condição válida. |
 | VAL-05 | Alvo técnico: Compatibility/OpenGL 3.3, jogo interno 640×360 com escala inteira, Windows 11/Linux 64 bits; mínimo declarado 4 GB de RAM/GPU OpenGL 3.3. Versão Godot e máquina real de teste devem ser fixadas em DEC-14. |
@@ -27,7 +27,7 @@ Fontes: GDD-P124–P155, P162–P168; diretrizes narrativas§7. Metas de hardwar
 | Conjunto | Evidência a produzir | Quando |
 | --- | --- | --- |
 | Núcleo | Movimento, alcance, mãos vazias/ocupadas, recusa de segundo item, depósitos sucessivos na mesa, montagem de kit conforme regra aprovada, retirada única, entrega correta/errada, FIFO e resultado | I1 |
-| Algoritmos | Custos/rotas versus oráculo; invariantes de heap; limites dos intervalos aleatórios (distribuição/Poisson em revisão DEC-32); prazo igual por fase e início no spot; DAG/Kahn após resolução de DEC-28; hash com multiplicidade e filtro de componentes; BFScom bloqueios; demonstração de pilha após resolução de DEC-20 | I2 |
+| Algoritmos | Custos/rotas versus oráculo; invariantes de heap; limites dos intervalos aleatórios (sorteio uniforme limitado, DEC-91); prazo igual por fase e início no spot; DAG/Kahn sobre o catálogo (DEC-91); hash com multiplicidade e filtro de componentes; BFScom bloqueios; demonstração de pilha após resolução de DEC-20 | I2 |
 | Eventos | Aviso 2 s, colisão sob vento, coleta simultânea, rival afastado sem desfazer troca, elegibilidade de Saúde e registro separado de abandono | I3 |
 | Persistência e história | Desbloqueio sem/ com condição, final com falha/sucesso, retry preservando conquista, gravação/reabertura/erro, aparência e pluralização | I4 |
 | Interface e acesso | Teclado/gamepad P1/P2, remapeamento, paleta/símbolos, texto 100/125/150%, pausa/opções e tranquilo sem cronômetro | I4 |

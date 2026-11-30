@@ -28,8 +28,8 @@ O jogo de gerenciamento casual 2D top-down no Godot 4 permite atender estudantes
 | --- | --- | --- |
 | [01](01-jogador-e-cooperativo.md) | Movimento, entrada, cooperação local e colisão | P0: movimento; P2: cooperação completa |
 | [02](02-inventario-e-atendimento.md) | Transporte de um item, fornecimento, mesas de montagem e entrega | P0 |
-| [03](03-receitas-e-validacao.md) | Receitas diretas, hash e filtro de componentes | P0: catálogo e autocraft; DAG/Kahn em revisão DEC-28 |
-| [04](04-alunos-fila-e-paciencia.md) | FIFO, paciência, spawn Poisson e min-heap | P0: fila/paciência; P1: algoritmos e perfis |
+| [03](03-receitas-e-validacao.md) | Receitas diretas, hash e filtro de componentes | P0: catálogo e autocraft; Kahn valida o catálogo (DEC-91) |
+| [04](04-alunos-fila-e-paciencia.md) | FIFO, paciência, chegadas sorteadas por fase e min-heap | P0: fila/paciência; P1: algoritmos e perfis |
 | [05](05-navegacao-e-algoritmos.md) | Grid, A* próprio e cache de rotas | P1 |
 | [06](06-eventos-e-saude.md) | Ventos, rival e encaminhamento de Saúde | P2 |
 | [07](07-fases-campanha-e-save.md) | Rodada, pontos, quatro fases, BFS e persistência | P0: rodada; P2/P3: campanha e save |
@@ -65,7 +65,7 @@ Os extratos tornam as evidências acessíveis no repositório sem depender dos c
 
 - Spec 1: escolhas de design aprovadas em DEC-21.
 - Spec 2: fluxo central e penalidades/destino do kit aprovados (DEC-24/27/33); detalhes residuais de interface permanecem em DEC-25.
-- Spec 3: regras e sete receitas iniciais aprovadas em DEC-27/29; reconciliação acadêmica em DEC-28.
+- Spec 3: regras e sete receitas iniciais aprovadas em DEC-27/29; uso de DAG/Kahn definido em DEC-91.
 - Spec 4: design e parâmetros iniciais aprovados em DEC-33; balanceamento ainda deve ser verificado em gameplay. Próxima revisão: spec 5.
 
 Esses estados registram aprovação de design, não implementação ou aceite executado.

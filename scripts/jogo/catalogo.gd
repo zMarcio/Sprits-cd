@@ -38,6 +38,9 @@ func validate() -> bool:
 		for b in recipes:
 			if a.id != b.id and a.ingredients.size() < b.ingredients.size() and subset(a.ingredients, b.ingredients):
 				errors.append("Autocraft ambíguo entre %s e %s" % [a.id, b.id])
+	# Kahn só roda com IDs válidos; lista vazia indica ciclo no grafo componente -> kit.
+	if errors.is_empty() and dependency_order().is_empty():
+		errors.append("Ciclo nas dependências do catálogo")
 	return errors.is_empty()
 
 static func subset(part: Array, whole: Array) -> bool:

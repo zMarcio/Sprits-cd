@@ -44,7 +44,7 @@ Repositório: <https://github.com/zMarcio/Sprits-cd>
 
 ### Diferenças em relação ao GDD
 
-O jogo segue o [GDD original](docs-inicio/), mas algumas regras foram alteradas durante o desenvolvimento. Cada mudança está registrada em [`specs/decisions.md`](specs/decisions.md):
+O jogo segue o [GDD original](docs-inicio/), mas algumas regras foram alteradas durante o desenvolvimento. Cada mudança está registrada em [`specs/decisions.md`](specs/decisions.md), e a DEC-91 consolida como pilha, DAG e chegadas ficaram na versão entregue:
 
 - **Número de fases:** o GDD previa 10 fases (três em cada área e o Festival). O jogo tem quatro, uma por área, com dificuldade crescente (DEC-45).
 - **Inventário:** o GDD previa uma pilha de três itens com "desfazer". O jogo usa um item por jogador e a montagem em mesas, no estilo de cozinha cooperativa (DEC-18). A pilha continua presente na navegação entre telas.
@@ -159,6 +159,9 @@ Uma descrição de cada módulo está em [`docs/arquitetura.md`](docs/arquitetur
 
 ## Autores
 
-Contribuições registradas no histórico do Git e nas specs: Marcio Paulo (zMarcio), Samuel De Francesco, Huan, finan e Eugenio (netoeugenio).
+- Carlos Huan
+- Eugenio
+- Márcio Paulo
+- Samuel De Francesco
 
 Universidade de Fortaleza (Unifor).

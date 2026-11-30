@@ -78,7 +78,7 @@ Em 30/11/2026, com Godot 4.7.2/Linux, passaram as suítes `spec_01` (21), `model
 - FIFO por ponto, min-heap de urgência, hash de receitas, A* e BFS têm uso real no código.
 - Kahn valida o grafo real de dependências componente → kit, sem produtos intermediários de gameplay.
 - A navegação de menus usa uma pilha LIFO para retornar à tela de origem.
-- **DEC-20 e DEC-28 não estão automaticamente resolvidas:** o professor/equipe ainda precisa aceitar se esses usos atendem à exigência acadêmica original de pilha/DAG. Não foi reintroduzido inventário de três itens ou montagem por etapas.
+- [DEC-91](decisions.md) registra esses usos de pilha e de DAG/Kahn, e o sorteio uniforme limitado das chegadas, como a implementação entregue. Não foi reintroduzido inventário de três itens ou montagem por etapas.
 
 ## Como reproduzir a verificação
 
