@@ -76,7 +76,13 @@ godot --headless --path . --export-pack Linux ../caminhos.pck
 
 ## Como verificar
 
-Os testes são scripts do próprio Godot e rodam sem janela. Cada um imprime `PASS` por verificação e termina com um resumo JSON contendo `"status":"passed"` e `"failures":[]`. Execute na raiz do projeto, depois de importá-lo ao menos uma vez:
+Os testes são scripts do próprio Godot e rodam sem janela. Cada um imprime `PASS` por verificação e termina com um resumo JSON contendo `"status":"passed"` e `"failures":[]`. Execute na raiz do projeto. Num clone novo, importe os recursos primeiro (leva alguns minutos na primeira vez):
+
+```sh
+godot --headless --path . --import
+```
+
+Depois rode as suítes:
 
 ```sh
 godot --headless --path . --fixed-fps 60 --script res://tests/spec_01_test.gd               # 21 verificações: movimento, colisão e cooperativo
