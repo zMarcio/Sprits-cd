@@ -30,7 +30,7 @@ Repositório: <https://github.com/zMarcio/Sprits-cd>
 **Documentação de projeto**
 
 - [Especificações](specs/README.md) das dez áreas do jogo, com as [decisões de design](specs/decisions.md) que substituíram partes do GDD original.
-- [Extratos do GDD e do documento narrativo](specs/sources/), as fontes originais do projeto.
+- [Documentos originais do projeto](docs-inicio/): o GDD e o documento narrativo com os 57 storyboards, em `.docx`. Há também [extratos em Markdown](specs/sources/) com cada parágrafo numerado.
 - [Evidências de teste](docs/auditorias/2026-11-15/README.md) com capturas renderizadas.
 - [Trailer conceitual](videos/README.md) de 60 segundos.
 
@@ -41,6 +41,17 @@ Repositório: <https://github.com/zMarcio/Sprits-cd>
 - Não há executável nativo no repositório. O jogo é aberto pelo Godot ou exportado como explicado abaixo.
 - Os valores de balanceamento e de acolhimento são provisórios e estão em [`data/ajustes.json`](data/ajustes.json).
 - O inventário de três itens e a montagem em etapas descritos no GDD original foram substituídos por decisão de design (DEC-18): um item por jogador e montagem direta na mesa.
+
+### Diferenças em relação ao GDD
+
+O jogo segue o [GDD original](docs-inicio/), mas algumas regras foram alteradas durante o desenvolvimento. Cada mudança está registrada em [`specs/decisions.md`](specs/decisions.md):
+
+- **Número de fases:** o GDD previa 10 fases (três em cada área e o Festival). O jogo tem quatro, uma por área, com dificuldade crescente (DEC-45).
+- **Inventário:** o GDD previa uma pilha de três itens com "desfazer". O jogo usa um item por jogador e a montagem em mesas, no estilo de cozinha cooperativa (DEC-18). A pilha continua presente na navegação entre telas.
+- **Receitas por etapas (DAG e Kahn):** com a montagem direta não existem itens intermediários. O algoritmo de Kahn valida o grafo componente → kit ao carregar as receitas, mas não gera etapas de jogo (DEC-28).
+- **Chegada dos alunos:** o GDD previa um processo de Poisson. O jogo sorteia o intervalo entre chegadas dentro de limites por fase, para manter o ritmo previsível (DEC-32). Esse sorteio não é um processo de Poisson.
+- **Paciência:** o GDD previa uma queda exponencial. O jogo usa 60 segundos por aluno, reduzidos para 30 segundos no final da rodada Normal, o que deixa o tempo restante mais fácil de ler (DEC-87).
+- **Ação de Saúde:** o GDD previa encaminhar o aluno ao Parque Esportivo. O jogo usa a ação "acolher", que salva um aluno quase sem paciência a partir da segunda fase. Os valores dessa ação ainda são provisórios.
 
 ## Como rodar
 
@@ -121,6 +132,7 @@ audio/                 # Música e efeitos sintetizados
 demo/                  # Galeria de personagens e sua verificação
 tests/                 # Testes automatizados, resultados JSON e capturas
 specs/                 # Especificações, decisões de design e extratos do GDD
+docs-inicio/           # GDD e documento narrativo originais (.docx)
 docs/                  # Arquitetura, instalação, guia de bugs e evidências de testes
 videos/                # Trailer conceitual
 .github/               # Modelos de issue e pull request
