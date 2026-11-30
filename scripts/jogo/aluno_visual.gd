@@ -1,9 +1,11 @@
 extends Node2D
+const Layout = preload("res://scripts/jogo/campus_layout.gd")
 var student_id := -1
 var path: Array[Vector2] = []
 var destination := Vector2(INF, INF)
 var speed := 145.0
 var departing := false
+var entering := false
 var anxious := false
 var reduced := false
 var sprite: AnimatedSprite2D
@@ -26,6 +28,8 @@ func configure(id: int, profile: String, is_anxious: bool) -> void:
 	student_id = id
 	anxious = is_anxious
 	departing = false
+	entering = false
+	modulate.a = 1.0
 	reaction_left = 0.0
 	phase_time = posmod(id, 9) * 0.42
 	facing = "down"
@@ -69,6 +73,13 @@ func advance(delta: float) -> bool:
 		facing = "down"
 		sprite.flip_h = false
 	var walking := position.distance_squared_to(previous) > 0.01
+	if entering:
+		modulate.a = clampf((position.y - Layout.ENTRANCE.y) / (Layout.ENTRANCE_CLEAR.y - Layout.ENTRANCE.y), 0.0, 1.0)
+		if position.y >= Layout.ENTRANCE_CLEAR.y:
+			entering = false
+			modulate.a = 1.0
+	elif departing and position.y >= Layout.EXIT_INNER.y - 30.0:
+		modulate.a = clampf((Layout.EXIT_OUTER.x - position.x) / (Layout.EXIT_OUTER.x - Layout.EXIT_INNER.x), 0.0, 1.0)
 	var animation_name := ("walk_" if walking else "idle_") + facing
 	if sprite.animation != animation_name or not sprite.is_playing():
 		sprite.play(animation_name)

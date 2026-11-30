@@ -4,14 +4,15 @@ const VIEW := Rect2(0,0,1152,720)
 const WORK := Rect2(48,320,1056,300)
 const SPOTS := [Vector2(144,350),Vector2(496,350),Vector2(848,350)]
 const ENTRANCE := Vector2(576,144)
-const EXIT_INNER := Vector2(1104,480)
-const EXIT_OUTER := Vector2(1110,480)
-const SPAWNS := [Vector2(576,96)]
+const ENTRANCE_CLEAR := Vector2(576,184)
+const EXIT_INNER := Vector2(1080,480)
+const EXIT_OUTER := Vector2(1124,480)
+const SPAWNS := [ENTRANCE]
 const QUEUE_STEP := 56.0
 
 static func exit_path(start: Vector2) -> Array[Vector2]:
 	# O corredor da fila segue pela borda superior e desce pela lateral visível.
-	return [Vector2(start.x,170),Vector2(1120,170),Vector2(1120,480),EXIT_OUTER]
+	return [Vector2(start.x,170),Vector2(1074,170),Vector2(1074,480),EXIT_OUTER]
 
 static func queue_position(queue: int, index: int) -> Vector2:
 	return Vector2(SPOTS[queue].x+index*QUEUE_STEP,276)

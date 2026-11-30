@@ -57,11 +57,11 @@ func _draw() -> void:
 	for prop in Layout.props(game.selected_phase):Decor.draw_prop(self,prop,theme)
 	# Parede revestida e balcão compartilham a arte do passa-pratos visto de cima.
 	Wall.draw(self,game.icon(Wall.TEXTURE))
-	Decor.draw_doors(self, font)
 	for q in 3:
 		var target := Vector2(Layout.SPOTS[q].x, 184)
 		_draw_route(PackedVector2Array([Vector2(576, 166), Vector2(576, 171), Vector2(target.x, 171), target]))
-	_draw_route(PackedVector2Array([Vector2(1060, 171), Vector2(1120, 171), Vector2(1120, 480), Layout.EXIT_OUTER]))
+	_draw_route(PackedVector2Array([Vector2(1060, 171), Vector2(1074, 171), Vector2(1074, 480), Layout.EXIT_OUTER]))
+	Decor.draw_doors(self, font, game.selected_phase)
 	Avisos.feedback(self,self)
 	for i in game.round_state.tables.size():
 		var tpos: Vector2 = game.table_position(i)

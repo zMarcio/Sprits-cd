@@ -522,6 +522,8 @@ func _spawn_student() -> void:
 	var actor := _new_actor()
 	actor.configure(id,student.profile,student.anxious)
 	actor.position = spawn
+	actor.entering = true
+	actor.modulate.a = 0.0
 	actor.reduced = store.options.reduced
 	actors[id] = actor
 
@@ -540,7 +542,12 @@ func _sync_students(delta: float) -> void:
 		var goal := queue_position(student.queue,index)
 		if actor.destination != goal:
 			actor.destination = goal
-			actor.path = navigation.path(actor.position,goal)
+			if actor.entering:
+				var route: Array[Vector2] = [Layout.ENTRANCE_CLEAR]
+				route.append_array(navigation.path(Layout.ENTRANCE_CLEAR,goal))
+				actor.path = route
+			else:
+				actor.path = navigation.path(actor.position,goal)
 		actor.reduced = store.options.reduced
 		if actor.advance(delta) and actor.position.distance_to(goal) < 2:
 			round_state.arrive(id)

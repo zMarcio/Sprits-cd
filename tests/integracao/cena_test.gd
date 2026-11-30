@@ -29,7 +29,10 @@ func run_tests() -> void:
 	check(game.round_state.remaining==initial,"CAM: introdução não consome tempo")
 	game.round_state.rng.seed=57
 	game.begin_round()
+	var entering_actor: Node2D=game.actors.values()[0]
+	check(entering_actor.entering and entering_actor.modulate.a==0.0,"NAV: aluno começa oculto no portal de entrada")
 	await frames(200)
+	check(not entering_actor.entering and entering_actor.modulate.a==1.0,"NAV: aluno aparece ao cruzar o portal")
 	check(game.round_state.students.size()>0 and game.actors.size()==game.round_state.students.size(),"NAV: aluno spawna e ganha ator")
 	var first: int=game.round_state.students.keys()[0]
 	check(game.round_state.students[first].waiting,"NAV: aluno chega ao spot e inicia espera")
@@ -62,12 +65,14 @@ func run_tests() -> void:
 	check(not game.exiting.is_empty() and game.exiting[0].path[-1]==game.Layout.EXIT_OUTER,"NAV: aluno entregue caminha até a porta lateral")
 	var departing_actor: Node2D=game.exiting[0]
 	var animated_sideways := false
+	var faded_at_exit := false
 	for step in 200:
 		var previous_x: float=departing_actor.position.x
 		if departing_actor.advance(0.05):break
 		if departing_actor.position.x > previous_x + 0.1 and departing_actor.sprite.animation == "walk_down":
 			animated_sideways = true
-	check(animated_sideways and departing_actor.position.distance_to(game.Layout.EXIT_OUTER)<1,"NAV: saída mantém caminhada animada até a porta")
+		if departing_actor.modulate.a < 1.0:faded_at_exit = true
+	check(animated_sideways and faded_at_exit and departing_actor.position.distance_to(game.Layout.EXIT_OUTER)<1,"NAV: saída anima e desaparece dentro da porta")
 	initial=state.remaining
 	var position: Vector2=player.position
 	game.show_pause();await frames(30)

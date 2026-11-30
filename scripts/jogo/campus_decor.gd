@@ -9,26 +9,42 @@ static func box(c:CanvasItem,r:Rect2,color:Color,radius:int=6,border:Color=Color
 		s.set_border_width_all(2)
 	c.draw_style_box(s,r)
 
-static func draw_doors(c:CanvasItem,font:Font) -> void:
-	# Portal de ENTRADA ao norte com capacho e placa em pílula de alto contraste.
+static func draw_doors(c:CanvasItem,font:Font,stage:int) -> void:
+	var accents := [Color("72cbe1"),Color("84c68a"),Color("efa46d"),Color("ffd369")]
+	var woods := [Color("956a4c"),Color("8a7548"),Color("a05c48"),Color("9d6657")]
+	var accent:Color = accents[stage]
+	var wood:Color = woods[stage]
+	# A abertura escura recebe o aluno; moldura e letreiro variam com o local.
 	box(c,Rect2(536,154,80,18),Color(0.08,0.14,0.20,0.45),4)
-	box(c,Rect2(538,124,76,46),Color("153243"),7,Color("ffd369"))
-	box(c,Rect2(546,130,60,36),Color("b97f48"),4,Color("f0d39b"))
-	box(c,Rect2(552,134,22,28),Color("76543f"),2)
-	box(c,Rect2(578,134,22,28),Color("76543f"),2)
-	c.draw_circle(Vector2(571,149),2.0,Color("f5d77e"))
-	c.draw_circle(Vector2(581,149),2.0,Color("f5d77e"))
-	box(c,Rect2(539,104,74,18),Color("0e2536"),9,Color("ffd369"))
+	box(c,Rect2(538,124,76,46),Color("153243"),7,accent)
+	box(c,Rect2(546,130,60,36),Color("10232c"),3)
+	box(c,Rect2(548,132,14,32),wood,2,accent)
+	box(c,Rect2(590,132,14,32),wood,2,accent)
+	box(c,Rect2(539,104,74,18),Color("0e2536"),9,accent)
 	c.draw_string(font,Vector2(551,117),"ENTRADA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("fff4d6"))
-
-	# Portal de SAÍDA na lateral direita integrado à calçada de saída.
-	box(c,Rect2(1072,452,44,56),Color(0.08,0.14,0.20,0.42),4)
-	box(c,Rect2(1078,446,38,68),Color("153243"),7,Color("ffd369"))
-	box(c,Rect2(1084,452,26,56),Color("b97f48"),4,Color("f0d39b"))
-	box(c,Rect2(1088,458,18,44),Color("76543f"),2)
-	c.draw_circle(Vector2(1093,480),2.2,Color("f5d77e"))
-	box(c,Rect2(1042,424,68,18),Color("0e2536"),9,Color("ffd369"))
-	c.draw_string(font,Vector2(1051,437),"SAÍDA →",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("fff4d6"))
+	# Saída alinhada ao vão real da parede e ao último ponto da rota.
+	box(c,Rect2(1086,444,60,72),Color("153243"),7,accent)
+	box(c,Rect2(1094,452,44,56),Color("10232c"),3)
+	box(c,Rect2(1096,454,15,52),wood,2,accent)
+	c.draw_circle(Vector2(1106,480),2.2,Color("fff4d6"))
+	box(c,Rect2(1058,423,82,18),Color("0e2536"),9,accent)
+	c.draw_string(font,Vector2(1068,436),"SAÍDA →",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("fff4d6"))
+	# Símbolos próprios: livros, folhas, azulejos e bandeirolas.
+	match stage:
+		0:
+			for x in [565,574,583]:box(c,Rect2(x,139,6,17),accent,1)
+			for y in [463,473,483]:box(c,Rect2(1116,y,7,8),accent,1)
+		1:
+			for center in [Vector2(574,147),Vector2(583,147),Vector2(1119,478)]:
+				c.draw_circle(center,6,accent)
+				c.draw_line(center,center+Vector2(4,-8),Color("e4efc5"),1.5)
+		2:
+			for center in [Vector2(575,147),Vector2(584,147),Vector2(1119,480)]:
+				c.draw_colored_polygon(PackedVector2Array([center+Vector2(0,-7),center+Vector2(7,0),center+Vector2(0,7),center+Vector2(-7,0)]),accent)
+		3:
+			for x in [566,576,586,1116,1126]:
+				var y:=139 if x<1000 else 466
+				c.draw_colored_polygon(PackedVector2Array([Vector2(x,y),Vector2(x+8,y),Vector2(x+4,y+11)]),accent)
 
 static func plant(c:CanvasItem,r:Rect2,flowers:bool=false) -> void:
 	var center:=r.get_center()
