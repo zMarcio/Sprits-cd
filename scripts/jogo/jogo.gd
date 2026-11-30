@@ -60,6 +60,7 @@ var input_error := ""
 var binding_notice: Label
 var feedback := ""
 var feedback_time := 0.0
+var board_redraw_due := 0.0
 var feedback_kind := ""
 var rival_notice := ""
 var rival_notice_time := 0.0
@@ -203,6 +204,7 @@ func show_menu() -> void:
 	sound.stop_speech()
 	screen = "menu"
 	world.hide()
+	board.queue_redraw()
 	for player in players:
 		player.enabled = false
 		player.reset_inputs()
@@ -295,6 +297,7 @@ func show_map() -> void:
 	sound.stop_speech()
 	screen = "map"
 	world.hide()
+	board.queue_redraw()
 	for player in players:
 		player.enabled = false
 		player.reset_inputs()
@@ -362,6 +365,7 @@ func start_phase(index: int) -> void:
 	get_tree().paused = false
 	_clear_world()
 	world.show()
+	board.queue_redraw()
 	round_state = Round.new()
 	round_state.setup(phases[index],mode == "tranquilo",SessaoJogador.cooperative)
 	round_state.event.connect(_event)
@@ -477,6 +481,7 @@ func begin_round() -> void:
 	feedback = "Veja os pedidos. Pegue os componentes sobre as bancadas de estoque."
 	feedback_kind = ""
 	feedback_time = 8
+	board.queue_redraw()
 	_spawn_student()
 
 func _new_actor() -> Node2D:
@@ -791,7 +796,12 @@ func _physics_process(delta: float) -> void:
 		visual.queue_redraw()
 	for stock in stock_visuals:
 		stock.queue_redraw()
-	board.queue_redraw()
+	# O piso e os móveis são estáticos; redesenhar centenas de peças a 60 Hz
+	# sobrecarrega a renderização Compatibility na entrada da fase.
+	board_redraw_due = maxf(0.0, board_redraw_due - delta)
+	if board_redraw_due <= 0.0:
+		board.queue_redraw()
+		board_redraw_due = 0.1
 	hud.queue_redraw()
 
 func _process(delta: float) -> void:
@@ -807,6 +817,7 @@ func _event(kind: String, text: String) -> void:
 	feedback = text
 	feedback_kind = kind
 	feedback_time = 5
+	board.queue_redraw()
 	sound.play_effect(kind)
 
 func _input(event: InputEvent) -> void:

@@ -31,7 +31,8 @@ func run_test() -> void:
 	samples.sort()
 	var total:=0.0
 	for sample in samples:total+=sample
-	var report={"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_video_adapter_name(),"resolution":"1152x720","frames":samples.size(),"mean_ms":total/maxi(1,samples.size()),"p95_ms":samples[int(samples.size()*.95)],"peak_students":peak_students,"peak_actors":peak_actors,"astar_searches":game.navigation.searches,"astar_cache_hits":game.navigation.cache_hits,"seconds_wall":(Time.get_ticks_msec()-begin)/1000.0,"godot_static_memory_mib":OS.get_static_memory_usage()/1048576.0,"scope":"Teste headless; não mede renderização, GPU ou gamepad físico"}
+	var scope := "Teste headless; não mede renderização ou GPU" if RenderingServer.get_video_adapter_name().is_empty() else "Renderização local; não valida hardware mínimo ou gamepad físico"
+	var report={"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_video_adapter_name(),"resolution":"1152x720","frames":samples.size(),"mean_ms":total/maxi(1,samples.size()),"p95_ms":samples[int(samples.size()*.95)],"peak_students":peak_students,"peak_actors":peak_actors,"astar_searches":game.navigation.searches,"astar_cache_hits":game.navigation.cache_hits,"seconds_wall":(Time.get_ticks_msec()-begin)/1000.0,"godot_static_memory_mib":OS.get_static_memory_usage()/1048576.0,"scope":scope}
 	var file:=FileAccess.open("res://tests/integracao/desempenho_resultado.json",FileAccess.WRITE);file.store_string(JSON.stringify(report,"\t"));file.close()
 	print(JSON.stringify(report))
 	game.sound._exit_tree()

@@ -1,7 +1,7 @@
 extends Control
 ## Percurso desenhado sobre a ilustração, usando a mesma curva para trilha e caminhada.
 const Visual = preload("res://scripts/ui/festival_estilo.gd")
-const ART = preload("res://assets/ui/menu/campus_mapa.png")
+const ART = preload("res://assets/ui/menu/campus_mapa_unifor.png")
 const CAST := [preload("res://personagens/01_calouro/animacoes.tres"), preload("res://personagens/02_caloura/animacoes.tres")]
 const STOPS := [Vector2(231, 552), Vector2(411, 296), Vector2(649, 527), Vector2(792, 269)]
 const WAYPOINTS := [
