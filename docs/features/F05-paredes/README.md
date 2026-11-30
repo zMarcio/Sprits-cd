@@ -39,6 +39,4 @@ A suíte grava seu relatório padrão em `f05_topdown_resultado.json`; nesta rev
 
 ## Estado e preservação
 
-DEC-75 autoriza enviar esta revisão ao GitHub e marcar as features implementadas como concluídas. O PR #11 permanece aberto, sem merge no main nem publicação do ambiente. A feature existente continua sendo #15; não foi criada uma issue duplicada.
-
-As [capturas anteriores à parede integrada](../F05-topdown/README.md) continuam intactas. Cópia local dos arquivos anteriores em `/workspace/backups/pre-parede-passa-pratos-2026-11-15/`, com manifesto da base. O commit anterior também preserva os arquivos originais no histórico.
+O PR #11 foi integrado ao main. A feature corresponde à issue #15. As capturas das versões anteriores (esteira, janela frontal e passa-pratos sem parede) foram removidas desta pasta de documentação e podem ser recuperadas no commit `b38f7ed`. Rodar `parede_visual.gd` regrava as capturas desta pasta, e `f05_f06_visual.gd` grava as capturas das bancadas de coleta em `capturas/f06/`.

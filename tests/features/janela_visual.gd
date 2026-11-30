@@ -1,6 +1,6 @@
 extends SceneTree
-## Fixture renderizada no Godot: janelas de cozinha no lugar das esteiras.
-const OUTPUT="res://docs/features/F05-janela/capturas/"
+## Fixtures renderizadas do passa-pratos; base de parede_visual.gd.
+const OUTPUT="res://docs/features/F05-paredes/capturas/"
 var game:Node2D
 func _initialize():call_deferred("run")
 func capture(name:String):

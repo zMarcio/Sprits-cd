@@ -1,8 +1,10 @@
 extends SceneTree
 ## Fotos reais de fixtures Godot. Não sobrescreve as evidências das features anteriores.
-const OUTPUT="res://docs/features/F05-F06/capturas/"
+const OUTPUT="res://docs/features/F05-paredes/capturas/f06/"
 var game:Node2D
-func _initialize():call_deferred("run")
+func _initialize():
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT))
+	call_deferred("run")
 func capture(name:String):
 	game.board.queue_redraw();game.hud.queue_redraw()
 	for visual in game.table_visuals+game.stock_visuals+game.delivery_visuals:visual.queue_redraw()

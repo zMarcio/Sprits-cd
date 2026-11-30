@@ -2,7 +2,7 @@
 
 **Status atual — Done (implementação), DEC-75.** Código, assets e verificações disponíveis na branch do [PR #11](https://github.com/zMarcio/Sprits-cd/pull/11). [Auditoria final de 15/11/2026](../../docs/auditorias/2026-11-15/README.md). PR aberto para revisão; fechamento da issue não significa merge ou aceite humano completo.
 
-Autorização/implementação inicial: **implementada para teste humano** em 14/11/2026, após a autorização “faça”. Novos assets, render e verificações disponíveis em [validação e fotos](../../docs/features/F05-F06/README.md). Aceite visual humano pendente.
+Autorização/implementação inicial: **implementada para teste humano** em 14/11/2026, após a autorização “faça”. Novos assets, render e verificações disponíveis em validação e fotos (registro em `docs/features/F05-F06/`, removido; recuperável no commit `b38f7ed`). Aceite visual humano pendente.
 
 ## Pedido e problema observado
 
@@ -75,4 +75,4 @@ Produzir/importar a variante visual, ajustar planta e foco, executar os cenário
 
 ## Evidências da implementação
 
-Variante nova em `assets/gameplay/mobiliario/topdown/`; componentes e foco são camadas separadas. A coleta e o foco leem `round_state.sources`, e o HUD diferencia mãos livres/ocupadas. [Capturas de um/dois/três lugares e quatro mapas, testes e comparação](../../docs/features/F05-F06/README.md). Arte anterior preservada.
+Variante nova em `assets/gameplay/mobiliario/topdown/`; componentes e foco são camadas separadas. A coleta e o foco leem `round_state.sources`, e o HUD diferencia mãos livres/ocupadas. Capturas de um/dois/três lugares e quatro mapas, testes e comparação (registro em `docs/features/F05-F06/`, removido; recuperável no commit `b38f7ed`). Arte anterior preservada.
