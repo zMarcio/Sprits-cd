@@ -57,7 +57,7 @@ O caminho normal deve ser planejado para não ficar bloqueado, conforme intenç�
 ## Aceites adicionais
 
 - NAV-A08: em cada spawn permitido, verificar NPC inicialmente fora do campo visível e entrada caminhando; uma parte do trajeto deve aparecer antes da fila.
-- NAV-A09: com um spot atribuído e fila conhecida, a rota termina no fim dessa fila, não em outro ponto ou dentro de um móvel. Há três filas independentes conforme DEC-35; ponto escolhido pela proximidade ao spawn (DEC-37); o limite de alunos é global por mapa (DEC-36).
+- NAV-A09: com um spot atribuído e fila conhecida, a rota termina no fim dessa fila, não em outro ponto ou dentro de um móvel. Há três filas independentes conforme DEC-35; ponto escolhido pela menor ocupação com vaga e rota, empate sorteado (DEC-90, que substitui a proximidade ao spawn de DEC-37); o limite de alunos é global por mapa (DEC-36).
 
 - NAV-A10: com alunos entrando e esperando em diferentes pontos, a soma respeita o limite global do nível, sem três cotas independentes.
 - NAV-A11: protagonistas permanecem na área de trabalho e NPCs no trajeto externo; os pontos de entrega permitem interação entre essas áreas sem exigir que os atores cruzem seus limites.

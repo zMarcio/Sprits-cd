@@ -1,6 +1,6 @@
 {
-	"checks": 980,
-	"engine": "4.6.3-stable (official)",
+	"checks": 1101,
+	"engine": "4.7.2-stable (flathub)",
 	"failures": [],
 	"human_approval": "pending",
 	"status": "passed"

@@ -126,5 +126,17 @@
     "pull_request": 9,
     "merge_commit": "06f2105e17f6171670941c8d0bd4560f8cf297cb",
     "last_verified": "2026-11-15"
+  },
+  {
+    "id": "A10",
+    "primary_spec": "SPEC-04",
+    "title": "[BUG][SPEC-04] Alunos ocupam somente a fila central com o portal único",
+    "spec_path": "specs/correcoes/A10-distribuicao-filas.md",
+    "number": 18,
+    "url": "https://github.com/zMarcio/Sprits-cd/issues/18",
+    "state": "closed",
+    "implementation": "main",
+    "last_verified": "2026-11-30",
+    "state_reason": "completed"
   }
 ]

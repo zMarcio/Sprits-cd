@@ -22,7 +22,7 @@ Menu → Jogar → escolher modo, protagonistas e dispositivos → mapa → Bibl
 | 1 | Individual/coop, aparências complementares, teclado/gamepads, colisões e intenções ordenadas | Regressão automatizada; gamepads físicos não testados |
 | 2 | Um item, fontes, duas mesas no coop, seleção/retirada com revalidação e entrega atômica | Ciclo completo executado na cena |
 | 3 | Sete receitas, chave canônica/hash, filtro por multiconjunto, autocraft direto | Testes de catálogo, ordem, incompatibilidade e concorrência |
-| 4 | Três FIFO, reservas, limite cinco/fila e 4/5/6/6 no mapa, spawns/perfis, paciência, heap e penalidades | Testes de relógio, ansiedade e escopo |
+| 4 | Três FIFO com distribuição pela menor ocupação (DEC-90), reservas, limite cinco/fila e 4/5/6/6 no mapa, spawns/perfis, paciência, heap e penalidades | Testes de relógio, ansiedade e escopo |
 | 5 | Grid próprio, A* de oito vizinhos sem cortar cantos, menor caminho e cache versionado | Comparação de custo com AStarGrid2D, sem usá-lo no jogo |
 | 6 | Vento com avisos, mudança direcional e partículas; rival externo afastável; ansiedade; acolhimento | Parâmetros de Saúde provisórios, descritos abaixo |
 | 7 | Quatro fases, metas/tempo, combo 1–15%, pins, BFS, recordes, backup e recuperação | Estados de conclusão/save testados; balanceamento humano pendente |

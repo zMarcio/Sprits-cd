@@ -128,3 +128,7 @@ No Modo Tranquilo, consumir paciência a 0,5×; se aluno padrão ENADE for ansio
 ## DEC-69 — Evolução temática e bancadas
 
 A distribuição temática da [F04](features/F04-escopo-de-alunos-e-materiais.md) substitui a ampliação cumulativa de DEC-50: Biblioteca Medicina/Direito; Parque Educação Física/ENADE; Cultural Artes/Design/ENADE; Festival todos. Apenas receitas habilitadas desses perfis são sorteadas. Limites 4/5/6/6, paciência 40/30/23/18, intervalos e multiplicadores permanecem iguais.
+
+## Distribuição pela menor ocupação — DEC-90
+
+Com o portal central único de DEC-87/88, a proximidade de DEC-37/38 mandava todos os alunos para a fila central. DEC-90 substitui esse critério: o aluno novo vai para a fila com vaga, rota e menor ocupação (espera + reservas), com empate sorteado pelo RNG da rodada e sem troca de fila depois. Detalhes, causa e evidências em [A10](correcoes/A10-distribuicao-filas.md).

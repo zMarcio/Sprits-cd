@@ -493,20 +493,18 @@ func _new_actor() -> Node2D:
 		actor = actor_pool.pop_back()
 	return actor
 
-func _queue_for_spawn(spawn: Vector2) -> int:
+## DEC-90/A10: fila com vaga, rota e menor ocupação (espera + reservas); empate sorteado.
+func _choose_queue() -> int:
 	var candidates: Array = []
-	var shortest := INF
+	var fewest := 5
 	for i in 3:
-		if round_state.queues[i].size() >= 5:
+		var size: int = round_state.queues[i].size()
+		if size >= 5 or navigation.path(Layout.ENTRANCE_CLEAR,queue_position(i,size)).is_empty():
 			continue
-		var path := navigation.path(spawn,queue_position(i,0))
-		if path.is_empty():
-			continue
-		var length: float = navigation.length_of(path)
-		if length < shortest - 0.01:
-			shortest = length
+		if size < fewest:
+			fewest = size
 			candidates = [i]
-		elif absf(length-shortest) < 0.01:
+		elif size == fewest:
 			candidates.append(i)
 	if candidates.is_empty():
 		return -1
@@ -516,7 +514,7 @@ func _spawn_student() -> void:
 	if not round_state.can_spawn():
 		return
 	var spawn: Vector2 = SPAWNS[round_state.rng.randi_range(0,SPAWNS.size()-1)]
-	var queue := _queue_for_spawn(spawn)
+	var queue := _choose_queue()
 	if queue < 0:
 		feedback = "Nenhuma rota livre para os pontos. Chegadas suspensas."
 		return

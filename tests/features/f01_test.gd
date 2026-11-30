@@ -57,7 +57,8 @@ func run():
 					var bubble:Rect2=game.board.bubble_rect(game.queue_position(q,slot))
 					check(Rect2(0,80,1152,240).encloses(bubble),"balão enquadrado %d/%d"%[q,slot])
 					for other in range(slot+1,5):check(not bubble.intersects(game.board.bubble_rect(game.queue_position(q,other))),"balões sem sobreposição %d/%d/%d"%[q,slot,other])
-			check(game._queue_for_spawn(Vector2(576,-64))==1,"spawn central escolhe fila central %d/%s"%[phase,coop])
+			for q in 3:
+				for slot in 5:check(not game.navigation.path(game.Layout.ENTRANCE_CLEAR,game.queue_position(q,slot)).is_empty(),"portal alcança vaga %d/%d/%d/%s"%[q,slot,phase,coop])
 			var solids:int=0
 			for child in game.world.get_children():
 				if child is StaticBody2D:solids+=1
@@ -110,12 +111,43 @@ func run():
 				var bounds:=Rect2(at+(Vector2(0,-230)-texture.get_size()/2)*.12,texture.get_size()*.12)
 				check(not bounds.intersects(game.board.bubble_rect(at)),"balão não cobre sprite original "+folder+animation+str(frame))
 				check(bounds.size.x<game.Layout.QUEUE_STEP,"largura original cabe na fila "+folder+animation+str(frame))
-	# Vaga: spawn mais próximo redireciona quando a fila preferida atinge cinco.
+	# A10/DEC-90: distribuição pela menor ocupação, com empate pelo RNG da rodada.
+	for phase in 4:
+		game.start_phase(phase);game.begin_round();game.set_physics_process(false)
+		var dist_state=game.round_state
+		for id in dist_state.students.keys():dist_state.remove_student(id)
+		var cap:int=int(dist_state.phase.cap)
+		for i in cap:
+			dist_state.arrival_due=0;dist_state.spawn_blocked=false
+			var picked:int=game._choose_queue()
+			check(picked>=0 and dist_state.spawn(picked)>0,"chegada distribuída %d/%d"%[phase,i])
+		var sizes:Array=dist_state.queues.map(func(queue):return queue.size())
+		check(sizes.min()>=1 and sizes.max()-sizes.min()<=1,"três filas ocupadas e equilibradas %d %s"%[phase,sizes])
+		check(not dist_state.can_spawn(),"teto global preservado %d"%phase)
 	game.start_phase(3);game.begin_round();game.set_physics_process(false)
 	var final_state=game.round_state
 	for id in final_state.students.keys():final_state.remove_student(id)
-	for i in 5:check(final_state.spawn(1,"padrao","kit_enade")>0,"reserva central "+str(i))
-	check(game._queue_for_spawn(Vector2(576,-64)) in [0,2],"fila central cheia redireciona para vaga")
+	# AC-02: {2,0,1} escolhe a fila vazia.
+	for q in [0,0,2]:final_state.spawn(q,"padrao","kit_enade")
+	check(game._choose_queue()==1,"menor ocupação escolhe fila vazia")
+	# AC-03: empate {1,1,1} repetível com a mesma seed e sem viés fixo.
+	for id in final_state.students.keys():final_state.remove_student(id)
+	for q in 3:final_state.spawn(q,"padrao","kit_enade")
+	var seen:={}
+	for seed in 30:
+		final_state.rng.seed=seed;var first:int=game._choose_queue()
+		final_state.rng.seed=seed;check(game._choose_queue()==first,"empate repetível seed %d"%seed)
+		seen[first]=true
+	check(seen.size()==3,"empate sorteia as três filas")
+	# AC-04: fila cheia nunca é escolhida (sem teto global).
+	for id in final_state.students.keys():final_state.remove_student(id)
+	final_state.phase.cap=15
+	for i in 5:check(final_state.spawn(0,"padrao","kit_enade")>0,"reserva fila 0 "+str(i))
+	for seed in 20:
+		final_state.rng.seed=seed;check(game._choose_queue() in [1,2],"fila cheia ignorada seed %d"%seed)
+	for q in [1,1,1,1,1,2,2,2,2,2]:final_state.spawn(q,"padrao","kit_enade")
+	check(game._choose_queue()==-1,"sem vaga suspende chegada")
+	game.start_phase(3);game.begin_round();game.set_physics_process(false)
 	var destination:=Vector2(game.source_position(0).x,648)
 	check(not game.navigation.path(Vector2(-64,256),destination).is_empty(),"veterano chega ao lado externo das fontes")
 	check(destination.y<674,"veterano permanece acima do rodapé")

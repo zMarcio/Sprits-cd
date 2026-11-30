@@ -16,3 +16,9 @@ As oito correções foram integradas ao main no [PR #9](https://github.com/zMarc
 Ver [relatório de execução e capturas](../../docs/correcoes/2026-11-14/README.md). A liberação da API do GitHub resolveu o bloqueio anterior. `issues.json` contém números e URLs reais; os relatos originais estão na auditoria para rastreabilidade.
 
 [Verificação final de 15/11/2026](../../docs/auditorias/2026-11-15/README.md): novas execuções de gameplay, regressões e render; os relatórios anteriores permanecem históricos.
+
+## A10 — Distribuição entre as três filas
+
+| Achado | Domínio | Contrato | Issue real | Estado |
+| --- | --- | --- | --- | --- |
+| A10 | SPEC-04 | [Spec](A10-distribuicao-filas.md) | [#18](https://github.com/zMarcio/Sprits-cd/issues/18) | Corrigida no `main` (commit direto, sem PR); issue encerrada; aceite humano pendente. [Evidências](../../docs/correcoes/2026-11-30/README.md) |
