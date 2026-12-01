@@ -11,23 +11,21 @@ const Atendimento = preload("res://scripts/ui/atendimento_hud.gd")
 const Ambiente = preload("res://scripts/ui/ambiente_fase.gd")
 const Avisos = preload("res://scripts/ui/avisos_fase.gd")
 var font:Font
+const EXIT_ROUTE := Color("9fd8ea")
 func _ready() -> void:font=preload("res://scripts/ui/tipografia_festival.gd").ACTION
 func text(canvas:CanvasItem,value:String,at:Vector2,size:int=16,color:Color=CREAM,width:float=-1) -> void:
 	canvas.draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,width,roundi(size*float(game.store.options.scale)),color)
 func image(canvas:CanvasItem,id:String,rect:Rect2) -> void:
 	var texture:Texture2D=game.icon(id)
 	if texture!=null:canvas.draw_texture_rect(texture,rect,false)
-func _draw_route(points: PackedVector2Array) -> void:
+func _draw_route(points: PackedVector2Array, color: Color = Color("f6c453")) -> void:
 	for i in range(points.size() - 1):
 		var start: Vector2 = points[i]
 		var direction: Vector2 = (points[i + 1] - start).normalized()
 		for step in range(0, int(start.distance_to(points[i + 1])), 16):
 			var pt := start + direction * step
 			draw_circle(pt, 3.4, Color(0.05, 0.12, 0.18, 0.48))
-			draw_circle(pt, 2.3, Color("f6c453", 0.85))
-	var direction: Vector2 = (points[-1] - points[-2]).normalized()
-	var wing: Vector2 = direction.orthogonal() * 6.5
-	draw_colored_polygon(PackedVector2Array([points[-1], points[-1] - direction * 11 + wing, points[-1] - direction * 11 - wing]), Color("f6c453", 0.92))
+			draw_circle(pt, 2.3, Color(color, 0.85))
 func _draw() -> void:
 	if game==null or not is_instance_valid(game.hud):return
 	var frame: Rect2 = game.display_area()
@@ -57,10 +55,14 @@ func _draw() -> void:
 	for prop in Layout.props(game.selected_phase):Decor.draw_prop(self,prop,theme)
 	# Parede revestida e balcão compartilham a arte do passa-pratos visto de cima.
 	Wall.draw(self,game.icon(Wall.TEXTURE))
+	# Mesma geometria que os alunos percorrem (Layout.entry_path/exit_path), DEC-92:
+	# entrada em dourado na faixa de baixo, saída em azul-claro na faixa de cima até a porta à direita.
 	for q in 3:
-		var target := Vector2(Layout.SPOTS[q].x, 184)
-		_draw_route(PackedVector2Array([Vector2(576, 166), Vector2(576, 171), Vector2(target.x, 171), target]))
-	_draw_route(PackedVector2Array([Vector2(1060, 171), Vector2(1074, 171), Vector2(1074, 480), Layout.EXIT_OUTER]))
+		var down := Layout.lane_x(q) - Layout.LANE_OFFSET
+		var up := Layout.lane_x(q) + Layout.LANE_OFFSET
+		_draw_route(PackedVector2Array([Vector2(Layout.DOOR_IN_X, 166), Vector2(Layout.DOOR_IN_X, Layout.ENTRY_LANE_Y), Vector2(down, Layout.ENTRY_LANE_Y), Vector2(down, Layout.BAY_LANE_Y - 8)]))
+		_draw_route(PackedVector2Array([Vector2(up, Layout.BAY_LANE_Y - 8), Vector2(up, Layout.EXIT_LANE_Y)]), EXIT_ROUTE)
+	_draw_route(PackedVector2Array([Vector2(Layout.lane_x(0) + Layout.LANE_OFFSET, Layout.EXIT_LANE_Y), Layout.EXIT_DOOR]), EXIT_ROUTE)
 	Decor.draw_doors(self, font, game.selected_phase)
 	Avisos.feedback(self,self)
 	for i in game.round_state.tables.size():

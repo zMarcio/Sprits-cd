@@ -438,3 +438,7 @@ Em 30/11/2026, o usuário pediu para ajustar a documentação ao que o jogo tem 
 
 As fontes originais em `specs/sources/` e `docs-inicio/` permanecem inalteradas. A seção "Diferenças em relação ao GDD" do README resume essas escolhas para a avaliação.
 
+## DEC-92 — Corredor de mão dupla com saída à direita
+
+Em 30/11/2026, o usuário pediu que os alunos seguissem a rota tracejada, que saíssem pelo mesmo corredor em que entram, que a rota mostrasse só o tracejado (sem setas) e que houvesse uma porta de saída à direita. O corredor superior passa a ter duas faixas em todas as fases: os alunos entram pelo portal central na faixa de baixo (tracejado dourado), descem pela faixa de acesso da fila e passam por trás dela até a vaga. Ao sair, voltam por trás da fila, sobem pelo acesso e seguem pela faixa de cima (tracejado azul-claro) até a porta "SAÍDA", no fim do corredor à direita. A porta lateral e a passarela da direita de DEC-87/88 foram retiradas. Quando a fila anda, o aluno segue reto pela linha da fila. Desenho e caminhada usam as mesmas funções de `scripts/jogo/campus_layout.gd` (`entry_path`/`exit_path`). FIFO, vagas, paciência, distribuição de DEC-90 e pontos não mudam. Em execução real nas quatro fases, nenhum aluno se afastou do traçado (desvio máximo de 0 px). Aceite visual humano pendente.
+

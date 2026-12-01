@@ -4,14 +4,58 @@ const WORK := Rect2(48,320,1056,300)
 const SPOTS := [Vector2(144,350),Vector2(496,350),Vector2(848,350)]
 const ENTRANCE := Vector2(576,144)
 const ENTRANCE_CLEAR := Vector2(576,184)
-const EXIT_INNER := Vector2(1080,480)
-const EXIT_OUTER := Vector2(1124,480)
 const SPAWNS := [ENTRANCE]
 const QUEUE_STEP := 56.0
+## Corredor superior de mão dupla (DEC-92): a faixa de baixo leva do portal às filas e a de
+## cima leva à porta de saída no fim do corredor, à direita. Desenho e caminhada usam estas funções.
+const ENTRY_LANE_Y := 177.0
+const EXIT_LANE_Y := 164.0
+const DOOR_IN_X := 568.0
+const EXIT_DOOR := Vector2(1138, EXIT_LANE_Y)
+const EXIT_FADE_X := 1106.0
+const LANE_OFFSET := 6.0
+const BAY_LANE_Y := 254.0
+
+static func lane_x(queue: int) -> float:
+	return SPOTS[queue].x
+
+static func queue_of(position: Vector2) -> int:
+	var found := 0
+	for queue in SPOTS.size():
+		if SPOTS[queue].x <= position.x + LANE_OFFSET + 1.0:
+			found = queue
+	return found
+
+static func entry_path(start: Vector2, queue: int, goal: Vector2) -> Array[Vector2]:
+	# Portal -> faixa de entrada -> desce pelo acesso da fila -> passa por trás da fila até a vaga.
+	var down := lane_x(queue) - LANE_OFFSET
+	var points: Array[Vector2] = []
+	if absf(start.y - goal.y) < 1.0:
+		points.append(goal)
+		return points
+	if start.y < ENTRY_LANE_Y - 0.5:
+		points.append(Vector2(DOOR_IN_X, ENTRY_LANE_Y))
+	if start.y <= ENTRY_LANE_Y + 0.5:
+		points.append(Vector2(down, ENTRY_LANE_Y))
+	points.append(Vector2(down, BAY_LANE_Y))
+	if absf(goal.x - down) > 0.5:
+		points.append(Vector2(goal.x, BAY_LANE_Y))
+	points.append(goal)
+	return points
 
 static func exit_path(start: Vector2) -> Array[Vector2]:
-	# O corredor da fila segue pela borda superior e desce pela lateral visível.
-	return [Vector2(start.x,170),Vector2(1074,170),Vector2(1074,480),EXIT_OUTER]
+	# Por trás da fila -> sobe pelo acesso -> faixa de saída do corredor -> porta à direita.
+	var points: Array[Vector2] = []
+	if start.y > ENTRY_LANE_Y + 0.5:
+		var up := lane_x(queue_of(start)) + LANE_OFFSET
+		if start.y > BAY_LANE_Y:
+			points.append(Vector2(start.x, BAY_LANE_Y))
+		points.append(Vector2(up, minf(start.y, BAY_LANE_Y)))
+		points.append(Vector2(up, EXIT_LANE_Y))
+	else:
+		points.append(Vector2(start.x, EXIT_LANE_Y))
+	points.append(EXIT_DOOR)
+	return points
 
 static func queue_position(queue: int, index: int) -> Vector2:
 	return Vector2(SPOTS[queue].x+index*QUEUE_STEP,276)

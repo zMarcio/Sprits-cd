@@ -545,9 +545,11 @@ func _sync_students(delta: float) -> void:
 		if actor.destination != goal:
 			actor.destination = goal
 			if actor.entering:
-				var route: Array[Vector2] = [Layout.ENTRANCE_CLEAR]
-				route.append_array(navigation.path(Layout.ENTRANCE_CLEAR,goal))
-				actor.path = route
+				actor.path = Layout.entry_path(actor.position,student.queue,goal)
+			elif absf(actor.position.y - goal.y) < 1.0:
+				# Avanço na fila: segue reto pela linha da fila, sem desvios do grid.
+				var straight: Array[Vector2] = [goal]
+				actor.path = straight
 			else:
 				actor.path = navigation.path(actor.position,goal)
 		actor.reduced = store.options.reduced

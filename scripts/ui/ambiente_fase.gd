@@ -1,5 +1,5 @@
 extends RefCounted
-## Moldura do campus, passarelas semitransparentes de fila/saída e iluminação da arena.
+## Moldura do campus, corredor de mão dupla das filas e iluminação da arena.
 const Layout = preload("res://scripts/jogo/campus_layout.gd")
 const UI = preload("res://scripts/ui/atendimento_hud.gd")
 const ICONS := [
@@ -31,17 +31,11 @@ static func queues(board: Node2D, stage: int) -> void:
 	var outer := Rect2(36, 152, 1102, 154)
 	UI.plate(board, outer, Color(0.05, 0.10, 0.15, 0.34), Color(edge, 0.32), 14, 1)
 
-	# Passarela superior de circulação (ENTRADA -> filas -> corredor lateral).
+	# Passarela superior de mão dupla: entra pela faixa de baixo e sai pela de cima (DEC-92).
 	var top_walkway := Rect2(44, 158, 1088, 26)
 	UI.plate(board, top_walkway, Color(facade.darkened(0.22), 0.72), Color(edge, 0.42), 8, 1)
 	for x in range(60, 1116, 36):
 		board.draw_line(Vector2(x, 161), Vector2(x, 181), Color(paper, 0.12), 1)
-
-	# Passarela lateral direita que conduz os alunos atendidos até a porta SAÍDA.
-	var side_walkway := Rect2(1104, 158, 32, 352)
-	UI.plate(board, side_walkway, Color(facade.darkened(0.22), 0.74), Color(edge, 0.45), 8, 1)
-	for y in range(190, 502, 28):
-		board.draw_line(Vector2(1108, y), Vector2(1132, y), Color(paper, 0.14), 1)
 
 	# Baias de fila ao nível dos pés dos alunos (y = 248..300), liberando o fundo entre y = 186..246.
 	for queue in 3:

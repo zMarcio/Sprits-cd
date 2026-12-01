@@ -22,29 +22,27 @@ static func draw_doors(c:CanvasItem,font:Font,stage:int) -> void:
 	box(c,Rect2(590,132,14,32),wood,2,accent)
 	box(c,Rect2(539,104,74,18),Color("0e2536"),9,accent)
 	c.draw_string(font,Vector2(551,117),"ENTRADA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("fff4d6"))
-	# Saída alinhada ao vão real da parede e ao último ponto da rota.
-	box(c,Rect2(1086,444,60,72),Color("153243"),7,accent)
-	box(c,Rect2(1094,452,44,56),Color("10232c"),3)
-	box(c,Rect2(1096,454,15,52),wood,2,accent)
-	c.draw_circle(Vector2(1106,480),2.2,Color("fff4d6"))
-	box(c,Rect2(1058,423,82,18),Color("0e2536"),9,accent)
-	c.draw_string(font,Vector2(1068,436),"SAÍDA →",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("fff4d6"))
+	# Porta de saída no fim do corredor superior, à direita (DEC-92).
+	box(c,Rect2(1110,146,38,40),Color("153243"),6,accent)
+	box(c,Rect2(1116,151,28,32),Color("10232c"),3)
+	box(c,Rect2(1118,153,12,28),wood,2,accent)
+	c.draw_circle(Vector2(1127,167),1.8,Color("fff4d6"))
+	box(c,Rect2(1096,126,54,18),Color("0e2536"),9,accent)
+	c.draw_string(font,Vector2(1096,139),"SAÍDA",HORIZONTAL_ALIGNMENT_CENTER,54,10,Color("fff4d6"))
 	# Símbolos próprios: livros, folhas, azulejos e bandeirolas.
 	match stage:
 		0:
 			for x in [565,574,583]:box(c,Rect2(x,139,6,17),accent,1)
-			for y in [463,473,483]:box(c,Rect2(1116,y,7,8),accent,1)
 		1:
-			for center in [Vector2(574,147),Vector2(583,147),Vector2(1119,478)]:
+			for center in [Vector2(574,147),Vector2(583,147)]:
 				c.draw_circle(center,6,accent)
 				c.draw_line(center,center+Vector2(4,-8),Color("e4efc5"),1.5)
 		2:
-			for center in [Vector2(575,147),Vector2(584,147),Vector2(1119,480)]:
+			for center in [Vector2(575,147),Vector2(584,147)]:
 				c.draw_colored_polygon(PackedVector2Array([center+Vector2(0,-7),center+Vector2(7,0),center+Vector2(0,7),center+Vector2(-7,0)]),accent)
 		3:
-			for x in [566,576,586,1116,1126]:
-				var y:=139 if x<1000 else 466
-				c.draw_colored_polygon(PackedVector2Array([Vector2(x,y),Vector2(x+8,y),Vector2(x+4,y+11)]),accent)
+			for x in [566,576,586]:
+				c.draw_colored_polygon(PackedVector2Array([Vector2(x,139),Vector2(x+8,139),Vector2(x+4,150)]),accent)
 
 static func plant(c:CanvasItem,r:Rect2,flowers:bool=false) -> void:
 	var center:=r.get_center()
