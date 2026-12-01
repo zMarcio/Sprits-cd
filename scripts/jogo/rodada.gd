@@ -36,12 +36,20 @@ var critical_fraction := 0.2
 var referral_points := 25
 const LATE_ROUND_SECONDS := 30.0
 
+## DEC-93: o bloco "solo" de data/fases.json substitui valores quando há um só jogador.
+static func tuned(data: Dictionary, cooperative: bool) -> Dictionary:
+	var result := data.duplicate(true)
+	if not cooperative and data.has("solo"):
+		result.merge(data.solo, true)
+	result.erase("solo")
+	return result
+
 func setup(data: Dictionary, quiet: bool, cooperative: bool, random_seed: int = -1) -> void:
 	var tuning = JSON.parse_string(FileAccess.get_file_as_string("res://data/ajustes.json"))
 	health_enabled = tuning.health_enabled
 	critical_fraction = tuning.health_critical_fraction
 	referral_points = tuning.health_points
-	phase = data.duplicate(true)
+	phase = tuned(data, cooperative)
 	tranquil = quiet
 	remaining = phase.duration
 	if random_seed < 0:

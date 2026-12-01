@@ -35,8 +35,10 @@ Os valores vêm de `data/fases.json`. A paciência inicial é de 60 s em todas a
 
 - **Biblioteca:** 180 s de rodada, meta de 500 pontos e até 4 alunos no mapa.
 - **Parque/Praça:** 180 s, meta de 700 e até 5 alunos.
-- **Espaço Cultural:** 180 s, meta de 900 e até 6 alunos.
-- **Festival:** 240 s, meta de 1.200 e até 6 alunos.
+- **Espaço Cultural:** 180 s, meta de 900 (675 jogando sozinho, com paciência de 90 s) e até 6 alunos.
+- **Festival:** 240 s, meta de 1.200 (900 jogando sozinho, com paciência de 90 s) e até 6 alunos.
+
+O ajuste para um jogador nas fases 3 e 4 está em `data/fases.json`, no bloco `"solo"` (DEC-93).
 
 ## Salvar/carregar
 

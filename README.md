@@ -67,7 +67,7 @@ O jogo segue o [GDD original](docs-inicio/), mas algumas regras foram alteradas 
    ```
 
 2. Abra o Godot, clique em **Importar**, escolha o arquivo `project.godot` e aguarde a importação das imagens.
-3. Pressione **F5** para jogar.
+3. Pressione **F5** para jogar. O jogo abre em tela cheia.
 
 Também é possível abrir direto pelo terminal: `godot --path .` (se o Godot estiver instalado pelo Flatpak, use `flatpak run org.godotengine.Godot --path .`).
 

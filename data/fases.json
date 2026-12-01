@@ -86,7 +86,11 @@
       "cordel",
       "forro",
       "enade"
-    ]
+    ],
+    "solo": {
+      "patience": 90,
+      "goal": 675
+    }
   },
   {
     "id": 3,
@@ -123,6 +127,10 @@
       "cordel",
       "forro",
       "enade"
-    ]
+    ],
+    "solo": {
+      "patience": 90,
+      "goal": 900
+    }
   }
 ]

@@ -302,7 +302,7 @@ func show_map() -> void:
 		player.reset_inputs()
 	_clear_menu()
 	var map := preload("res://scripts/ui/mapa_festival.gd").new()
-	map.phases = phases
+	map.phases = phases.map(func(data): return Round.tuned(data, SessaoJogador.cooperative))
 	map.pins = pins
 	map.mode = mode
 	map.unlocked = store.unlocked(mode)
@@ -432,7 +432,7 @@ func start_phase(index: int) -> void:
 	screen = "intro"
 	_clear_menu()
 	var briefing := preload("res://scripts/ui/recado_fase.gd").new()
-	briefing.phase = phases[index]
+	briefing.phase = Round.tuned(phases[index], SessaoJogador.cooperative)
 	briefing.scale_factor = float(store.options.scale)
 	briefing.reduced = store.options.reduced
 	briefing.tranquil = mode == "tranquilo"
@@ -933,7 +933,7 @@ func show_result() -> void:
 	var error: Error = store.complete(mode,selected_phase,round_state.points,round_state.passed)
 	save_notice = "Progresso salvo." if error==OK else "Falha ao salvar: progresso mantido nesta sessão. Tente novamente antes de sair."
 	var title := "Pin conquistado!" if round_state.passed else "Vamos tentar novamente?"
-	var text := "%s\n%d pontos · meta %d\nAtendidos: %d · abandonos: %d · acolhidos: %d\nMaior sequência: %d · %s" % [phases[selected_phase].name,round_state.points,phases[selected_phase].goal,round_state.served,round_state.lost,round_state.referred,round_state.max_combo,save_notice]
+	var text := "%s\n%d pontos · meta %d\nAtendidos: %d · abandonos: %d · acolhidos: %d\nMaior sequência: %d · %s" % [phases[selected_phase].name,round_state.points,int(round_state.phase.goal),round_state.served,round_state.lost,round_state.referred,round_state.max_combo,save_notice]
 	if selected_phase==3 and round_state.passed:
 		title = "O festival aconteceu!"
 		text = "O veterano se junta à celebração. O campus, antes desconhecido, agora também é seu lugar.\n\n" + text
