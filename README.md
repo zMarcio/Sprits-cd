@@ -4,8 +4,6 @@ Jogo 2D de gerenciamento casual, feito em Godot, em que um ou dois jogadores mon
 
 Repositório: <https://github.com/zMarcio/Sprits-cd>
 
-A entrega final para a disciplina (jogo, repositório e vídeo) está resumida em [ENTREGA.md](ENTREGA.md).
-
 ## Resumo para quem vai avaliar
 
 - **Problema:** criar um jogo jogável do início ao fim que una mecânicas de atendimento sob pressão de tempo, temas da vida universitária (Medicina, Direito, Educação Física, Artes, ENADE e saúde mental) e estruturas de dados aplicadas.
