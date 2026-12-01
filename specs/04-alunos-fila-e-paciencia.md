@@ -102,7 +102,7 @@ Cada um dos três pontos tem uma fila de até cinco alunos, contando espera e re
 
 ## Modificador de ansiedade — DEC-43
 
-Alguns alunos padrão ENADE serão sorteados como ansiosos (probabilidade ainda pendente). Enquanto ansiosos, gastam paciência a 1,25×: 1,25 segundo de orçamento por segundo ativo de espera. Isso é exceção aprovada à taxa normal, sem mudar a base de paciência do nível. Começa somente no spot de espera; pausa congela e avanço na fila não reinicia o relógio. A ordenação de urgência deve usar o tempo efetivo até abandono, considerando a taxa. Não aplicar o multiplicador aos demais perfis sem decisão adicional.
+Alguns alunos padrão ENADE serão sorteados como ansiosos, com a probabilidade definida por fase no campo `anxiety` de `data/fases.json` (10%, 15%, 20% e 25%, valores de teste). Enquanto ansiosos, gastam paciência a 1,25×: 1,25 segundo de orçamento por segundo ativo de espera. Isso é exceção aprovada à taxa normal, sem mudar a base de paciência do nível. Começa somente no spot de espera; pausa congela e avanço na fila não reinicia o relógio. A ordenação de urgência deve usar o tempo efetivo até abandono, considerando a taxa. Não aplicar o multiplicador aos demais perfis sem decisão adicional.
 
 ## Chance de ansiedade aprovada — DEC-44
 

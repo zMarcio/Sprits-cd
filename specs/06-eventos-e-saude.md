@@ -82,7 +82,7 @@ O usuário definiu sorteio de alguns alunos com ansiedade e especificou para o p
 
 Para um aluno padrão selecionado como ansioso, consumir 1,25 segundo de paciência por segundo ativo de espera. Bases 40/30/23/18 s equivalem a duração real de 32/24/18,4/14,4 s se a condição persistir durante toda a espera. Manter início do relógio na chegada à posição de espera, sem consumo durante a caminhada, sem reset ao avançar na fila e congelamento na pausa. A urgência deve comparar o tempo real restante até abandono, considerando o multiplicador.
 
-A proporção do sorteio ainda precisa ser definida. Não estender automaticamente o multiplicador aos demais perfis. Critério e resultado do encaminhamento de Saúde continuam pendentes; ansiedade não autoriza encaminhamento automático.
+A proporção do sorteio usa o campo `anxiety` de `data/fases.json` (10%, 15%, 20% e 25% por fase, valores de teste). Não estender automaticamente o multiplicador aos demais perfis. O encaminhamento de Saúde foi implementado como a ação "acolher", com os parâmetros provisórios de `data/ajustes.json`; ansiedade não autoriza encaminhamento automático.
 
 ## DEC-44 — Chances de ansiedade e identificação visual
 

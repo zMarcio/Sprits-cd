@@ -123,7 +123,7 @@ Há quatro fases e cinco temas culturais propostos (cordel, xilogravura, renda d
 
 ## DEC-60 — Quantidade de pins
 
-Quatro pins culturais aprovados, um por fase. Cordel e xilogravura compartilham uma ficha, permitindo representar cinco temas em quatro itens. Associação entre temas e mapas ainda pendente; não adicionar um quinto item.
+Quatro pins culturais aprovados, um por fase. Cordel e xilogravura compartilham uma ficha, permitindo representar cinco temas em quatro itens. A associação implementada em `data/fases.json` é: Biblioteca → Cordel e xilogravura, Parque/Praça → Forró, Espaço Cultural → Renda de bilro, Festival → Universidade e cultura. Não adicionar um quinto item.
 
 ## DEC-61 — Associação dos pins às fases aprovada
 
