@@ -74,7 +74,6 @@ var menu_devices: Array[OptionButton] = []
 var textures: Dictionary = {}
 var scope_labels: Dictionary = {}
 var frame_times: Array[float] = []
-var menus_paused := false
 var save_notice := ""
 
 func _ready() -> void:

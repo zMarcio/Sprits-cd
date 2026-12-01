@@ -67,15 +67,6 @@ func recipe_for(result_id: String) -> Dictionary:
 func name_of(id: String) -> String:
 	return items.get(id, {}).get("name", id)
 
-func components_for(profiles: Array) -> Array:
-	var available: Array = []
-	for recipe in recipes:
-		if recipe.profile in profiles:
-			for ingredient in recipe.ingredients:
-				if ingredient not in available:
-					available.append(ingredient)
-	return available
-
 func dependency_order() -> Array:
 	# Kahn sobre as dependências reais componente -> resultado; não cria etapas.
 	var degrees: Dictionary = {}

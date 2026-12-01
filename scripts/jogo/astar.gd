@@ -79,8 +79,3 @@ func path(start: Vector2, goal: Vector2) -> Array[Vector2]:
 	if not points.is_empty():
 		points.append(goal)
 	return points
-func length_of(points: Array) -> float:
-	var length := 0.0
-	for i in range(1, points.size()):
-		length += points[i - 1].distance_to(points[i])
-	return length

@@ -1,6 +1,5 @@
 extends RefCounted
 ## Planta única para desenho, colisões, câmera e destinos dos atores.
-const VIEW := Rect2(0,0,1152,720)
 const WORK := Rect2(48,320,1056,300)
 const SPOTS := [Vector2(144,350),Vector2(496,350),Vector2(848,350)]
 const ENTRANCE := Vector2(576,144)
@@ -71,9 +70,6 @@ static func solids(index:int,cooperative:bool,groups:Array) -> Array[Rect2]:
 	for prop in props(index):
 		if prop.solid:result.append(prop.rect)
 	return result
-
-static func background_panorama(index:int) -> Rect2:
-	return [Rect2(0,160,1920,128),Rect2(0,20,1920,128),Rect2(0,110,1920,128),Rect2(0,300,1920,128)][index]
 
 static func stock_top(index:int,count:int) -> Rect2:
 	return Rect2(stock_position(index,count)-Vector2(56,24),Vector2(112,48))

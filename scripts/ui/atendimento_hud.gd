@@ -199,6 +199,12 @@ static func draw_student(board: Node2D, canvas: CanvasItem, student: Dictionary,
 	else:
 		for i in 3:
 			canvas.draw_circle(Vector2(r.get_center().x + (i - 1) * 6, r.end.y - 11), 1.8, INK, true, -1.0, true)
+	# ALU-06: o topo da min-heap recebe a seta de urgência, sem alterar a ordem FIFO.
+	if student.waiting and state.heap.peek() == student.id:
+		var tip := Vector2(r.get_center().x, r.position.y - 2)
+		var arrow := PackedVector2Array([tip, tip + Vector2(-7, -9), tip + Vector2(7, -9)])
+		canvas.draw_colored_polygon(arrow, bar)
+		canvas.draw_polyline(PackedVector2Array([arrow[0], arrow[1], arrow[2], arrow[0]]), INK, 1.2, true)
 	if student.anxious or critical:
 		var mark := r.position + Vector2(43, 8)
 		canvas.draw_circle(mark, 7, PAPER, true, -1.0, true)
