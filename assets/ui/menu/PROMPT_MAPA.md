@@ -1,6 +1,6 @@
 # Ilustração do mapa do campus
 
-Ferramenta usada: ImageGen integrado. Arte do mapa em `assets/ui/menu/campus_mapa.png`. Os marcadores, as trilhas de progresso e o personagem são desenhados pelo jogo sobre a ilustração.
+Ferramenta usada: ImageGen integrado. A ilustração gerada (`campus_mapa.png`) serviu de base para `campus_mapa_unifor.png`, que é a versão usada pelo jogo; a base foi removida do repositório e pode ser recuperada no commit `4aacf30`. Os marcadores, as trilhas de progresso e o personagem são desenhados pelo jogo sobre a ilustração.
 
 ## Prompt
 

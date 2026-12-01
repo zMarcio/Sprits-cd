@@ -29,5 +29,20 @@ Solicitações de documentação e funcionalidades não são bugs por definiçã
 - Preserve um item transportado, montagem direta e regras aprovadas nas specs. Reutilize dados de `data/` em vez de duplicar fórmulas no HUD.
 - Execute verificações relevantes e acrescente regressão quando útil. Documentação/modelos pedem validação estática; não crie testes de gameplay para uma alteração só de texto.
 - Informe passou/falhou/não executado. Não confunda testes headless com render, gamepad simulado com hardware, ou sucesso automatizado com aceite humano.
-- Não versione `.godot/`, saves pessoais, temporários ou credenciais. Preserve os assets originais.
+- Não versione `.godot/`, saves pessoais, temporários ou credenciais.
+
+## Arte e áudio
+
+O repositório guarda somente a arte e o áudio que o jogo carrega. Versões anteriores, folhas de geração e ferramentas de recorte foram removidas em 30/11/2026 e ficam recuperáveis no commit `4aacf30`.
+
+- Personagens: os 16 de `personagens/`, com sprites originais de frente e costas (DEC-68). Não crie poses novas sem pedido.
+- Fundos: os quatro PNGs de `backgrounds/`, referenciados por `data/fases.json`.
+- Menu e mapa: `assets/ui/menu/campus_pixel_v2.png` (capa), `logo_pixel_v3.png` (logo) e `campus_mapa_unifor.png` (rota do campus). Os prompts de geração ficam ao lado, em `PROMPT*.md`.
+- Pins: `assets/ui/pins/`, um par vazio/completo por fase.
+- Itens: 15 componentes e 7 kits em `assets/gameplay/`, ligados por `data/catalogo.json`.
+- Estações: bancada de coleta `assets/gameplay/mobiliario/topdown/bancada_base.tres` e passa-pratos `assets/gameplay/entrega/passa_pratos_topdown.tres`. Mesas, balcão, filas, barras de paciência e seta de urgência são desenhados por código.
+- Interface: quatro ícones em `assets/gameplay/interface/` e as fontes Barlow em `assets/ui/fontes/` (licença OFL).
+- Áudio: trilha e eventos em `audio/`; passos e ações dos personagens em `audio/personagens/`, gerados por `audio/personagens/gerar.py`.
+
+Ao trocar uma arte, substitua o arquivo em uso, atualize a referência no código ou em `data/` e remova a versão anterior; não mantenha variantes sem uso. Preserve a proveniência (`manifest.json`, manifestos de `entrega/` e `PROMPT*.md`).
 - Commit, push, abertura de issue e PR seguem a autorização existente. Não peça novamente confirmação de uma ação já autorizada; informe limitações concretas quando houver impedimento.
